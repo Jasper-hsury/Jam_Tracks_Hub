@@ -52,7 +52,7 @@ Last updated: Dec 7, 2026, 11:30 AM
 [Open Homepage](https://jamtrackshub.com/#home) — A starting point connecting original backing tracks, music-theory tools, and Song Workspace through practical workflows.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/homepage-safari-light.jpg" alt="English light-theme homepage with backing track and Song Workspace entry points in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/homepage-light.jpg" alt="Jam Tracks Hub homepage hero with the Jazz Stage navigation and the latest track's record sleeve" width="100%" />
 </p>
 
 ### Tracks
@@ -60,7 +60,7 @@ Last updated: Dec 7, 2026, 11:30 AM
 [Browse Tracks](https://jamtrackshub.com/tracks.html) — Filter backing tracks by key, sort newest or oldest first, and open the available listening links and downloadable practice resources.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/tracks-safari-light.jpg" alt="Backing track library with key filters, release sorting, and track cards in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/tracks-light.jpg" alt="Backing track library with the key filter, newest-first sorting, and the latest track rows" width="100%" />
 </p>
 
 ### Chord Dictionary
@@ -68,19 +68,23 @@ Last updated: Dec 7, 2026, 11:30 AM
 [Open Chord Dictionary](https://jamtrackshub.com/chord-dictionary.html) — Choose a root and chord type to compare its formula, notes, and guitar shapes, with filters for fret position and string sets. The preview shows C major.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/chord-dictionary-safari-light.jpg" alt="Chord Dictionary showing C major controls, formula, notes, and guitar-shape filters in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/chord-dictionary-light.jpg" alt="Chord Dictionary with root and chord-type controls and the selected C major formula and notes" width="100%" />
 </p>
 
 ### Chord Lab
 
 [Open Chord Lab](https://jamtrackshub.com/chord-lab.html) — Type any chord symbol, such as Gmaj7add13, D/F#, E7b9b13 or G7alt, and get the five best guitar shapes with near-fret and root filters, every other playable shape, playback and a PNG download. Rootless funk and jazz grips are included and marked, and "Too hard to play?" suggests the same chord with fewer notes, a close relative, or an easier chord with a different color.
 
+<p align="center">
+  <img src="assets/readme/screenshots-v4-1-2/chord-lab-light.jpg" alt="Chord Lab results for Gmaj7add13 with near-fret and root filters and the five best guitar shapes, including a rootless funk and jazz grip" width="100%" />
+</p>
+
 ### Key Finder
 
 [Open Key Finder](https://jamtrackshub.com/key-finder.html) — Upload audio to estimate its likely key or tonal center, or try a YouTube link when the analysis service can access the video. Results are listening aids, not guarantees; audio upload or the optional local helper offers an alternative when YouTube access fails.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/key-finder-safari-light.jpg" alt="Idle Key Finder upload and YouTube analysis controls in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/key-finder-light.jpg" alt="Key Finder with the analyzer connected, Quick and Detailed modes, and the audio upload area" width="100%" />
 </p>
 
 ### Song Workspace
@@ -95,7 +99,7 @@ Last updated: Dec 7, 2026, 11:30 AM
 Songs stay in this browser's IndexedDB, with display preferences in local storage; there is no remote song storage or cloud sync, and Song Workspace song/document content is not uploaded to Jam Tracks Hub. Clearing browser data can remove the library, and another browser/device does not share it—keep exported backups. Other features, including analytics and Key Finder, may use network services. Only import or share material you have rights to use; see [Legal & Usage Policy](https://jamtrackshub.com/legal.html) and [Privacy Policy](https://jamtrackshub.com/privacy-policy.html).
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/song-workspace-safari-light.jpg" alt="Song Workspace creation choices and local browser storage notice in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/song-workspace-light.jpg" alt="Song Workspace start screen with song-type choices and the local browser storage notice" width="100%" />
 </p>
 
 The screenshot shows the creation/start screen, not an active editor or Performance Mode.
@@ -105,7 +109,7 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 [Open Progression Writer](https://jamtrackshub.com/progression-writer.html) — Build progressions with or without verse/chorus sections, compare chord shapes, save/load or duplicate them locally, and export JSON or chord diagrams. This is separate from Song Workspace's chord-and-lyric songbook.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/progression-writer-safari-light.jpg" alt="Progression Writer with song settings and four chord input fields in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/progression-writer-light.jpg" alt="Progression Writer with format, song name, key, mode and BPM fields above the chord list" width="100%" />
 </p>
 
 ## Full Product Gallery
@@ -117,7 +121,7 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 [Open Scale Explorer](https://jamtrackshub.com/scale.html) — Explore scale notes and intervals, map them on a guitar fretboard, and download a labeled PNG.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/scale-explorer-safari-light.jpg" alt="Scale Explorer with A minor pentatonic controls, note and interval badges, and neck-display settings in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/scale-explorer-light.jpg" alt="Scale Explorer with A minor pentatonic selected and the current-scale panel" width="100%" />
 </p>
 
 #### Chord Progressions
@@ -125,7 +129,7 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 [Open Chord Progressions](https://jamtrackshub.com/chord-progressions.html) — Select a key and compare common progressions using triads or seventh chords with guitar shapes.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/chord-progressions-safari-light.jpg" alt="Chord Progressions showing C major, triad controls, and the beginning of Pop staples chord cards in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/chord-progressions-light.jpg" alt="Chord Progressions explorer with the major and minor tonic picker" width="100%" />
 </p>
 
 #### Fretboard Trainer
@@ -133,7 +137,7 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 [Open Fretboard Trainer](https://jamtrackshub.com/fretboard-trainer.html) — Practice note names by answering string-and-fret questions in standard tuning.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/fretboard-trainer-safari-light.jpg" alt="Fretboard Trainer with a string-and-fret question, note choices, score, and tuning reference in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/fretboard-trainer-light.jpg" alt="Fretboard Trainer asking for the note on string 3, fret 7, with the twelve note choices" width="100%" />
 </p>
 
 ### Feedback / Service
@@ -143,7 +147,7 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 [Open Feedback](https://jamtrackshub.com/feedback.html) — Share suggestions about practice tools, backing tracks, or the site experience.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/feedback-safari-light.jpg" alt="Empty Feedback form with topic and improvement-suggestion fields in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/feedback-light.jpg" alt="Empty Feedback form with topic and improvement-suggestion fields" width="100%" />
 </p>
 
 #### Service Waking
@@ -151,7 +155,7 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 [Open Service Waking](https://jamtrackshub.com/service-waking.html) — Check the analyzer's readiness during startup and return to Key Finder when it is ready.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/service-waking-safari-light.jpg" alt="Service Waking page during the analyzer's normal startup and readiness-check flow in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/service-waking-light.jpg" alt="Service Waking page checking whether the analyzer is ready" width="100%" />
 </p>
 
 ### Policy / Error Pages
@@ -161,7 +165,7 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 [Open Legal](https://jamtrackshub.com/legal.html) — Usage, copyright, and local-content responsibilities.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/legal-safari-light.jpg" alt="Legal and Usage Policy title and opening sections in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/legal-light.jpg" alt="Legal and Usage Policy with its section index and opening sections" width="100%" />
 </p>
 
 #### Privacy
@@ -169,7 +173,7 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 [Open Privacy](https://jamtrackshub.com/privacy-policy.html) — Data processing and user-content boundaries.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/privacy-safari-light.jpg" alt="Privacy and User Content policy title and opening sections in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/privacy-light.jpg" alt="Privacy and User Content policy with its section index and opening sections" width="100%" />
 </p>
 
 #### 404
@@ -177,7 +181,7 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 [View 404 Page](https://jamtrackshub.com/404.html) — A missing-page message with links back to the site.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v2-0-6/404-safari-light.jpg" alt="Jam Tracks Hub 404 page with Return Home and Open Key Finder links in Safari" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/404-light.jpg" alt="Jam Tracks Hub 404 page with Back to Home and Open Key Finder links" width="100%" />
 </p>
 
 ## Releases and Development
