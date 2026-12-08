@@ -20,7 +20,7 @@
 </div>
 
 <p align="center">
-  <img src="../assets/readme/home-preview.png" alt="Jam Tracks Hub homepage preview" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/homepage-light.jpg" alt="Jam Tracks Hub homepage hero" width="100%" />
 </p>
 
 Jam Tracks Hub combines original practice tracks with practical tools for understanding harmony, mapping guitar shapes, finding keys, and exporting custom chord progression diagrams. The goal is simple: less menu hunting, more focused practice and songwriting.
@@ -62,33 +62,39 @@ Last updated: Jul 26, 2026, 10:15 AM
 ### Backing Track
 
 <p align="center">
-  <img src="../assets/readme/backing-track-preview.png" alt="Backing Track page preview" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/tracks-light.jpg" alt="Backing track library with key filter and sorting" width="100%" />
 </p>
 
 ### Chord Dictionary
 
 <p align="center">
-  <img src="../assets/readme/chord-dictionary-overview.png" alt="Chord Dictionary overview preview" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/chord-dictionary-light.jpg" alt="Chord Dictionary with C major selected" width="100%" />
 </p>
 
 <p align="center">
-  <img src="../assets/readme/chord-dictionary-shapes.png" alt="Chord Dictionary guitar shapes preview" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/chord-dictionary-shapes-light.jpg" alt="Chord Dictionary guitar shapes with position, root-string and string-set filters" width="100%" />
+</p>
+
+### Chord Lab
+
+<p align="center">
+  <img src="../assets/readme/screenshots-v4-1-2/chord-lab-light.jpg" alt="Chord Lab results for Gmaj7add13 with the five best guitar shapes" width="100%" />
 </p>
 
 ### Scale Explorer
 
 <p align="center">
-  <img src="../assets/readme/scale-explorer-builder.png" alt="Scale Explorer builder preview" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/scale-explorer-light.jpg" alt="Scale Explorer builder with A minor pentatonic selected" width="100%" />
 </p>
 
 <p align="center">
-  <img src="../assets/readme/scale-explorer-fretboard.png" alt="Scale Explorer fretboard diagram preview" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/scale-explorer-fretboard-light.jpg" alt="Scale Explorer fretboard diagram for A minor pentatonic" width="100%" />
 </p>
 
 ### Key Finder
 
 <p align="center">
-  <img src="../assets/readme/key-finder-preview.png" alt="Key Finder page preview" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/key-finder-light.jpg" alt="Key Finder with the analyzer connected and the audio upload area" width="100%" />
 </p>
 
 ### Chord Progression
@@ -96,25 +102,31 @@ Last updated: Jul 26, 2026, 10:15 AM
 C major progression example.
 
 <p align="center">
-  <img src="../assets/readme/chord-progression-c-major.png" alt="Chord Progression C major preview" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/chord-progressions-c-major-light.jpg" alt="Chord Progressions in C major with Pop staples triad shapes" width="100%" />
 </p>
 
 ### Write Your Own Progression
 
 <p align="center">
-  <img src="../assets/readme/progression-writer-preview.png" alt="Progression Writer page preview" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/progression-writer-light.jpg" alt="Progression Writer form" width="100%" />
 </p>
 
 Image sample
 
 <p align="center">
-  <img src="../assets/readme/progression-writer-download-example.png" alt="Downloaded progression diagram example" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/progression-writer-download-example.png" alt="Downloaded progression image with verse and chorus chords and their shapes" width="100%" />
+</p>
+
+### Song Workspace
+
+<p align="center">
+  <img src="../assets/readme/screenshots-v4-1-2/song-workspace-light.jpg" alt="Song Workspace start screen with song-type choices" width="100%" />
 </p>
 
 ### Fretboard Trainer
 
 <p align="center">
-  <img src="../assets/readme/fretboard-trainer-preview.png" alt="Fretboard Trainer page preview" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/fretboard-trainer-light.jpg" alt="Fretboard Trainer question and note choices" width="100%" />
 </p>
 
 ## Highlights
