@@ -406,18 +406,36 @@ export function visibleChordCategories(search) {
   })).filter(category => category.chords.length);
 }
 
-export function relatedScaleType(chord) {
-  if (chord.id.includes("minor") || chord.id.includes("diminished") || chord.id === "halfDiminished7") return "natural-minor";
-  if (chord.id.includes("dominant") || chord.id === "thirteenth" || chord.id === "nine" || chord.id === "eleven") return "mixolydian";
-  return "major";
+// A Scale Explorer scale that holds every tone of the chord: [scale id, how many
+// semitones the scale's root sits above the chord's]. Some chords live inside a
+// scale on another root, such as Cm7b5 in Db major. null: no scale on the site fits.
+const RELATED_SCALES = Object.freeze({
+  major: ["major", 0], major7: ["major", 0], major9: ["major", 0], major13: ["major", 0],
+  sixth: ["major", 0], sixNine: ["major", 0], add9: ["major", 0], sus2: ["major", 0], sus4: ["major", 0], power: ["major", 0],
+  minor: ["natural-minor", 0], minor7: ["natural-minor", 0], minor9: ["natural-minor", 0], minor11: ["natural-minor", 0], minorAdd9: ["natural-minor", 0],
+  minor6: ["dorian", 0], minor13: ["dorian", 0],
+  minorMajor7: ["harmonic-minor", 0],
+  dominant7: ["mixolydian", 0], ninth: ["mixolydian", 0], eleventh: ["mixolydian", 0], thirteenth: ["mixolydian", 0],
+  sevenSus4: ["mixolydian", 0], nineSus4: ["mixolydian", 0],
+  diminished: ["major", 1], halfDiminished7: ["major", 1],
+  diminished7: ["harmonic-minor", 1],
+  sevenFlat9: ["harmonic-minor", 5], sevenSharp5: ["harmonic-minor", 5],
+  augmented: ["harmonic-minor", 9],
+  sevenFlat5: null, sevenSharp9: null, thirteenFlat9: null
+});
+
+export function relatedScale(rootPitch, chord) {
+  const match = RELATED_SCALES[chord.id];
+  if (!match) return null;
+  const pitch = (Number(rootPitch) + match[1]) % 12;
+  return { scaleId: match[0], rootPitch: pitch, rootName: rootName(pitch) };
 }
 
 export function relatedToolUrls(rootPitch, chord) {
-  const root = encodeURIComponent(rootName(rootPitch));
-  const scaleType = relatedScaleType(chord);
-  const keyMode = scaleType === "natural-minor" ? "minor" : "major";
+  const scale = relatedScale(rootPitch, chord);
+  const keyMode = chord.formula.includes("b3") ? "minor" : "major";
   return {
-    scale: `scale.html?root=${root}&type=${scaleType}`,
+    scale: scale ? `scale.html?root=${encodeURIComponent(scale.rootName)}&type=${scale.scaleId}` : null,
     progressions: `chord-progressions.html?key=${encodeURIComponent(`${rootName(rootPitch)} ${keyMode}`)}`,
     fretboard: "fretboard-trainer.html"
   };

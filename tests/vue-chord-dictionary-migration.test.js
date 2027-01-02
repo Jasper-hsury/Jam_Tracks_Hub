@@ -164,6 +164,32 @@ test("keeps a typed or linked root spelling and picks the simpler one for root b
   assert.deepEqual([0, 1, 3, 6].map(rootButtonLabel), ["C", "C#/Db", "D#/Eb", "F#/Gb"]);
 });
 
+test("links every chord to a scale that holds all its tones, or to none", async () => {
+  const { CHORDS, chordPitchClasses, relatedScale, relatedToolUrls } = await domain();
+  const { parseScaleQuery, scalePitchClasses } = await import(path.join(root, "src/music/scaleExplorer.mjs"));
+  const without = [];
+  CHORDS.forEach(chord => {
+    for (let pitch = 0; pitch < 12; pitch += 1) {
+      const url = relatedToolUrls(pitch, chord).scale;
+      if (!url) {
+        if (!pitch) without.push(chord.suffix);
+        continue;
+      }
+      const opened = parseScaleQuery(url.slice(url.indexOf("?")));
+      const notes = scalePitchClasses(opened.rootPitch, opened.scaleId);
+      chordPitchClasses(pitch, chord).forEach(tone => assert.ok(notes.includes(tone), `${pitch} ${chord.id} ${url}`));
+    }
+  });
+  assert.deepEqual(without, ["7b5", "7#9", "13b9"]);
+  const named = id => {
+    const scale = relatedScale(0, CHORDS.find(chord => chord.id === id));
+    return `${scale.rootName} ${scale.scaleId}`;
+  };
+  assert.deepEqual(["ninth", "minor6", "halfDiminished7", "sevenFlat9", "augmented"].map(named),
+    ["C mixolydian", "C dorian", "C# major", "F harmonic-minor", "A harmonic-minor"]);
+  assert.match(relatedToolUrls(0, CHORDS.find(chord => chord.id === "minorMajor7")).progressions, /C%20minor/);
+});
+
 test("preserves chord playback pitches, timing, overlap guard, and cleanup", async () => {
   const { createChordDictionaryAudioPlayer } = await import(path.join(root, "src/services/chordDictionaryAudio.mjs"));
   const events = [];

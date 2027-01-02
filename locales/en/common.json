@@ -353,7 +353,7 @@
       "topFour": "1-4 triads / 7ths",
       "topFive": "1-5 triads / 7ths",
       "pageStatus": "Page {{page}} of {{total}}",
-      "viewScale": "View matching scale",
+      "viewScale": "View scale: {{scale}}",
       "buildProgressions": "Build progressions from this root",
       "practiceNotes": "Practice fretboard notes",
       "rootPosition": "Root pos.",

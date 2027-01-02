@@ -11,12 +11,14 @@ import {
   parseChordSymbolInput,
   POSITION_TARGETS,
   preferredRootName,
+  relatedScale,
   relatedToolUrls,
   rootButtonLabel,
   ROOTS,
   rootStringLabel,
   TUNING_MIDI
 } from "../music/chordDictionary.mjs";
+import { SCALE_TYPES } from "../music/scaleExplorer.mjs";
 import { createChordDictionaryAudioPlayer } from "../services/chordDictionaryAudio.mjs";
 import englishMessages from "../../locales/en/common.json";
 import traditionalChineseMessages from "../../locales/zh-TW/common.json";
@@ -49,6 +51,12 @@ function qualityButtonSymbol(chord) {
   return `${root}${chord.suffix || " major"}`;
 }
 const toolUrls = computed(() => relatedToolUrls(state.rootPitch.value, state.chord.value));
+const scaleLinkText = computed(() => {
+  const scale = relatedScale(state.rootPitch.value, state.chord.value);
+  if (!scale) return "";
+  const { translationId } = SCALE_TYPES[scale.scaleId];
+  return format(messages.value.viewScale, { scale: `${scale.rootName} ${locale.value.scale[translationId].name}` });
+});
 const shapeStartIndex = computed(() => state.page.value * 12);
 const shapeCountText = computed(() => {
   const count = state.filteredVoicings.value.length;
@@ -218,7 +226,7 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
           </dl>
 
           <div class="dictionary-related-actions" id="dictionaryRelatedActions" :aria-label="messages.relatedTools">
-            <a :href="toolUrls.scale">{{ messages.viewScale }}</a>
+            <a v-if="toolUrls.scale" :href="toolUrls.scale">{{ scaleLinkText }}</a>
             <a :href="toolUrls.progressions">{{ messages.buildProgressions }}</a>
             <a :href="toolUrls.fretboard">{{ messages.practiceNotes }}</a>
           </div>

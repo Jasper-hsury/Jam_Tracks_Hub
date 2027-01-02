@@ -353,7 +353,7 @@
       "topFour": "1–4 弦三和弦／七和弦",
       "topFive": "1–5 弦三和弦／七和弦",
       "pageStatus": "第 {{page}} 頁，共 {{total}} 頁",
-      "viewScale": "查看對應音階",
+      "viewScale": "對應音階：{{scale}}",
       "buildProgressions": "以此根音建立和弦進行",
       "practiceNotes": "練習指板音名",
       "rootPosition": "根音位置",
