@@ -96,6 +96,26 @@ test("every generated shape is playable and contains the chord's required tones"
   });
 });
 
+function shape(text) {
+  return [...text].map(character => character === "x" ? -1 : Number(character));
+}
+
+function findShape(m, symbol, text) {
+  return m.generateLabVoicings(chordOf(m, symbol)).find(voicing => voicing.frets.join() === shape(text).join());
+}
+
+test("counts a flat ring finger as one finger, so the standard ninth grip exists", async () => {
+  const m = await lab();
+  assert.equal(findShape(m, "C9", "x32333").fingers, 3);
+  assert.equal(findShape(m, "F", "133211").fingers, 4, "a run with a lower note after it still needs its own fingers");
+  ["C", "Db", "D", "Eb", "F", "F#", "G", "Ab", "B"].forEach(root => {
+    const chord = chordOf(m, `${root}9`);
+    const rootFret = (chord.rootPitch + 3) % 12 || 12;
+    const expected = [-1, rootFret, rootFret - 1, rootFret, rootFret, rootFret].join();
+    assert.ok(m.generateLabVoicings(chord).some(voicing => voicing.frets.join() === expected), `${root}9 ${expected}`);
+  });
+});
+
 test("ranks five varied shapes, keeps one rootless shape and filters by fret and root", async () => {
   const m = await lab();
   const chord = chordOf(m, "Gmaj7add13");

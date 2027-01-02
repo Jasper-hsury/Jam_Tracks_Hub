@@ -318,17 +318,29 @@ export function toneForString(chord, stringIndex, fret) {
   return toneForSemitone(chord, TUNING_MIDI[stringIndex] + fret - chord.rootPitch);
 }
 
+// Strings beside each other on one fret at the treble end of a shape, such as
+// the 3-3-3 in C9 (x32333), lie flat under one finger.
+function trebleBarreSize(frets, minimum) {
+  let last = frets.length - 1;
+  while (last >= 0 && frets[last] < 0) last -= 1;
+  if (last < 0 || frets[last] <= minimum) return 1;
+  let size = 1;
+  while (frets[last - size] === frets[last]) size += 1;
+  return size;
+}
+
 function fingerCount(frets) {
   const fretted = frets.map((fret, index) => ({ fret, index })).filter(item => item.fret > 0);
   if (!fretted.length) return 0;
   const minimum = Math.min(...fretted.map(item => item.fret));
+  const count = fretted.length - (trebleBarreSize(frets, minimum) - 1);
   const atMinimum = fretted.filter(item => item.fret === minimum);
-  if (atMinimum.length < 2) return fretted.length;
+  if (atMinimum.length < 2) return count;
   const from = atMinimum[0].index;
   const to = atMinimum[atMinimum.length - 1].index;
   // One finger can barre the lowest fret when nothing between needs to ring open.
   const barreable = frets.slice(from, to + 1).every(fret => fret < 0 || fret >= minimum);
-  return barreable ? fretted.length - atMinimum.length + 1 : fretted.length;
+  return barreable ? count - atMinimum.length + 1 : count;
 }
 
 export function voicingPosition(frets) {
