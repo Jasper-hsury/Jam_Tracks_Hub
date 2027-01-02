@@ -344,10 +344,9 @@ test("the image export draws the chord, five cards and an ASCII file name", asyn
   assert.equal(chordShapesFilename("D/F#"), "d-over-fsharp-chord-shapes");
 });
 
-test("the old Chord Lab address opens the Chord Dictionary in both languages", () => {
+test("the old Chord Lab address opens the Chord Dictionary", () => {
   const rules = read("_redirects").split("\n").filter(line => line && !line.startsWith("#"));
-  assert.deepEqual(rules, ["", "/zh-TW"].flatMap(prefix => ["", ".html"].map(end =>
-    `${prefix}/chord-lab${end} ${prefix}/chord-dictionary 301`)));
+  assert.deepEqual(rules, ["/chord-lab /chord-dictionary 301", "/chord-lab.html /chord-dictionary 301"]);
   assert.match(read("tools/scripts/build-cloudflare.js"), /"_redirects",/);
   assert.equal(fs.existsSync(path.join(root, "chord-lab.html")), false);
   ["sitemap.xml", "README.md", "docs/README.md", "src/components/site/SiteHeader.vue", "src/views/HomeView.vue", "vite.config.mjs", "tools/scripts/chinese-pages.js"]
