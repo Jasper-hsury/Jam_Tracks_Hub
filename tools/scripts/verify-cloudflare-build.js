@@ -90,7 +90,7 @@ const migratedHome = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 if (!/<link\s+rel="canonical"\s+href="https:\/\/jamtrackshub\.com\/"\s*\/?\s*>/.test(migratedHome)) {
   fail("Homepage canonical metadata differs");
 }
-if (!/<meta\s+name="description"\s+content="Original weekly backing tracks and focused guitar tools for chords, scales, keys, fretboard practice, and custom progression diagrams\."\s*\/?\s*>/.test(migratedHome)) {
+if (!/<meta\s+name="description"\s+content="Original backing tracks and focused guitar tools for chords, scales, keys, fretboard practice, and custom progression diagrams\."\s*\/?\s*>/.test(migratedHome)) {
   fail("Homepage description metadata differs");
 }
 if (!/<meta\s+property="og:url"\s+content="https:\/\/jamtrackshub\.com\/"\s*\/?\s*>/.test(migratedHome)) {
@@ -304,7 +304,7 @@ const migratedTracks = fs.readFileSync(path.join(dist, "tracks.html"), "utf8");
 if (!/<link rel="canonical" href="https:\/\/jamtrackshub\.com\/tracks">/.test(migratedTracks)) {
   fail("Tracks canonical metadata differs");
 }
-if (!/<meta name="description" content="Browse original weekly guitar backing tracks by key, mood, and release order, then download slide decks for focused practice\.">/.test(migratedTracks)) {
+if (!/<meta name="description" content="Browse original guitar backing tracks by key, mood, and release order, then download slide decks for focused practice\.">/.test(migratedTracks)) {
   fail("Tracks description metadata differs");
 }
 if (!/<div id="vue-tracks-root"><\/div>/.test(migratedTracks)) {

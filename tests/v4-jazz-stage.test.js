@@ -20,7 +20,7 @@ test("every page loads the v4 stylesheet last, and the build adds its content ke
   });
   const config = read("vite.config.mjs");
   assert.match(config, /HASHED_ASSETS\.map\(assetVersions\.versionedAsset\)/);
-  assert.match(config, /plugins: \[versionHashedAssets\(\), \.\.\.preserveLegacyHtmlAssets\(\), vue\(\)\]/);
+  assert.match(config, /plugins: \[versionHashedAssets\(\), \.\.\.preserveLegacyHtmlAssets\(\), coverThumbnails\(root\), vue\(\)\]/);
   const verifier = read("tools/scripts/verify-cloudflare-build.js");
   assert.match(verifier, /const V4_STYLESHEET = versionedAsset\("styles\/v4\.css"\);/);
   assert.equal(verifier.split("  V4_STYLESHEET,").length - 1, 15);

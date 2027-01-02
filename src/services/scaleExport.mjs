@@ -1,3 +1,4 @@
+import { withCurrentYear } from "./copyrightYear.mjs";
 import {
   EXPORT_FRET_POSITION_MARKERS,
   noteNamesForRoot,
@@ -80,7 +81,7 @@ const DEFAULT_IMAGE_TEXT = Object.freeze({
   noteNames: "note names",
   scaleDegrees: "scale degrees",
   string: "String",
-  rights: "© 2026 Jam Tracks Hub. All rights reserved."
+  rights: "© {{year}} Jam Tracks Hub. All rights reserved."
 });
 
 export function imageTextFor(state) {
@@ -94,7 +95,7 @@ export function imageTextFor(state) {
       .replace("{{end}}", String(state.fretEnd))
       .replace("{{labels}}", labels),
     string: text.string,
-    footer: `jamtrackshub.com · ${text.rights}`
+    footer: `jamtrackshub.com · ${withCurrentYear(text.rights)}`
   };
 }
 

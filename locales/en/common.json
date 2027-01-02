@@ -195,7 +195,7 @@
       "19": "Jam Tracks Hub is designed and built by Jasper as a focused place for the tools he actually needs while practicing. It puts original backing tracks, practical music-theory tools, and a local-first Song Workspace in one place, so you can move naturally from listening and learning to organizing your own songs.",
       "23": "Questions, collaborations, or track suggestions? Feel free to get in touch.",
       "25": "Watch on YouTube",
-      "27": "Get notified when a new weekly backing track is released.",
+      "27": "Get notified when a new backing track is released.",
       "28": "Subscribe",
       "29": "Give Feedback",
       "30": "Contact",
@@ -902,7 +902,7 @@
     "disclaimerCopy": "Music-theory suggestions, transpositions, chord and capo results, and key analysis are provided as practical aids. Results may not be complete, error-free, or available at all times; use your judgment and verify important work."
   },
   "footer": {
-    "rights": "© 2026 Jam Tracks Hub. All rights reserved.",
+    "rights": "© {{year}} Jam Tracks Hub. All rights reserved.",
     "legal": "Legal & Usage Policy",
     "youtubeLabel": "Visit Jam Tracks Hub YouTube channel",
     "instagramLabel": "Visit Jasper's Instagram profile"

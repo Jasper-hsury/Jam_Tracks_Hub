@@ -1,13 +1,18 @@
 <script setup>
+import { computed } from "vue";
 import { useSiteLocale } from "../../i18n/useSiteLocale.js";
+import { withCurrentYear } from "../../services/copyrightYear.mjs";
 
 const { translate } = useSiteLocale();
+const rights = computed(() => withCurrentYear(
+  translate("footer.rights", "© {{year}} Jam Tracks Hub. All rights reserved.")
+));
 </script>
 
 <template>
   <footer class="footer">
     <p>
-      <span class="footer-rights">{{ translate("footer.rights", "© 2026 Jam Tracks Hub. All rights reserved.") }}</span>
+      <span class="footer-rights">{{ rights }}</span>
       <span class="footer-legal-separator" aria-hidden="true"> · </span>
       <a class="footer-legal-link" href="/legal.html">{{ translate("footer.legal", "Legal & Usage Policy") }}</a>
     </p>

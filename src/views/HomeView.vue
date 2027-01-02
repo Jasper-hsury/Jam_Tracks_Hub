@@ -5,6 +5,7 @@ import englishMessages from "../../locales/en/common.json";
 import traditionalChineseMessages from "../../locales/zh-TW/common.json";
 import TrackTitle from "../components/home/TrackTitle.vue";
 import { useSiteLocale } from "../i18n/useSiteLocale.js";
+import { coverImage } from "../services/trackCovers.mjs";
 import {
   submitSubscription,
   validateSubscriberEmail
@@ -280,7 +281,7 @@ async function handleSubscribe() {
               rel="noopener noreferrer"
               :aria-label="youtubeAriaLabel(track)"
             >
-              <img :src="track.coverUrl" alt="" loading="lazy" />
+              <img v-bind="coverImage(track.coverUrl)" sizes="(max-width: 760px) 92vw, 440px" alt="" loading="lazy" />
             </a>
             <div class="release-copy">
               <p class="release-number">{{ track.id }}</p>

@@ -1,3 +1,4 @@
+import { withCurrentYear } from "./copyrightYear.mjs";
 import { fileSafeName } from "../music/progressionWriter.mjs";
 import {
   diagramBaseFret,
@@ -26,7 +27,7 @@ const DEFAULT_TEXT = Object.freeze({
   standardTuning: "Standard tuning: E A D G B E",
   shapes: "Recommended shapes",
   rootless: "Rootless",
-  rights: "© 2026 Jam Tracks Hub. All rights reserved."
+  rights: "© {{year}} Jam Tracks Hub. All rights reserved."
 });
 
 const CARD_HEIGHT = 392;
@@ -151,7 +152,7 @@ export function generateChordLabSvg({ chord, items, tonesText }, { theme = "defa
     ${svgText(contentX, titleY, text.shapes, { fill: palette.text, size: 28, weight: 400, family: DISPLAY_FONT })}
     ${cards}
     ${svgText(margin + 4, footerY, "JAM TRACKS HUB", { fill: palette.text, size: 22, weight: 400, family: BRAND_FONT })}
-    ${svgText(width - margin - 4, footerY, `jamtrackshub.com · ${text.rights}`, { fill: palette.muted, size: 13, weight: 500, anchor: "end" })}
+    ${svgText(width - margin - 4, footerY, `jamtrackshub.com · ${withCurrentYear(text.rights)}`, { fill: palette.muted, size: 13, weight: 500, anchor: "end" })}
 </svg>`;
 }
 

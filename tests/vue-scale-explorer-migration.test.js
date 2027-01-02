@@ -374,7 +374,7 @@ test("PNG text follows the page language and falls back to English", async () =>
     standardTuning: "標準調弦：E A D G B E",
     subtitle: "吉他音階圖 · 第 0–15 格 · 音名",
     string: "弦",
-    footer: "jamtrackshub.com · © 2026 Jam Tracks Hub。保留所有權利。"
+    footer: `jamtrackshub.com · © ${new Date().getFullYear()} Jam Tracks Hub。保留所有權利。`
   });
   const english = imageTextFor({ ...state, labelMode: "degree" });
   assert.equal(english.subtitle, "Guitar scale diagram · frets 0-15 · scale degrees");

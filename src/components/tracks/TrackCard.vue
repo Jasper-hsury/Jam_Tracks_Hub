@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import TrackTitle from "../home/TrackTitle.vue";
+import { coverImage } from "../../services/trackCovers.mjs";
 import { getYouTubeVideoId } from "../../services/tracksData.mjs";
 
 const props = defineProps({
@@ -21,6 +22,7 @@ const hasYouTubeLink = computed(() => Boolean(
 ));
 const coverUrl = computed(() => props.track.coverUrl
   || (videoId.value ? `https://img.youtube.com/vi/${videoId.value}/maxresdefault.jpg` : ""));
+const cover = computed(() => coverImage(coverUrl.value));
 const openLabel = computed(() => props.messages.openOnYouTube.replace("{{title}}", props.trackTitleText));
 const downloadLabel = computed(() => props.messages.downloadSlidesFor.replace("{{title}}", props.trackTitleText));
 
@@ -105,7 +107,9 @@ onBeforeUnmount(() => {
       <img
         v-if="coverUrl"
         class="track-cover-image v3-sleeve-cover"
-        :src="coverUrl"
+        :src="cover.src"
+        :srcset="cover.srcset"
+        sizes="(max-width: 760px) 70vw, 220px"
         alt=""
         loading="lazy"
         decoding="async"

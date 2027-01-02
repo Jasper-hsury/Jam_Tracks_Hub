@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import assetVersions from "./tools/scripts/asset-versions.js";
+import { coverThumbnails } from "./tools/scripts/cover-thumbnails.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const viteOwnedHtml = new Set(["/", "/index.html", "/404.html", "/legal.html", "/privacy-policy.html", "/service-waking.html", "/feedback.html", "/tracks", "/tracks.html", "/fretboard-trainer", "/fretboard-trainer.html", "/chord-progressions", "/chord-progressions.html", "/scale", "/scale.html", "/chord-dictionary", "/chord-dictionary.html", "/chord-lab", "/chord-lab.html", "/progression-writer", "/progression-writer.html", "/key-finder", "/key-finder.html", "/song-workspace", "/song-workspace.html"]);
@@ -74,7 +75,7 @@ function preserveLegacyHtmlAssets() {
 export default defineConfig({
   base: "/",
   publicDir: false,
-  plugins: [versionHashedAssets(), ...preserveLegacyHtmlAssets(), vue()],
+  plugins: [versionHashedAssets(), ...preserveLegacyHtmlAssets(), coverThumbnails(root), vue()],
   build: {
     outDir: "dist",
     emptyOutDir: true,
