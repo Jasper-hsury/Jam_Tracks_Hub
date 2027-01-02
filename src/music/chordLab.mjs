@@ -12,7 +12,7 @@ const MAX_FRET = 15;
 const MAX_SPAN = 3;
 const MAX_FINGERS = 4;
 const OPEN_SHAPE_BONUS = 30;
-const MOVABLE_SHAPE_BONUS = 20;
+const MOVABLE_SHAPE_BONUS = 24;
 const DEGREE_STEPS = Object.freeze({ 1: 0, 2: 2, 3: 4, 4: 5, 5: 7, 6: 9, 7: 11, 9: 2, 11: 5, 13: 9 });
 // A bass note outside the chord is named by its distance from the root.
 const BASS_DEGREE_BY_SEMITONE = Object.freeze(["1", "b9", "9", "b3", "3", "11", "#11", "5", "b13", "13", "b7", "7"]);
@@ -507,7 +507,8 @@ function standardShapeBonuses(chord) {
   (movable.get(qualityKey(chord)) || []).forEach(frets => {
     const bass = frets.findIndex(fret => fret >= 0);
     const shift = (chord.rootPitch - TUNING_MIDI[bass] - frets[bass] + 120) % 12;
-    bonuses.set(frets.map(fret => fret < 0 ? -1 : fret + shift).join(","), MOVABLE_SHAPE_BONUS);
+    // Players reach for the grip nearest the nut: Bm is x24432 before 799777.
+    bonuses.set(frets.map(fret => fret < 0 ? -1 : fret + shift).join(","), MOVABLE_SHAPE_BONUS - shift);
   });
   (open.get(chord.key) || []).forEach(frets => bonuses.set(frets.join(","), OPEN_SHAPE_BONUS));
   return bonuses;

@@ -265,6 +265,10 @@ test("every standard grip is offered in every key, and the customary open chord 
   Object.entries({ "E7#9": "x7678x", G13: "3x345x", C9: "x32333" }).forEach(([symbol, text]) => {
     assert.equal(shapes(symbol)[0].frets.join(), shape(text).join(), symbol);
   });
+  Object.entries({
+    Bm: "x24432", Cm: "x35543", Bb: "x13331", Bbm: "x13321", B: "x24442", "C#m": "x46654", Eb: "x68886", Bm7: "x24232",
+    Cm7: "x35343", F: "133211", "F#m": "244222", Ab: "466544", Gm: "355333", "F#m7b5": "2x221x", Gbmaj7: "2x332x"
+  }).forEach(([symbol, text]) => assert.equal(shapes(symbol)[0].frets.join(), shape(text).join(), `${symbol} starts nearest the nut`));
   const roots = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
   Object.entries(MOVABLE_SHAPES).forEach(([suffix, list]) => roots.forEach(name => {
     const standard = shapes(`${name}${suffix}`).filter(voicing => voicing.standard);
