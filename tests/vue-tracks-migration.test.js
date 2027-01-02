@@ -58,7 +58,7 @@ test("preserves Tracks SEO, analytics, CSS, and GSAP dependencies", () => {
   const html = read("tracks.html");
 
   assert.match(html, /<title>Backing Tracks \| Jam Tracks Hub<\/title>/);
-  assert.match(html, /content="Browse original weekly guitar backing tracks by key, mood, and release order, then download slide decks for focused practice\."/);
+  assert.match(html, /content="Browse original guitar backing tracks by key, mood, and release order, then download slide decks for focused practice\."/);
   assert.match(html, /<link rel="canonical" href="https:\/\/jamtrackshub\.com\/tracks">/);
   assert.match(html, /property="og:url" content="https:\/\/jamtrackshub\.com\/tracks"/);
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
@@ -181,7 +181,7 @@ test("keeps data loading local and normalized without mutating its payload", asy
     }
   });
 
-  assert.deepEqual(request, { url: "data/tracks.json", options: { cache: "no-store" } });
+  assert.deepEqual(request, { url: "/data/tracks.json", options: { cache: "no-store" } });
   assert.equal(tracks[0].id, "W20");
   assert.equal(tracks[0].title, "Test");
   assert.deepEqual(source, [{ id: " W20 ", title: " Test ", key: " G major ", youtubeUrl: "#" }]);

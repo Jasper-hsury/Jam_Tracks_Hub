@@ -52,7 +52,7 @@ Last updated: Jul 26, 2026, 10:15 AM
 | `chord-dictionary.html`   | Searchable guitar chord dictionary with multiple voicings and shape filters.                                                        |
 | `scale.html`              | Scale explorer for guitar fretboard diagrams and downloadable scale images.                                                         |
 | `key-finder.html`         | YouTube/audio key finder powered by the local or deployed API.                                                                      |
-| `chord-progressions.html` | Chord progression explorer with major/minor key selection and common progression groups.                                            |
+| `chord-progressions.html` | Chord progression explorer with major/minor key selection, style tabs, playback with tempo and loop, and one shape per chord.        |
 | `progression-writer.html` | Custom progression writer with chord inputs, voicing selection, save/download image output, and separated progression/shape export. |
 | `fretboard-trainer.html`  | Guitar fretboard practice tool.                                                                                                     |
 | `privacy-policy.html`     | Privacy policy.                                                                                                                     |
@@ -68,17 +68,11 @@ Last updated: Jul 26, 2026, 10:15 AM
 ### Chord Dictionary
 
 <p align="center">
-  <img src="../assets/readme/screenshots-v4-1-2/chord-dictionary-light.jpg" alt="Chord Dictionary with C major selected" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/chord-dictionary-light.jpg" alt="Chord Dictionary with Cmaj7 selected" width="100%" />
 </p>
 
 <p align="center">
-  <img src="../assets/readme/screenshots-v4-1-2/chord-dictionary-shapes-light.jpg" alt="Chord Dictionary guitar shapes with position, root-string and string-set filters" width="100%" />
-</p>
-
-### Chord Lab
-
-<p align="center">
-  <img src="../assets/readme/screenshots-v4-1-2/chord-lab-light.jpg" alt="Chord Lab results for Gmaj7add13 with the five best guitar shapes" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/chord-dictionary-shapes-light.jpg" alt="The five best Cmaj7 guitar shapes with inversions, filters and simpler chords" width="100%" />
 </p>
 
 ### Scale Explorer
@@ -99,10 +93,10 @@ Last updated: Jul 26, 2026, 10:15 AM
 
 ### Chord Progression
 
-C major progression example.
+C major pop progression, playing.
 
 <p align="center">
-  <img src="../assets/readme/screenshots-v4-1-2/chord-progressions-c-major-light.jpg" alt="Chord Progressions in C major with Pop staples triad shapes" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/chord-progressions-c-major-light.jpg" alt="Chord Progressions in C major playing a pop progression, with the bar and the chord shape that sound highlighted" width="100%" />
 </p>
 
 ### Write Your Own Progression
@@ -176,6 +170,8 @@ Key files:
 | `src/views/TracksView.vue`      | Vue-owned Track filtering, sorting, and download UI.      |
 | `src/music/chordProgressions.mjs` | Deterministic chord progression and guitar-voicing logic. |
 | `src/views/ChordProgressionsView.vue` | Vue-owned Chord Progressions UI and interactions.      |
+| `src/composables/useProgressionPlayback.js` | Playback state: bar, tempo and loop.             |
+| `src/services/progressionAudio.mjs` | Plays a progression bar by bar on the audio clock.   |
 | `src/views/ProgressionWriterView.vue` | Vue-owned custom progression writer UI.              |
 | `src/services/progressionWriterExport.mjs` | Progression and shape export logic.               |
 | `data/tracks.json`              | Backing track data source.                                |

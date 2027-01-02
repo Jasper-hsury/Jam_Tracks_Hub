@@ -310,7 +310,7 @@ test("mounts Progression Writer as the twelfth Vue-owned Vite MPA page and remov
   assert.match(html, /scripts\/chord-shapes\.js/);
   assert.match(entry, /activePage: "chord-progressions"/);
   assert.equal(fs.existsSync(path.join(root, "scripts/progression-writer.js")), false);
-  assert.equal((config.match(/resolve\(root, "[^\"]+\.html"\)/g) || []).length, 15);
+  assert.equal((config.match(/resolve\(root, "[^\"]+\.html"\)/g) || []).length, 14);
 });
 
 test("uses native Vue DOM ownership while preserving shell, i18n, theme, responsive, and accessibility contracts", () => {
@@ -357,12 +357,12 @@ test("keeps every shared music/backend consumer byte-identical", () => {
   const expectedHashes = {
     "scripts/chord-shapes.js": "298f4e848660115c271bed94a8ec30a8a28989ef73800f7935e9c2571c2ec8da",
     "styles/chord-dictionary.css": "0fe2af95a2598cd252e850bbb7035e02a8ca89af671a81234fe7f614f0852653",
-    "styles/themes.css": "677c23f5d5356e15e506d077e693005f365bb81754338b5e143c8d1caf1b9e3a",
+    "styles/themes.css": "adadbec421220f8f86f090c9112d92350dda1004c3062004280d734dd99ef901",
     "scripts/song-workspace-core.js": "d792e65873c140deda2ac576370bcd940d14e1f35d9fb5da88bbd11431b28ecb",
     "scripts/song-workspace-storage.js": "b11c00dcb5cafb3ca414ccc9fec59bd6931dc39fe3658ecec33003f4d7d210ae",
     "scripts/song-workspace-import.js": "7c04c4890176ac235d93f29ed9ca2440466978b7973fbb4e07e5c3ee9d311b56",
-    "src/views/ChordDictionaryView.vue": "1128ecb262168f2dc66aec41ca477bb557f91db1feacf8ff17ecdff7c5e48927",
-    "src/views/ChordProgressionsView.vue": "9481ec6b04ca15b8e76ef620cb188d1d2e004e48a6d920e918643bc18fe822b8",
+    "src/views/ChordDictionaryView.vue": "d80f2852beb484111ad3378858990a10230e8ef0cf4cf3bb2ffdf887c42f4a5f",
+    "src/views/ChordProgressionsView.vue": "1aafef2280b1f7f6ff931dff3230b707ed56bf18a6c404216879c9296c3ce4eb",
     "src/views/ScaleExplorerView.vue": "34619269fa3c8233d13a7c7d130003986b5af829c903ff3b5780e0b259221cba",
     "src/views/FretboardTrainerView.vue": "7f6b1f5d330ca1d33606e4f35f6d8ae5805d12dd9f767f22b2dc230e32fc8dbc",
     "worker.js": "38bb981a849874c0c4421c00c73aef2bf0e2fbfa857f3a85dc63f145af7f970c",

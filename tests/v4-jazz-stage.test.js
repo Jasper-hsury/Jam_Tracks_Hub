@@ -13,17 +13,17 @@ const en = JSON.parse(read("locales/en/common.json"));
 const zh = JSON.parse(read("locales/zh-TW/common.json"));
 
 test("every page loads the v4 stylesheet last, and the build adds its content key", () => {
-  assert.equal(pages.length, 15);
+  assert.equal(pages.length, 14);
   pages.forEach(page => {
     const links = read(page).match(/<link rel="stylesheet" href="\/?styles\/[^"]+"\s*\/?>/g);
     assert.match(links.at(-1), /href="\/?styles\/v4\.css"/, page);
   });
   const config = read("vite.config.mjs");
   assert.match(config, /HASHED_ASSETS\.map\(assetVersions\.versionedAsset\)/);
-  assert.match(config, /plugins: \[versionHashedAssets\(\), \.\.\.preserveLegacyHtmlAssets\(\), vue\(\)\]/);
+  assert.match(config, /plugins: \[versionHashedAssets\(\), \.\.\.preserveLegacyHtmlAssets\(\), coverThumbnails\(root\), vue\(\)\]/);
   const verifier = read("tools/scripts/verify-cloudflare-build.js");
   assert.match(verifier, /const V4_STYLESHEET = versionedAsset\("styles\/v4\.css"\);/);
-  assert.equal(verifier.split("  V4_STYLESHEET,").length - 1, 15);
+  assert.equal(verifier.split("  V4_STYLESHEET,").length - 1, 14);
   assert.match(versionedAsset("styles/v4.css"), /^styles\/v4\.css\?v=[0-9a-f]{10}$/);
 });
 
@@ -265,4 +265,12 @@ test("Progression Writer song information uses labelled rounded fields that neve
 test("Song Workspace selects drop the native look, and the subscribe form stacks on narrow phones", () => {
   assert.match(css, /body\[data-vue-page="song-workspace"\] \.workspace-field select \{\s*appearance: none;\s*-webkit-appearance: none;\s*padding-right: 40px;/);
   assert.match(css, /@media \(max-width: 480px\) \{\s*html\[data-theme\] \.v3-home \.about-connect \.home-subscribe-form \{\s*grid-template-columns: minmax\(0, 1fr\);/);
+});
+
+test("phones show a whole Fretboard Trainer round on one screen", () => {
+  const tools = read("styles/tool-pages.css");
+  const phone = tools.slice(tools.indexOf("/* Fretboard Trainer on phones"));
+  assert.match(phone, /\.note-answer-grid \{\s*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);/);
+  assert.match(phone, /\.note-answer-grid button \{\s*min-height: 46px;/);
+  assert.match(tools, /\.key-finder-upload \{\s*grid-template-columns: minmax\(0, 1fr\) auto;/);
 });

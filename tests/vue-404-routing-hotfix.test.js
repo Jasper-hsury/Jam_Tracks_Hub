@@ -53,9 +53,9 @@ test("keeps the Vue 404 document safe at nested unknown URLs", () => {
   assert.match(i18nInit, /syncLoadJson\("\/locales\/en\/common\.json"\)/);
   assert.match(locale, /locales\/en\/common\.json/);
   assert.match(locale, /locales\/zh-TW\/common\.json/);
-  assert.match(footer, /class="footer-legal-link" href="\/legal\.html"/);
+  assert.match(footer, /class="footer-legal-link" :href="localePath\('\/legal\.html'\)"/);
   assert.match(header, /href: "\/song-workspace\.html"/);
-  assert.match(header, /:href="item\.href"/);
+  assert.match(header, /:href="localePath\(item\.href\)"/);
 });
 
 test("keeps HTML routing implicit", () => {

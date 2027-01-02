@@ -19,11 +19,6 @@ export function validateFileSelection(file) {
   return { valid: true, code: "valid" };
 }
 
-export function validateYoutubeInput(value) {
-  const url = String(value || "").trim();
-  return url ? { valid: true, url } : { valid: false, code: "empty-youtube", url: "" };
-}
-
 export function clampProgress(value) {
   const progress = Number(value || 0);
   return Number.isFinite(progress) ? Math.max(0, Math.min(100, progress)) : 0;

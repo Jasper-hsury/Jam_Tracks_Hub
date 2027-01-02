@@ -33,6 +33,25 @@ function nestedValue(source, path) {
 }
 
 const language = ref(initialLanguage());
+
+// Chinese pages also live under /zh-TW/ for search engines
+// (tools/scripts/chinese-pages.js). Links stay there while Chinese is on.
+const CHINESE_PATH = /^\/zh-TW(?=\/|$)/;
+const localePrefix = ref(
+  language.value === "zh-TW" && CHINESE_PATH.test(globalThis.location?.pathname || "") ? "/zh-TW" : ""
+);
+
+function localePath(href) {
+  return localePrefix.value + href;
+}
+
+function leaveChinesePath() {
+  if (!localePrefix.value) return;
+  localePrefix.value = "";
+  const { pathname, search, hash } = window.location;
+  window.history.replaceState(window.history.state, "", (pathname.replace(CHINESE_PATH, "") || "/") + search + hash);
+}
+
 let initialized = false;
 
 function translate(key, fallback) {
@@ -74,6 +93,7 @@ function saveLanguage(nextLanguage) {
 function setLanguage(nextLanguage) {
   language.value = normalizeLanguage(nextLanguage);
   saveLanguage(language.value);
+  if (language.value !== "zh-TW") leaveChinesePath();
   applyDocumentLanguage();
   dispatchLanguageChange();
 }
@@ -95,6 +115,7 @@ export function useSiteLocale() {
 
   return {
     language: readonly(language),
+    localePath,
     notFound,
     setLanguage,
     translate

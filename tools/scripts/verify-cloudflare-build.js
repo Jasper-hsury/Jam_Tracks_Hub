@@ -1,13 +1,14 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { HASHED_ASSETS, versionedAsset } = require("./asset-versions.js");
+const { PAGES: CHINESE_PAGES, PREFIX: CHINESE_PREFIX, pageUrls } = require("./chinese-pages.js");
 
 const root = path.resolve(__dirname, "../..");
 const dist = path.join(root, "dist");
 const maxWorkerAssetBytes = 24 * 1024 * 1024;
 const renderAssetBaseUrl = "https://api.jamtrackshub.com";
 const copiedDirectories = ["assets", "data", "downloads", "locales", "scripts", "slides", "styles"];
-const viteOwnedRootHtml = new Set(["index.html", "404.html", "legal.html", "privacy-policy.html", "service-waking.html", "feedback.html", "tracks.html", "fretboard-trainer.html", "chord-progressions.html", "scale.html", "chord-dictionary.html", "chord-lab.html", "progression-writer.html", "key-finder.html", "song-workspace.html"]);
+const viteOwnedRootHtml = new Set(["index.html", "404.html", "legal.html", "privacy-policy.html", "service-waking.html", "feedback.html", "tracks.html", "fretboard-trainer.html", "chord-progressions.html", "scale.html", "chord-dictionary.html", "progression-writer.html", "key-finder.html", "song-workspace.html"]);
 const removedLegacyResources = [
   "scripts/home.js",
   "scripts/tracks.js",
@@ -18,7 +19,6 @@ const removedLegacyResources = [
 ];
 const PAGES_STYLESHEET = versionedAsset("styles/pages.css");
 const V4_STYLESHEET = versionedAsset("styles/v4.css");
-const CHORD_LAB_STYLESHEET = versionedAsset("styles/chord-lab.css");
 const workerConfig = JSON.parse(fs.readFileSync(path.join(root, "wrangler.jsonc"), "utf8"));
 
 function fail(message) {
@@ -90,7 +90,7 @@ const migratedHome = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 if (!/<link\s+rel="canonical"\s+href="https:\/\/jamtrackshub\.com\/"\s*\/?\s*>/.test(migratedHome)) {
   fail("Homepage canonical metadata differs");
 }
-if (!/<meta\s+name="description"\s+content="Original weekly backing tracks and focused guitar tools for chords, scales, keys, fretboard practice, and custom progression diagrams\."\s*\/?\s*>/.test(migratedHome)) {
+if (!/<meta\s+name="description"\s+content="Original backing tracks and focused guitar tools for chords, scales, keys, fretboard practice, and custom progression diagrams\."\s*\/?\s*>/.test(migratedHome)) {
   fail("Homepage description metadata differs");
 }
 if (!/<meta\s+property="og:url"\s+content="https:\/\/jamtrackshub\.com\/"\s*\/?\s*>/.test(migratedHome)) {
@@ -142,6 +142,27 @@ if (/\.html</.test(sitemap) || /404|service-waking/.test(sitemap)) fail("sitemap
 if (!/Sitemap: https:\/\/jamtrackshub\.com\/sitemap\.xml/.test(fs.readFileSync(path.join(dist, "robots.txt"), "utf8"))) {
   fail("robots.txt must point to the sitemap");
 }
+
+// Each indexable page has a Chinese copy, and both versions name each other.
+Object.keys(CHINESE_PAGES).forEach(function(file) {
+  const urls = pageUrls(file);
+  const english = fs.readFileSync(path.join(dist, file), "utf8");
+  const chinese = fs.readFileSync(path.join(dist, CHINESE_PREFIX, file), "utf8");
+  [[english, urls.en], [chinese, urls.zh]].forEach(function([html, canonical]) {
+    if (!html.includes(`rel="canonical" href="${canonical}"`)) fail(`${canonical} canonical metadata differs`);
+    [["en", urls.en], ["zh-TW", urls.zh], ["x-default", urls.en]].forEach(function([language, href]) {
+      if (!html.includes(`<link rel="alternate" hreflang="${language}" href="${href}">`)) fail(`${canonical} lacks its ${language} alternate`);
+    });
+    if (!sitemap.includes(`<loc>${canonical}</loc>`)) fail(`sitemap.xml lacks ${canonical}`);
+  });
+  if (!/<html lang="zh-TW" data-locale="zh-TW"/.test(chinese)) fail(`${CHINESE_PREFIX}/${file} is not marked as Chinese`);
+  Array.from(chinese.matchAll(/(?:href|src)="([^"]+)"/g), match => match[1])
+    .filter(reference => !/^(?:https?:|data:|#)/.test(reference))
+    .forEach(function(reference) {
+      if (!reference.startsWith("/")) fail(`${CHINESE_PREFIX}/${file} reference is not root-relative: ${reference}`);
+      if (!fs.existsSync(path.join(dist, reference.split(/[?#]/, 1)[0]))) fail(`${CHINESE_PREFIX}/${file} links a missing file: ${reference}`);
+    });
+});
 
 const migrated404 = fs.readFileSync(path.join(dist, "404.html"), "utf8");
 if (!/<meta name="robots" content="noindex">/.test(migrated404)) fail("404 noindex metadata is missing");
@@ -304,7 +325,7 @@ const migratedTracks = fs.readFileSync(path.join(dist, "tracks.html"), "utf8");
 if (!/<link rel="canonical" href="https:\/\/jamtrackshub\.com\/tracks">/.test(migratedTracks)) {
   fail("Tracks canonical metadata differs");
 }
-if (!/<meta name="description" content="Browse original weekly guitar backing tracks by key, mood, and release order, then download slide decks for focused practice\.">/.test(migratedTracks)) {
+if (!/<meta name="description" content="Browse original guitar backing tracks by key, mood, and release order, then download slide decks for focused practice\.">/.test(migratedTracks)) {
   fail("Tracks description metadata differs");
 }
 if (!/<div id="vue-tracks-root"><\/div>/.test(migratedTracks)) {
@@ -410,6 +431,7 @@ if (/src\/entries\/chord-progressions\.js/.test(migratedChordProgressions)) {
   PAGES_STYLESHEET,
   versionedAsset("styles/themes.css"),
   V4_STYLESHEET,
+  versionedAsset("styles/chord-finder.css"),
   versionedAsset("styles/tool-pages.css"),
   "assets/vendor/gsap/gsap.min.js",
   "assets/vendor/gsap/ScrollTrigger.min.js",
@@ -470,7 +492,7 @@ const migratedChordDictionary = fs.readFileSync(path.join(dist, "chord-dictionar
 if (!/<link rel="canonical" href="https:\/\/jamtrackshub\.com\/chord-dictionary">/.test(migratedChordDictionary)) {
   fail("Chord Dictionary canonical metadata differs");
 }
-if (!/<meta name="description" content="Search guitar chords by symbol, formula, notes, and playable voicings with shape filters\.">/.test(migratedChordDictionary)) {
+if (!/<meta name="description" content="Type or pick any guitar chord, from Cmaj7 to D\/F# and G7alt, and see its notes, best shapes, inversions and simpler options\.">/.test(migratedChordDictionary)) {
   fail("Chord Dictionary description metadata differs");
 }
 if (!/<div id="vue-chord-dictionary-root"><\/div>/.test(migratedChordDictionary)) {
@@ -495,8 +517,8 @@ if (/src\/entries\/chord-dictionary\.js/.test(migratedChordDictionary)) {
   V4_STYLESHEET,
   versionedAsset("styles/tool-pages.css"),
   versionedAsset("styles/chord-dictionary.css"),
+  versionedAsset("styles/chord-finder.css"),
   "assets/vendor/gsap/gsap.min.js",
-  "assets/vendor/gsap/Flip.min.js",
   "assets/vendor/gsap/ScrollTrigger.min.js",
   versionedAsset("scripts/site-animations.js")
 ].forEach(function(asset) {
@@ -508,30 +530,6 @@ if (/assets\/vue\/chord-dictionary-[^"]+\.css/.test(migratedChordDictionary)) {
 if (/scripts\/(?:site|i18n|chord-dictionary)\.js/.test(migratedChordDictionary)) {
   fail("Chord Dictionary still loads a legacy page runtime");
 }
-
-const chordLabHtml = fs.readFileSync(path.join(dist, "chord-lab.html"), "utf8");
-if (!/<link rel="canonical" href="https:\/\/jamtrackshub\.com\/chord-lab">/.test(chordLabHtml)) {
-  fail("Chord Lab canonical metadata differs");
-}
-if (!/<div id="vue-chord-lab-root"><\/div>/.test(chordLabHtml)) {
-  fail("Chord Lab Vue mount target is missing");
-}
-if (!/<script type="module" crossorigin src="\/assets\/vue\/chord-lab-[^"]+\.js"><\/script>/.test(chordLabHtml)) {
-  fail("Chord Lab compiled Vue entry is missing");
-}
-if (/src\/entries\/chord-lab\.js/.test(chordLabHtml)) {
-  fail("Chord Lab source entry leaked into production HTML");
-}
-[
-  V4_STYLESHEET,
-  versionedAsset("styles/tool-pages.css"),
-  versionedAsset("styles/chord-dictionary.css"),
-  CHORD_LAB_STYLESHEET,
-  versionedAsset("scripts/site-animations.js")
-].forEach(function(asset) {
-  if (!chordLabHtml.includes(asset)) fail(`Chord Lab legacy asset path differs: ${asset}`);
-});
-if (!fs.existsSync(path.join(dist, "styles/chord-lab.css"))) fail("Chord Lab stylesheet is missing from dist");
 
 const migratedProgressionWriter = fs.readFileSync(path.join(dist, "progression-writer.html"), "utf8");
 if (!/<link rel="canonical" href="https:\/\/jamtrackshub\.com\/progression-writer">/.test(migratedProgressionWriter)) {
@@ -580,7 +578,7 @@ const migratedKeyFinder = fs.readFileSync(path.join(dist, "key-finder.html"), "u
 if (!/<link rel="canonical" href="https:\/\/jamtrackshub\.com\/key-finder">/.test(migratedKeyFinder)) {
   fail("Key Finder canonical metadata differs");
 }
-if (!/<meta name="description" content="Upload audio files to estimate song keys, with optional YouTube link analysis when cloud access is available\.">/.test(migratedKeyFinder)) {
+if (!/<meta name="description" content="Upload a song and estimate its musical key, with confidence, alternate keys, and links to matching scales and chords\.">/.test(migratedKeyFinder)) {
   fail("Key Finder description metadata differs");
 }
 if (!/<div id="vue-key-finder-root"><\/div>/.test(migratedKeyFinder)) {
@@ -694,6 +692,15 @@ const sourceHeaders = path.join(root, "_headers");
 const distHeaders = path.join(dist, "_headers");
 if (!fs.existsSync(distHeaders)) fail("missing _headers");
 if (!read(sourceHeaders).equals(read(distHeaders))) fail("_headers differs from source");
+
+// Old Chord Lab links move to the Chord Dictionary. A page left at the old address
+// would compete with it in search results.
+const distRedirects = path.join(dist, "_redirects");
+if (!fs.existsSync(distRedirects)) fail("missing _redirects");
+if (!read(path.join(root, "_redirects")).equals(read(distRedirects))) fail("_redirects differs from source");
+["chord-lab.html", `${CHINESE_PREFIX}/chord-lab.html`].forEach(function(page) {
+  if (fs.existsSync(path.join(dist, page))) fail(`${page} was replaced by the Chord Dictionary`);
+});
 
 copiedDirectories.forEach(function(relativeDirectory) {
   const sourceDirectory = path.join(root, relativeDirectory);
@@ -838,12 +845,6 @@ if (!fs.readFileSync(migratedChordDictionaryBundle, "utf8").includes("vue-chord-
   fail("compiled Vue Chord Dictionary mount marker is missing");
 }
 
-const chordLabBundle = vueJavaScript.find(filePath => path.basename(filePath).startsWith("chord-lab-"));
-if (!chordLabBundle) fail("missing compiled Vue Chord Lab entry");
-if (!fs.readFileSync(chordLabBundle, "utf8").includes("vue-chord-lab-root")) {
-  fail("compiled Vue Chord Lab mount marker is missing");
-}
-
 const migratedProgressionWriterBundle = vueJavaScript.find(filePath => path.basename(filePath).startsWith("progression-writer-"));
 if (!migratedProgressionWriterBundle) fail("missing compiled Vue Progression Writer entry");
 if (!fs.readFileSync(migratedProgressionWriterBundle, "utf8").includes("vue-progression-writer-root")) {
@@ -917,9 +918,6 @@ rootHtml.forEach(function(relativePath) {
   }
   if (relativePath !== "chord-dictionary.html" && /assets\/vue\/chord-dictionary-|src\/entries\/chord-dictionary\.js/i.test(html)) {
     fail(`unmigrated production HTML references the Vue Chord Dictionary entry: ${relativePath}`);
-  }
-  if (relativePath !== "chord-lab.html" && /assets\/vue\/chord-lab-|src\/entries\/chord-lab\.js/i.test(html)) {
-    fail(`unmigrated production HTML references the Vue Chord Lab entry: ${relativePath}`);
   }
   if (relativePath !== "progression-writer.html" && /assets\/vue\/progression-writer-|src\/entries\/progression-writer\.js/i.test(html)) {
     fail(`unmigrated production HTML references the Vue Progression Writer entry: ${relativePath}`);

@@ -42,7 +42,7 @@ Last updated: Jan 2, 2027, 10:41 AM
 | Goal | Start here | What you can do |
 | --- | --- | --- |
 | Play | [Backing Tracks](https://jamtrackshub.com/tracks.html) · [Song Workspace](https://jamtrackshub.com/song-workspace.html) | Filter tracks by relative-key groups, sort newest/oldest, follow available YouTube links and download practice slides; arrange chord-and-lyric charts, transpose, choose capo positions, and use Read or Performance Mode. |
-| Chords | [Chord Dictionary](https://jamtrackshub.com/chord-dictionary.html) · [Chord Lab](https://jamtrackshub.com/chord-lab.html) · [Chord Progressions](https://jamtrackshub.com/chord-progressions.html) · [Progression Writer](https://jamtrackshub.com/progression-writer.html) | Compare guitar chord voicings, work out shapes for any chord symbol, explore common progressions, write your own, save/load and duplicate them locally, and export JSON or chord diagrams. |
+| Chords | [Chord Dictionary](https://jamtrackshub.com/chord-dictionary.html) · [Chord Progressions](https://jamtrackshub.com/chord-progressions.html) · [Progression Writer](https://jamtrackshub.com/progression-writer.html) | Find the best guitar shapes for any chord symbol, explore common progressions, write your own, save/load and duplicate them locally, and export JSON or chord diagrams. |
 | Fretboard & key | [Scale Explorer](https://jamtrackshub.com/scale.html) · [Fretboard Trainer](https://jamtrackshub.com/fretboard-trainer.html) · [Key Finder](https://jamtrackshub.com/key-finder.html) | Map scales on a fretboard, learn note positions, and estimate a song's tonal center. |
 
 ## Product Showcase
@@ -65,23 +65,19 @@ Last updated: Jan 2, 2027, 10:41 AM
 
 ### Chord Dictionary
 
-[Open Chord Dictionary](https://jamtrackshub.com/chord-dictionary.html) — Choose a root and chord type to compare its formula, notes, and guitar shapes, with filters for fret position and string sets. The preview shows C major.
+[Open Chord Dictionary](https://jamtrackshub.com/chord-dictionary.html) — Type any chord symbol, such as Gmaj7add13, D/F#, E7b9b13 or G7alt, or pick a root and chord type. The page shows the chord's notes and its five best guitar shapes, then every other playable shape, with buttons for inversions, filters for fret position and lowest string, playback, and a PNG download. Rootless funk and jazz grips are marked, and "Too hard to play?" suggests simpler chords. The preview shows Cmaj7.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v4-1-2/chord-dictionary-light.jpg" alt="Chord Dictionary with root and chord-type controls and the selected C major formula and notes" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/chord-dictionary-light.jpg" alt="Chord Dictionary with the chord name field, root and chord-type buttons, and the notes of Cmaj7" width="100%" />
 </p>
 
-### Chord Lab
-
-[Open Chord Lab](https://jamtrackshub.com/chord-lab.html) — Type any chord symbol, such as Gmaj7add13, D/F#, E7b9b13 or G7alt, and get the five best guitar shapes with near-fret and root filters, every other playable shape, playback and a PNG download. Rootless funk and jazz grips are included and marked, and "Too hard to play?" suggests the same chord with fewer notes, a close relative, or an easier chord with a different color.
-
 <p align="center">
-  <img src="assets/readme/screenshots-v4-1-2/chord-lab-light.jpg" alt="Chord Lab results for Gmaj7add13 with near-fret and root filters and the five best guitar shapes, including a rootless funk and jazz grip" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/chord-dictionary-shapes-light.jpg" alt="The five best guitar shapes for Cmaj7 with inversion buttons, filters, and simpler chords" width="100%" />
 </p>
 
 ### Key Finder
 
-[Open Key Finder](https://jamtrackshub.com/key-finder.html) — Upload audio to estimate its likely key or tonal center, or try a YouTube link when the analysis service can access the video. Results are listening aids, not guarantees; audio upload or the optional local helper offers an alternative when YouTube access fails.
+[Open Key Finder](https://jamtrackshub.com/key-finder.html) — Upload audio to estimate its likely key or tonal center. Results are listening aids, not guarantees.
 
 <p align="center">
   <img src="assets/readme/screenshots-v4-1-2/key-finder-light.jpg" alt="Key Finder with the analyzer connected, Quick and Detailed modes, and the audio upload area" width="100%" />
@@ -126,10 +122,10 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 
 #### Chord Progressions
 
-[Open Chord Progressions](https://jamtrackshub.com/chord-progressions.html) — Select a key and compare common progressions using triads or seventh chords with guitar shapes.
+[Open Chord Progressions](https://jamtrackshub.com/chord-progressions.html) — Pick a key and hear common progressions in triads or seventh chords, with a guitar shape for every chord, an adjustable tempo and a loop.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v4-1-2/chord-progressions-light.jpg" alt="Chord Progressions explorer with the major and minor tonic picker" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/chord-progressions-light.jpg" alt="Chord Progressions in C major with the key buttons, tempo and loop controls, style tabs and the chords to play" width="100%" />
 </p>
 
 #### Fretboard Trainer
@@ -247,6 +243,7 @@ The frontend is a Vue 3 multi-page application built with Vite: 14 visible HTML 
 | `scripts/song-workspace-core.js`, `scripts/song-workspace-storage.js`, `scripts/song-workspace-import.js` | Retained Song Workspace domain, browser storage, and import modules. |
 | `locales/`, `styles/` | English/Traditional Chinese text and shared/page styling. |
 | `data/tracks.json` | Canonical track identities, music metadata, covers, YouTube and download links. |
+| `tools/scripts/cover-thumbnails.mjs`, `chinese-pages.js` | Build steps: cover thumbnails for every track, and the `/zh-TW/` pages with their Chinese titles and descriptions. |
 | `slides/`, `downloads/`, `assets/` | Practice resources, artwork, and README/analytics images. |
 | `api-server/` | FastAPI key-analysis service and Python dependencies. |
 | `worker.js`, `functions/api/` | Site Worker and API handlers, including feedback/subscription services. |

@@ -13,6 +13,12 @@ export const RELATIVE_KEY_GROUPS = Object.freeze([
   { id: "b-gsharpm", label: "B/G#m", keys: ["B major", "G# minor", "Ab minor"] }
 ]);
 
+// Catalog files are listed as "slides/w19.html"; pages under /zh-TW/ need the root.
+export function fromSiteRoot(url) {
+  const value = String(url || "#").trim();
+  return /^(?:slides|downloads)\//.test(value) ? `/${value}` : value;
+}
+
 export function normalizeTrack(track = {}) {
   return {
     id: String(track.id || "").trim(),
@@ -25,8 +31,8 @@ export function normalizeTrack(track = {}) {
     bpm: String(track.bpm || "").trim(),
     coverUrl: String(track.coverUrl || "").trim(),
     youtubeUrl: String(track.youtubeUrl || "#").trim(),
-    slidesUrl: String(track.slidesUrl || "#").trim(),
-    downloadUrl: String(track.downloadUrl || "#").trim()
+    slidesUrl: fromSiteRoot(track.slidesUrl),
+    downloadUrl: fromSiteRoot(track.downloadUrl)
   };
 }
 
@@ -76,7 +82,7 @@ export function groupsFromSearch(search, groups = RELATIVE_KEY_GROUPS) {
   ))).map(group => group.id);
 }
 
-export async function loadTracks({ fetchImpl = globalThis.fetch, url = "data/tracks.json" } = {}) {
+export async function loadTracks({ fetchImpl = globalThis.fetch, url = "/data/tracks.json" } = {}) {
   const response = await fetchImpl(url, { cache: "no-store" });
   if (!response.ok) throw new Error("Could not load data/tracks.json");
   const tracks = await response.json();

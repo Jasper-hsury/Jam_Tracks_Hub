@@ -5,6 +5,8 @@ import englishMessages from "../../locales/en/common.json";
 import traditionalChineseMessages from "../../locales/zh-TW/common.json";
 import TrackTitle from "../components/home/TrackTitle.vue";
 import { useSiteLocale } from "../i18n/useSiteLocale.js";
+import { coverImage } from "../services/trackCovers.mjs";
+import { fromSiteRoot } from "../services/tracksData.mjs";
 import {
   submitSubscription,
   validateSubscriberEmail
@@ -24,7 +26,7 @@ const workflowGroups = [
     sideStart: true,
     tools: [
       { href: "tracks.html", title: "tracks", copy: "02", no: "A1" },
-      { href: "/song-workspace", title: "songWorkspace", workspace: true, no: "A2" }
+      { href: "song-workspace.html", title: "songWorkspace", workspace: true, no: "A2" }
     ]
   },
   {
@@ -32,8 +34,7 @@ const workflowGroups = [
     side: "a",
     tools: [
       { href: "chord-dictionary.html", title: "dictionary", copy: "04", no: "A3" },
-      { href: "chord-lab.html", title: "chordLab", copy: "chordLab", no: "A4" },
-      { href: "chord-progressions.html", title: "progressions", copy: "10", no: "A5" }
+      { href: "chord-progressions.html", title: "progressions", copy: "10", no: "A4" }
     ]
   },
   {
@@ -58,7 +59,7 @@ const releases = releaseIds
   .map(id => trackCatalog.find(track => track.id === id))
   .filter(Boolean);
 
-const { language } = useSiteLocale();
+const { language, localePath } = useSiteLocale();
 const localeMessages = computed(() => messages[language.value] || messages.en);
 const home = computed(() => localeMessages.value.home);
 const tracks = computed(() => localeMessages.value.pages.tracks);
@@ -177,7 +178,7 @@ async function handleSubscribe() {
               </div>
               <div class="v3-sleeve">
                 <span class="v3-sleeve-brand">Jam Tracks Hub</span>
-                <img class="v3-sleeve-art" :src="'assets/images/icon.png'" alt="" width="2048" height="2048" decoding="async" />
+                <img class="v3-sleeve-art" :src="'/assets/images/icon.png'" alt="" width="2048" height="2048" decoding="async" />
                 <span class="v3-sleeve-stage-line"></span>
                 <span class="v3-sleeve-tagline">{{ home.hero.tagline }}</span>
               </div>
@@ -204,7 +205,7 @@ async function handleSubscribe() {
               <svg viewBox="0 0 24 24" width="15" height="15"><path d="M7 4.5v15l13-7.5z"></path></svg>
             </span>
           </a>
-          <a href="/song-workspace" class="secondary-button">{{ home.hero.openSongWorkspace }}</a>
+          <a :href="localePath('/song-workspace')" class="secondary-button">{{ home.hero.openSongWorkspace }}</a>
         </div>
       </div>
     </section>
@@ -280,7 +281,7 @@ async function handleSubscribe() {
               rel="noopener noreferrer"
               :aria-label="youtubeAriaLabel(track)"
             >
-              <img :src="track.coverUrl" alt="" loading="lazy" />
+              <img v-bind="coverImage(track.coverUrl)" sizes="(max-width: 760px) 92vw, 440px" alt="" loading="lazy" />
             </a>
             <div class="release-copy">
               <p class="release-number">{{ track.id }}</p>
@@ -296,7 +297,7 @@ async function handleSubscribe() {
               </p>
               <div class="release-actions">
                 <a :href="track.youtubeUrl" class="text-link" target="_blank" rel="noopener noreferrer">YouTube</a>
-                <a :href="track.slidesUrl" class="text-link">{{ tracks.downloadSlides }}</a>
+                <a :href="fromSiteRoot(track.slidesUrl)" class="text-link">{{ tracks.downloadSlides }}</a>
               </div>
             </div>
           </article>

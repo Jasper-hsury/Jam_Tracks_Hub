@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { writeChinesePages } = require("./chinese-pages.js");
 
 const root = path.resolve(__dirname, "../..");
 const dist = path.join(root, "dist");
@@ -9,9 +10,9 @@ const skippedLargeAssets = [];
 
 const rootFiles = [
   "_headers",
+  "_redirects",
   "404.html",
   "chord-dictionary.html",
-  "chord-lab.html",
   "chord-progressions.html",
   "feedback.html",
   "fretboard-trainer.html",
@@ -81,6 +82,7 @@ if (!fs.existsSync(dist)) {
 
 rootFiles.forEach(copyFile);
 directories.forEach(copyDirectory);
+writeChinesePages(root, dist);
 
 console.log(`Cloudflare static site prepared at ${path.relative(root, dist)}`);
 if (skippedLargeAssets.length) {

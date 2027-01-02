@@ -662,7 +662,6 @@ html[data-theme="light"] .language-switch-button:hover {
 
 .primary-button,
 .track-link,
-.select-key-button,
 .key-button {
     color: var(--primary-button-text);
     background-color: var(--primary-button-background);
@@ -672,7 +671,6 @@ html[data-theme="light"] .language-switch-button:hover {
 .primary-button,
 .secondary-button,
 .track-link,
-.select-key-button,
 .key-button,
 .progression-play-button,
 .progression-save-button,
@@ -686,7 +684,6 @@ html[data-theme="light"] .language-switch-button:hover {
 .primary-button::before,
 .secondary-button::before,
 .track-link::before,
-.select-key-button::before,
 .key-button::before,
 .progression-play-button::before,
 .progression-save-button::before,
@@ -707,7 +704,6 @@ html[data-theme="light"] .language-switch-button:hover {
 .primary-button > *,
 .secondary-button > *,
 .track-link > *,
-.select-key-button > *,
 .key-button > *,
 .progression-play-button > *,
 .progression-save-button > *,
@@ -718,7 +714,6 @@ html[data-theme="light"] .language-switch-button:hover {
 
 .primary-button:hover,
 .track-link:hover,
-.select-key-button:hover,
 .key-button:hover,
 #backToTopBtn:hover {
     color: var(--primary-button-hover-text);
@@ -731,7 +726,6 @@ html[data-theme="light"] .language-switch-button:hover {
 .primary-button:hover::before,
 .secondary-button:hover::before,
 .track-link:hover::before,
-.select-key-button:hover::before,
 .key-button:hover::before,
 .progression-play-button:hover::before,
 .progression-save-button:hover::before,
@@ -743,7 +737,6 @@ html[data-theme="light"] .language-switch-button:hover {
 .primary-button:active,
 .secondary-button:active,
 .track-link:active,
-.select-key-button:active,
 .key-button:active,
 .progression-play-button:active,
 .progression-save-button:active,
@@ -1034,7 +1027,6 @@ html[data-theme="light"] .language-switch-button:hover {
 .secondary-button:focus-visible,
 .track-link:focus-visible,
 .key-button:focus-visible,
-.select-key-button:focus-visible,
 .favorite-track-button:focus-visible,
 .progression-play-button:focus-visible,
 .progression-save-button:focus-visible,
@@ -1123,8 +1115,6 @@ html[data-theme="light"] ::selection {
 }
 
 .key-result h3,
-.selected-key-heading h3,
-.progression-section h4,
 .saved-progression-section h4 {
     color: var(--gold-light);
 }
@@ -1133,11 +1123,6 @@ html[data-theme="light"] ::selection {
     color: var(--text-body);
 }
 
-.progression-numerals {
-    color: var(--gold);
-}
-
-.progression-style,
 .interval-name,
 .progression-separator,
 .saved-progression-item span,
@@ -1196,17 +1181,6 @@ html[data-theme="light"] ::selection {
     accent-color: var(--chord-control);
 }
 
-.progression-chord-token.is-current {
-    color: var(--chord-accent-text);
-    background: var(--chord-accent);
-}
-
-.progression-chord-token.is-next {
-    color: var(--chord-control);
-    background: var(--chord-accent-soft);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chord-control) 42%, transparent);
-}
-
 .progression-card.is-playing {
     border-color: color-mix(in srgb, var(--chord-control) 62%, transparent);
     box-shadow:
@@ -1254,21 +1228,6 @@ html[data-theme="light"] .progression-writer-shape-picker-modal {
     --diagram-open-tone-background: #f2e5d6;
     --diagram-open-tone-border: rgba(154, 104, 67, 0.26);
     --diagram-grid-line: rgba(93, 82, 72, 0.5);
-}
-
-html[data-theme="light"] .key-selector .select-key-button:hover,
-html[data-theme="light"] .key-selector .key-button:hover:not(.is-selected) {
-    color: var(--light-button-hover-text);
-    background: var(--light-button-hover-background);
-    border-color: var(--light-button-hover-border);
-    box-shadow: var(--light-button-hover-shadow);
-}
-
-html[data-theme="light"] .key-selector .key-button.is-selected:hover {
-    color: var(--chord-accent-text);
-    background: var(--chord-accent-hover);
-    border-color: color-mix(in srgb, var(--chord-control) 42%, transparent);
-    box-shadow: 0 5px 0 rgba(var(--ink-rgb), 0.12), 0 18px 30px rgba(var(--ink-rgb), 0.12);
 }
 
 html[data-theme="light"] .progression-card-actions button {
@@ -1346,7 +1305,7 @@ html[data-theme="light"] .scale-advice-detail {
 
 /* Cross-page state normalization */
 :where(button, input, select, textarea):disabled,
-:where(.primary-button, .secondary-button, .track-link, .select-key-button, .key-button)[aria-disabled="true"] {
+:where(.primary-button, .secondary-button, .track-link, .key-button)[aria-disabled="true"] {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
     filter: saturate(0.78);
@@ -1361,7 +1320,7 @@ html[data-theme="light"] .scale-advice-detail {
 }
 
 :where(button, input, select, textarea):disabled:hover,
-:where(.primary-button, .secondary-button, .track-link, .select-key-button, .key-button)[aria-disabled="true"]:hover {
+:where(.primary-button, .secondary-button, .track-link, .key-button)[aria-disabled="true"]:hover {
     color: color-mix(in srgb, var(--text-subtle) 82%, transparent);
     background-color: var(--disabled-background);
     border-color: var(--disabled-border);
@@ -1423,7 +1382,6 @@ html[data-theme="light"] .scale-advice-detail {
 
 .result-mode-button.active,
 .key-button.is-selected,
-.progression-extension-option.is-selected,
 .progression-writer-saved-item.is-active {
     transition:
         color 0.18s ease,
@@ -1433,8 +1391,7 @@ html[data-theme="light"] .scale-advice-detail {
         transform 0.18s ease;
 }
 
-.key-button.is-selected:hover,
-.progression-extension-option.is-selected:hover {
+.key-button.is-selected:hover {
     color: var(--chord-accent-text);
     background: var(--chord-accent-hover);
     border-color: var(--chord-accent-hover);
@@ -1456,12 +1413,10 @@ html[data-theme="light"] :is(
     .helper-start-button,
     .analyze-file-button,
     .history-item-button,
-    .select-key-button,
     .key-button,
     .progression-play-button,
     .progression-save-button,
     .progression-export-button,
-    .progression-extension-option,
     .progression-download-button,
     .transpose-controls button,
     .favorite-track-button,
@@ -1613,7 +1568,6 @@ html[data-theme="light"] :is(
     .primary-button::before,
     .secondary-button::before,
     .track-link::before,
-    .select-key-button::before,
     .key-button::before,
     .progression-play-button::before,
     .progression-save-button::before,
@@ -1715,13 +1669,11 @@ html[data-theme="light"] :is(
     .primary-button,
     .secondary-button,
     .track-link,
-    .select-key-button,
     .key-button,
     .progression-play-button,
     .progression-save-button,
     .progression-export-button,
     .result-mode-button,
-    .progression-extension-option,
     .key-mode-switch,
     .key-mode-label,
     .key-mode-toggle-handle,
@@ -1769,7 +1721,6 @@ html[data-theme="light"] :is(
     .primary-button::before,
     .secondary-button::before,
     .track-link::before,
-    .select-key-button::before,
     .key-button::before,
     .progression-play-button::before,
     .progression-save-button::before,

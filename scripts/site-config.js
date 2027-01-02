@@ -15,7 +15,6 @@
 
     window.JASPER_MUSIC_CONFIG = {
         apiBaseUrl,
-        productionApiBaseUrl,
-        youtubeHelperBaseUrl: "http://localhost:8765"
+        productionApiBaseUrl
     };
 })();

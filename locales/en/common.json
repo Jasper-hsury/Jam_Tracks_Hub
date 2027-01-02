@@ -10,13 +10,13 @@
   "nav": {
     "home": "Home",
     "tracks": "Tracks",
+    "chords": "Chords",
     "chordDictionary": "Chord Dictionary",
     "scaleExplorer": "Scale Explorer",
     "keyFinder": "Key Finder",
     "chordProgressions": "Chord Progressions",
     "songWorkspace": "Song Workspace",
     "fretboardTrainer": "Fretboard Trainer",
-    "chordLab": "Chord Lab",
     "about": "About",
     "tools": "Tools",
     "appearance": "Appearance",
@@ -54,7 +54,6 @@
     "chordProgressions": "Chord Progressions | Jam Tracks Hub",
     "songWorkspace": "Song Workspace | Jam Tracks Hub",
     "progressionWriter": "Write Your Own Progression | Jam Tracks Hub",
-    "chordLab": "Chord Lab | Jam Tracks Hub",
     "fretboardTrainer": "Fretboard Trainer | Jam Tracks Hub",
     "feedback": "Feedback | Jam Tracks Hub",
     "privacy": "Privacy & User Content | Jam Tracks Hub",
@@ -67,8 +66,14 @@
       "title": "Jam Tracks Hub",
       "tagline": "Capture the Feeling. Compose the Meaning.",
       "stageTaglines": {
-        "day": ["House lights up.", "Let's rehearse."],
-        "night": ["Lights down.", "You're on."]
+        "day": [
+          "House lights up.",
+          "Let's rehearse."
+        ],
+        "night": [
+          "Lights down.",
+          "You're on."
+        ]
       },
       "volume": "Volume {{number}}",
       "description": "Original practice tracks and focused tools for musicians who want to listen, understand harmony, map the fretboard, and create with purpose.",
@@ -89,8 +94,7 @@
       "keyFinder": "Key Finder",
       "progressions": "Chord Progressions",
       "trainer": "Fretboard Trainer",
-      "songWorkspace": "Song Workspace",
-      "chordLab": "Chord Lab"
+      "songWorkspace": "Song Workspace"
     },
     "workflow": {
       "label": "Choose a music workflow",
@@ -177,11 +181,11 @@
       "01": "Practice",
       "02": "Browse tracks by key, then sort newest or oldest first.",
       "03": "Reference",
-      "04": "Compare formulas, notes, root strings, and compact guitar shapes.",
+      "04": "Type or pick any chord to see its notes, five best shapes, inversions and simpler options.",
       "05": "Visualize",
       "06": "Map scales across 15- or 22-fret necks and download a labeled PNG.",
       "07": "Analyze",
-      "08": "Upload audio or paste a YouTube link to inspect the likely tonal center.",
+      "08": "Upload a song to find its likely tonal center.",
       "09": "Create",
       "10": "Choose a key and explore common progressions for writing.",
       "11": "Train",
@@ -195,12 +199,11 @@
       "19": "Jam Tracks Hub is designed and built by Jasper as a focused place for the tools he actually needs while practicing. It puts original backing tracks, practical music-theory tools, and a local-first Song Workspace in one place, so you can move naturally from listening and learning to organizing your own songs.",
       "23": "Questions, collaborations, or track suggestions? Feel free to get in touch.",
       "25": "Watch on YouTube",
-      "27": "Get notified when a new weekly backing track is released.",
+      "27": "Get notified when a new backing track is released.",
       "28": "Subscribe",
       "29": "Give Feedback",
       "30": "Contact",
-      "31": "Sent",
-      "chordLab": "Type any chord symbol and get the five best guitar shapes, rootless grips included."
+      "31": "Sent"
     }
   },
   "pages": {
@@ -228,136 +231,245 @@
     },
     "toolShell": {
       "standardTuning": "Standard tuning · E A D G B E",
-      "uploadFirst": "Upload first · YouTube optional"
-    },
-    "chordLab": {
-      "title": "Chord Lab",
-      "eyebrow": "Advanced chords • Best voicings • Simpler options",
-      "tagline": "Type any chord. Get the best ways to play it.",
-      "dictionaryHint": "Looking for basic chords?",
-      "dictionaryLink": "Open the Chord Dictionary",
-      "inputLabel": "Chord name",
-      "inputPlaceholder": "e.g. Gmaj7add13, D/F#, G7alt",
-      "submit": "Find shapes",
-      "inputHint": "# / b and ♯ / ♭ both work, and so do brackets like G7(b9).",
-      "examplesTitle": "Syntax examples · tap to try",
-      "exampleGroups": {
-        "seventh": "Sevenths",
-        "add": "add",
-        "sus": "sus",
-        "extended": "Extensions",
-        "altered": "#11 · b9 · b13",
-        "slash": "Slash",
-        "omit": "omit",
-        "alt": "alt",
-        "sixth": "6 · 6/9",
-        "minorMajor": "m(maj7)",
-        "dimAug": "dim · aug"
-      },
-      "resultKicker": "Result",
-      "tonesLabel": "Chord tones",
-      "optionalTag": "optional",
-      "optionalNote": "Optional tones such as {{tones}} are often left out to keep the grip playable.",
-      "bassNote": "The bass note {{note}} sits on the lowest string.",
-      "nearFret": "Near fret",
-      "nearBest": "Best",
-      "nearOpen": "Open",
-      "rootFilter": "Root",
-      "rootAll": "All",
-      "rootIncluded": "With root",
-      "rootless": "Rootless",
-      "download": "Download PNG",
-      "downloading": "Preparing…",
-      "rootlessTitle": "Rootless shapes",
-      "rootlessNote": "leave out the root, which is common in funk and jazz where the bass or keys covers it. Every other shape on this site includes the root, so these are marked.",
-      "topTitle": "The {{count}} best shapes",
-      "allTitle": "All shapes",
-      "sortBest": "Ranked by stretch, finger count and how complete the chord is.",
-      "sortOpen": "Shapes with open strings first.",
-      "sortNear": "Sorted by distance from fret {{fret}}.",
-      "showAll": "View all shapes ({{count}})",
-      "showTop": "Back to the top {{count}}",
-      "showMore": "Show more",
-      "rank": "#{{rank}}",
-      "fretPosition": "Fret {{fret}}",
-      "openPosition": "Open strings",
-      "meta": "Span {{span}} · {{fingers}} fingers",
-      "metaOne": "Span {{span}} · 1 finger",
-      "metaOpen": "Open strings only",
-      "rootlessTag": "Rootless · funk / jazz",
-      "rootlessCardNote": "The root is left to the bass.",
-      "playShape": "Play {{name}} {{frets}}",
-      "playing": "Playing",
-      "diagramLabel": "{{name}} shape {{rank}}: {{frets}}. Tones: {{tones}}.",
-      "simplifyButton": "Too hard to play? See slightly simpler chords.",
-      "simplifyLead": "Three steps: drop a note, swap to a close relative, then change the color.",
-      "tier1Title": "Sounds almost the same",
-      "tier1Sub": "The same chord with fewer notes.",
-      "tier2Title": "A close relative",
-      "tier2Sub": "A nearby chord; the overall sound stays.",
-      "tier3Title": "Easier, different color",
-      "tier3Sub": "Easier to play, but the character changes.",
-      "simplifyEmpty": "This chord is already about as simple as it gets.",
-      "changeOmit": "Leave out {{tones}}",
-      "changeSame": "Same notes, easier grip",
-      "changeRemove": "Drop {{tones}}",
-      "changeAdd": "Add {{tones}}",
-      "changeDropBass": "Bass {{note}} goes to the bass player",
-      "toneWithNote": "{{label}} ({{note}})",
-      "listSeparator": ", ",
-      "legendTitle": "Colors",
-      "legendRoot": "Root",
-      "legendThird": "Third",
-      "legendFifth": "Fifth",
-      "legendSeventh": "Seventh",
-      "legendExtension": "Extensions, sus and added tones",
-      "errorEmpty": "Type a chord name to start.",
-      "errorRoot": "Start with a root note from A to G, for example Gmaj7.",
-      "errorQuality": "Couldn't read “{{text}}”. Try one of the examples.",
-      "noShapes": "No playable shape fits within four frets. Try the simpler chords below.",
-      "imageShapes": "Recommended shapes",
-      "downloaded": "Chord shapes image downloaded.",
-      "downloadedSvg": "Chord shapes image downloaded as SVG."
+      "audioFormats": "Audio files up to 60 MB"
     },
     "chordDictionary": {
       "title": "Chord Dictionary",
-      "tagline": "Name the harmony. See the notes. Find a shape.",
+      "tagline": "Type or pick any chord. Get the best ways to play it.",
       "eyebrow": "Chord tones • formulas • guitar shapes",
-      "step": "Step 1",
-      "browseTitle": "Choose a root and chord type",
-      "searchLabel": "Chord symbol or type",
-      "searchPlaceholder": "Try Cm7, CM7, C7, suspended...",
+      "pickerLabel": "Choose a chord",
+      "inputLabel": "Chord name",
+      "inputPlaceholder": "e.g. Gmaj7add13, D/F#, G7alt",
+      "submit": "Find shapes",
+      "unread": "Couldn't read “{{text}}”.",
+      "unreadEmpty": "Type a chord name to start.",
+      "tryName": "Try a name like Cmaj7 or G7alt.",
+      "didYouMean": "Did you mean",
+      "closestShown": "The shapes below are for {{chord}}, the closest chord.",
       "rootNote": "Root note",
-      "selectedChord": "Selected chord",
-      "playChord": "Play chord",
-      "playing": "Playing",
-      "symbol": "Symbol",
-      "formula": "Formula",
-      "notes": "Notes",
+      "categoriesLabel": "Chord categories",
+      "typesLabel": "Chord types",
+      "customType": "Combined chord",
+      "customDescription": "Built from the symbols you typed, with every note listed here.",
+      "partialNoteOne": "One hand can't hold every note of {{name}}. Each shape below leaves out one note, marked on its card.",
+      "partialNote": "One hand can't hold every note of {{name}}. Each shape below leaves out {{count}} notes, marked on its card.",
+      "tonesLabel": "Chord tones",
       "relatedTools": "Related music tools",
-      "availableShapes": "Available guitar shapes",
-      "shapeHelp": "Standard tuning E A D G B E. Shapes use at most four adjacent frets. X means mute; O means open.",
-      "findingShapes": "Finding shapes",
-      "noShapes": "No shapes found",
-      "shapeCount_one": "{{count}} shape found",
-      "shapeCount_other": "{{count}} shapes found",
-      "shapeCountFiltered_one": "{{count}} of {{total}} shape shown",
-      "shapeCountFiltered_other": "{{count}} of {{total}} shapes shown",
-      "position": "Position",
-      "near": "Near {{fret}}",
-      "rootString": "Root string",
-      "stringSet": "String set",
-      "allShapes": "All shapes",
-      "topThree": "1-3 triads",
-      "topFour": "1-4 triads / 7ths",
-      "topFive": "1-5 triads / 7ths",
-      "pageStatus": "Page {{page}} of {{total}}",
-      "viewScale": "View matching scale",
+      "viewScale": "View scale: {{scale}}",
       "buildProgressions": "Build progressions from this root",
-      "practiceNotes": "Practice fretboard notes",
-      "rootPosition": "Root pos.",
-      "muted": "muted",
-      "open": "open"
+      "inversions": "Inversions",
+      "rootPosition": "Root position",
+      "bestTitle": "The {{count}} best shapes",
+      "matchTitle": "Shapes matching your filters",
+      "allTitle": "All shapes",
+      "filters": "Filters",
+      "filtersOn": "Filters (on)",
+      "position": "Position",
+      "lowestString": "Lowest note on",
+      "open": "Open",
+      "fretPosition": "Fret {{fret}}",
+      "string6": "6th string",
+      "string5": "5th string",
+      "string4": "4th string",
+      "noShapes": "No shapes match these filters. Try another position or string.",
+      "mostCommon": "Most common",
+      "rootless": "Rootless",
+      "leavesOut": "Leaves out {{tones}}",
+      "toneWithNote": "{{label}} ({{note}})",
+      "listSeparator": ", ",
+      "diagramLabel": "{{name}} shape: {{frets}}. Tones: {{tones}}.",
+      "playShape": "Play {{name}} {{frets}}",
+      "showAll": "View all {{count}} shapes",
+      "showMore": "Show more",
+      "showLess": "Back to the top 5",
+      "download": "Download PNG",
+      "downloading": "Preparing…",
+      "downloaded": "Chord shapes image downloaded.",
+      "downloadedSvg": "Chord shapes image downloaded as SVG.",
+      "imageShapes": "Recommended shapes",
+      "simplifyTitle": "Too hard to play?",
+      "simplifyLead": "Try one of these simpler chords. Tap to see its shapes.",
+      "changeRemove": "Drop {{tones}}",
+      "changeAdd": "Add {{tones}}",
+      "changeDropBass": "Bass note goes to the bass player",
+      "changeSame": "Same notes",
+      "categories": {
+        "triads": {
+          "name": "Triads"
+        },
+        "seventh": {
+          "name": "Sevenths"
+        },
+        "sixth-added": {
+          "name": "Sixth & added"
+        },
+        "extended": {
+          "name": "Extended"
+        },
+        "suspended-power": {
+          "name": "Sus & power"
+        },
+        "altered": {
+          "name": "Altered"
+        },
+        "more": {
+          "name": "More examples"
+        }
+      },
+      "types": {
+        "major": {
+          "name": "Major",
+          "description": "The basic major triad: stable, open, and resolved."
+        },
+        "minor": {
+          "name": "Minor",
+          "description": "The basic minor triad: darker, inward, and emotional."
+        },
+        "diminished": {
+          "name": "Diminished",
+          "description": "A tense, symmetrical triad built from two minor thirds."
+        },
+        "augmented": {
+          "name": "Augmented",
+          "description": "A bright, unsettled triad with a raised fifth."
+        },
+        "dominant7": {
+          "name": "Dominant 7",
+          "description": "A bluesy dominant color that wants to resolve."
+        },
+        "major7": {
+          "name": "Major 7",
+          "description": "A bright major sound with a soft, floating seventh."
+        },
+        "minor7": {
+          "name": "Minor 7",
+          "description": "A minor sound with a smooth, jazzy seventh."
+        },
+        "minorMajor7": {
+          "name": "Minor Major 7",
+          "description": "A minor triad with a dramatic natural seventh."
+        },
+        "diminished7": {
+          "name": "Diminished 7",
+          "description": "A fully symmetrical diminished chord with intense movement."
+        },
+        "halfDiminished7": {
+          "name": "Half-Diminished 7",
+          "description": "A tense minor seventh flat five color for jazz and leading motion."
+        },
+        "sixth": {
+          "name": "Major 6",
+          "description": "A major triad colored by a sweet, consonant sixth."
+        },
+        "minor6": {
+          "name": "Minor 6",
+          "description": "A minor chord with a sophisticated natural sixth."
+        },
+        "add9": {
+          "name": "Add 9",
+          "description": "A major triad with an added ninth and no seventh."
+        },
+        "minorAdd9": {
+          "name": "Minor Add 9",
+          "description": "A minor triad with a spacious added ninth."
+        },
+        "sixNine": {
+          "name": "6 / 9",
+          "description": "A polished major sound combining the sixth and ninth."
+        },
+        "ninth": {
+          "name": "Dominant 9",
+          "description": "A dominant seventh expanded with a colorful ninth."
+        },
+        "major9": {
+          "name": "Major 9",
+          "description": "A lush major seventh with an added ninth."
+        },
+        "minor9": {
+          "name": "Minor 9",
+          "description": "A broad, mellow minor seventh with an added ninth."
+        },
+        "eleventh": {
+          "name": "Dominant 11",
+          "description": "A dense dominant sound extending through the eleventh."
+        },
+        "minor11": {
+          "name": "Minor 11",
+          "description": "An expansive minor sound often voiced without every chord tone."
+        },
+        "thirteenth": {
+          "name": "Dominant 13",
+          "description": "A rich dominant chord whose characteristic color is the thirteenth."
+        },
+        "major13": {
+          "name": "Major 13",
+          "description": "A wide major color combining the natural seventh, ninth, and thirteenth."
+        },
+        "minor13": {
+          "name": "Minor 13",
+          "description": "A soulful minor extension with a natural thirteenth."
+        },
+        "sus2": {
+          "name": "Suspended 2",
+          "description": "A suspended sound that replaces the third with the second."
+        },
+        "sus4": {
+          "name": "Suspended 4",
+          "description": "A suspended sound that replaces the third with the fourth."
+        },
+        "sevenSus4": {
+          "name": "7 Sus 4",
+          "description": "A dominant seventh chord with the third suspended to the fourth."
+        },
+        "power": {
+          "name": "Power Chord",
+          "description": "Root and fifth only: direct, neutral, and ideal for distorted guitar."
+        },
+        "sevenFlat5": {
+          "name": "7 Flat 5",
+          "description": "A dominant seventh with a lowered fifth."
+        },
+        "sevenSharp5": {
+          "name": "7 Sharp 5",
+          "description": "A dominant seventh with a raised fifth."
+        },
+        "sevenFlat9": {
+          "name": "7 Flat 9",
+          "description": "A dominant seventh with a tense flat ninth."
+        },
+        "sevenSharp9": {
+          "name": "7 Sharp 9",
+          "description": "A dominant sound combining major and minor-third colors."
+        },
+        "nineSus4": {
+          "name": "9 Sus 4",
+          "description": "A dominant ninth with the third replaced by the fourth."
+        },
+        "thirteenFlat9": {
+          "name": "13 Flat 9",
+          "description": "A dense altered dominant combining a flat ninth and natural thirteenth."
+        },
+        "altered7": {
+          "name": "Altered Dominant",
+          "description": "Fifths and ninths both altered: the tensest dominant color."
+        },
+        "major7Sharp11": {
+          "name": "Major 7 Sharp 11",
+          "description": "A major seventh with a bright, floating raised eleventh."
+        },
+        "major7Add13": {
+          "name": "Major 7 Add 13",
+          "description": "A major seventh colored by an added thirteenth."
+        },
+        "sevenFlat9Flat13": {
+          "name": "7 Flat 9 Flat 13",
+          "description": "A dark dominant that often resolves to a minor chord."
+        },
+        "add11": {
+          "name": "Add 11",
+          "description": "A major triad with an added eleventh and no seventh."
+        }
+      }
     },
     "scaleExplorer": {
       "title": "Scale Explorer",
@@ -402,47 +514,27 @@
       "tagline": "Listen deeper. Find the tonal center.",
       "eyebrow": "Audio upload • key estimate • tempo",
       "analyzeTitle": "Analyze a Song",
-      "intro": "Upload an audio file for the most reliable key estimate. YouTube link analysis is available as a secondary option when cloud access or the local helper can reach the video.",
+      "intro": "Upload a song to estimate its key. MP3 and WAV files give the most reliable results.",
       "checkingApi": "Checking API...",
-      "checkingYoutube": "Checking YouTube access...",
       "apiReady": "Analyzer ready",
       "apiStarting": "API starting...",
       "apiOffline": "Analyzer unavailable",
       "apiPreview": "Not on previews",
-      "helperReady": "YouTube Helper ready",
-      "helperOffline": "YouTube Helper offline",
-      "cloudBlocked": "Cloud API blocked by YouTube",
-      "startHelper": "Start Helper",
       "quick": "Quick",
       "detailed": "Detailed",
       "resultDetail": "Result detail",
       "wakingTitle": "Waking the analyzer",
       "wakingCopy": "The first request after an idle period can take a few seconds.",
       "unavailableTitle": "Analyzer unavailable",
-      "unavailableCopy": "Refresh in a moment, or use the local helper/upload fallback.",
+      "unavailableCopy": "Wait a moment, then refresh the page and try again.",
       "previewTitle": "Analyzer off on previews",
       "previewCopy": "Preview builds can't reach the analyzer. Open jamtrackshub.com to analyze a song.",
       "openServiceStatus": "Open service status",
-      "uploadDivider": "Recommended: upload audio",
       "audioFile": "Audio file",
       "chooseAudioFile": "Choose an audio file",
       "audioRequirements": "MP3/WAV recommended. MP4 or WEBM should be audio-only and under 25 MB.",
       "analyzeFile": "Analyze File",
       "uploadPrivacy": "Your upload is used only for analysis and is deleted from temporary storage when the job finishes.",
-      "youtubeDivider": "Optional: YouTube link",
-      "youtubePlaceholder": "https://youtu.be/...",
-      "youtubeLink": "YouTube link",
-      "analyzeLink": "Analyze Link",
-      "youtubePrivacy": "YouTube analysis depends on cloud download access. If YouTube blocks the server, use the local helper or upload an audio file instead.",
-      "helperSetup": "Local Helper setup instructions",
-      "helperSummary": "Local Helper fallback",
-      "helperLead": "Use this only for YouTube links that the cloud API cannot download.",
-      "helperCopy": "The helper runs on your computer as a backup for YouTube links. Uploaded audio files do not need the helper.",
-      "helperMac": "On Mac, unzip the helper and run INSTALL_MAC_HELPER_PROTOCOL.command once.",
-      "helperWindows": "On Windows, unzip the helper and run the setup files once.",
-      "helperReturn": "Return here and use Start Helper only when you want to run the local fallback.",
-      "downloadMac": "Download for Mac",
-      "downloadWindows": "Download for Windows",
       "ready": "Ready when you are.",
       "recentAnalyses": "Recent analyses",
       "savingHistory": "Recent analyses",
@@ -459,22 +551,11 @@
       "status": "Status",
       "suggestedFix": "Suggested fix",
       "emptyFile": "Choose an audio file first.",
-      "emptyYoutube": "Paste a YouTube link first.",
       "fileTooLarge": "Choose a file under 60 MB.",
       "containerTooLarge": "Please export this MP4/WEBM as MP3 or WAV under 25 MB.",
       "stopped": "Stopped waiting for the analysis. The server may finish the job in the background.",
       "uploading": "Uploading audio",
-      "downloadingYoutube": "Downloading YouTube audio",
       "analyzingAudio": "Analyzing audio",
-      "checkingHelper": "Checking YouTube Helper...",
-      "tryingAnalyzer": "Trying another analyzer...",
-      "tryingHelper": "Trying local YouTube Helper...",
-      "waitingHelper": "Waiting for YouTube Helper...",
-      "startingHelper": "Starting YouTube Helper...",
-      "openingHelper": "Opening YouTube Helper...",
-      "siteApi": "YouTube via site API",
-      "cloudApi": "YouTube via cloud API",
-      "helperConnected": "YouTube Helper connected",
       "apiConnected": "API connected",
       "fileSelected": "{{name}} selected",
       "uploadedAudio": "Uploaded audio",
@@ -485,31 +566,17 @@
       "title": "Chord Progressions",
       "tagline": "Learn the moves songs are built on.",
       "eyebrow": "Keys • triads & sevenths • common progressions",
-      "explorerTitle": "Chord Progression Explorer",
-      "intro": "Choose a key, switch between triads and seventh chords, then compare guitar-friendly root-position voicings.",
       "writeOwn": "Write Your Own Progression",
-      "selectAnother": "Select Another Key",
-      "keyMode": "Key mode",
-      "chooseTonic": "Choose a Tonic",
       "major": "Major",
       "minor": "Minor",
       "switchMode": "Switch between major and minor keys",
       "selectKey": "Select a key",
-      "selectKeyCopy": "Click a key above to see its notes.",
-      "selectMajorKey": "Select a {{mode}} key",
-      "selectTonicCopy": "Click a tonic above to see its notes.",
-      "selectedKey": "Selected key",
-      "chordLibrary": "Chord library",
       "commonProgressions": "Common Progressions",
-      "libraryIntro": "Switch between triads and seventh chords. Each chord includes a compact root-position guitar shape.",
-      "chords": "Chords",
       "chordType": "Chord type",
       "triads": "Triads",
       "sevenths": "Sevenths",
       "notesInKey": "Notes in {{key}}",
       "progressionsFor": "Progressions in {{key}}",
-      "progressionCount_one": "{{count}} progression",
-      "progressionCount_other": "{{count}} progressions",
       "loop": "Loop",
       "playing": "Playing",
       "play": "Play",
@@ -517,8 +584,20 @@
       "saved": "Saved",
       "delete": "Delete",
       "openDictionary": "Open {{chord}} in Chord Dictionary",
-      "bars": "Bars {{start}}-{{end}}",
-      "shapeLabel": "Bars {{start}}-{{end}} chord shapes"
+      "majorKey": "{{tonic}} major",
+      "minorKey": "{{tonic}} minor",
+      "pickerLabel": "Choose a key and chord type",
+      "ownIdea": "Have your own idea?",
+      "stylesLabel": "Styles",
+      "chordsNeeded": "Chords you need",
+      "tempo": "Tempo",
+      "slower": "Slower",
+      "faster": "Faster",
+      "loopOn": "Loop on",
+      "loopOff": "Loop off",
+      "playProgression": "Play {{name}}",
+      "stopProgression": "Stop {{name}}",
+      "hearBar": "Bar {{bar}}, {{chord}}: hear it"
     },
     "progressionWriter": {
       "title": "Write Your Own Progression",
@@ -902,7 +981,7 @@
     "disclaimerCopy": "Music-theory suggestions, transpositions, chord and capo results, and key analysis are provided as practical aids. Results may not be complete, error-free, or available at all times; use your judgment and verify important work."
   },
   "footer": {
-    "rights": "© 2026 Jam Tracks Hub. All rights reserved.",
+    "rights": "© {{year}} Jam Tracks Hub. All rights reserved.",
     "legal": "Legal & Usage Policy",
     "youtubeLabel": "Visit Jam Tracks Hub YouTube channel",
     "instagramLabel": "Visit Jasper's Instagram profile"
@@ -915,7 +994,6 @@
     "keyFinder": "Key Finder",
     "chordProgressions": "Chord Progressions",
     "progressionWriter": "Progression Writer",
-    "chordLab": "Chord Lab",
     "fretboardTrainer": "Fretboard Trainer",
     "backingTrackExample": "Neo Soul Backing Track in F"
   },
@@ -962,18 +1040,6 @@
       "21": "Crush",
       "22": "Amazing",
       "23": "Pop"
-    }
-  },
-  "chord": {
-    "description": {
-      "major": "The basic major triad: stable, open, and resolved.",
-      "minor": "The basic minor triad: darker, inward, and emotional.",
-      "maj7": "A bright major sound with a soft, floating seventh.",
-      "m7": "A minor sound with a smooth, jazzy seventh.",
-      "7": "A bluesy dominant color that wants to resolve.",
-      "m7b5": "A tense minor seventh flat five color for jazz and leading motion.",
-      "sus4": "A suspended sound that replaces the third with the fourth.",
-      "sus2": "A suspended sound that replaces the third with the second."
     }
   },
   "scale": {
@@ -1059,7 +1125,32 @@
       "14": "A direct four-chord loop for modern songs and big choruses.",
       "15": "Starts on the relative minor for a more wistful version of the pop loop.",
       "16": "Classic circular movement for ballads, oldies, and gentle songwriting.",
-      "17": "Twelve-bar form with the turnaround on the last bar."
+      "17": "Twelve-bar form with the turnaround on the last bar.",
+      "18": "12 Bar Blues",
+      "19": "Jazz / Pop Turnaround",
+      "20": "Neo Soul / Jazz",
+      "21": "Emotional / Pop Rock",
+      "22": "Rock / Dramatic",
+      "23": "Dark Pop / Cinematic",
+      "24": "Natural Minor / Traditional",
+      "25": "Minor 12 Bar Blues",
+      "26": "Minor Jazz Turnaround",
+      "27": "Neo Soul / Jazz Minor",
+      "28": "Harmonic Minor Flavor",
+      "29": "The plain-language foundation for folk, rock, country, and simple melodies.",
+      "30": "The core jazz cadence. Aim melodic lines toward the third and seventh of each chord.",
+      "31": "A warm loop that can sound old-school, jazz-pop, or city-pop.",
+      "32": "A smooth chain of diatonic movement that works well with seventh chords.",
+      "33": "Starts away from home, then gradually pulls the harmony back to I.",
+      "34": "A strong minor-key loop for emotional rock, pop, and cinematic writing.",
+      "35": "A descending minor color with a lift back into the loop.",
+      "36": "Keeps the home chord dark, then opens up through the relative major area.",
+      "37": "A plain natural-minor movement with no raised leading tone.",
+      "38": "Minor blues form with a dominant V turnaround for stronger pull.",
+      "39": "The minor-key version of ii - V - I, with a half-diminished ii chord.",
+      "40": "A compact minor loop that moves from stable minor color into dominant tension.",
+      "41": "A longer minor path with a clear jazz cadence at the end.",
+      "42": "The major V adds a raised leading tone and a stronger pull back to i."
     }
   },
   "service": {

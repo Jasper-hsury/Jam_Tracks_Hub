@@ -1,3 +1,4 @@
+import { withCurrentYear } from "./copyrightYear.mjs";
 import { fileSafeName } from "../music/progressionWriter.mjs";
 
 function escapeXml(value) {
@@ -28,7 +29,7 @@ const DEFAULT_IMAGE_TEXT = Object.freeze({
   bpmNotSet: "BPM not set",
   fullCards: "Full shape cards",
   separate: "Progression & shapes",
-  rights: "© 2026 Jam Tracks Hub. All rights reserved."
+  rights: "© {{year}} Jam Tracks Hub. All rights reserved."
 });
 
 export function progressionImageText(imageText = {}) {
@@ -317,7 +318,7 @@ export function generateProgressionSvg(data, {
     ${svgRoundedRect(margin, trayTop, bandWidth, trayHeight, { fill: palette.tray, stroke: palette.trayEdge, radius: 30 })}
     ${rendered.body}
     ${svgText(margin + 4, footerY, "JAM TRACKS HUB", { fill: palette.text, size: 22, weight: 400, family: BRAND_FONT })}
-    ${svgText(width - margin - 4, footerY, `jamtrackshub.com · ${text.rights}`, { fill: palette.muted, size: 13, weight: 500, anchor: "end" })}
+    ${svgText(width - margin - 4, footerY, `jamtrackshub.com · ${withCurrentYear(text.rights)}`, { fill: palette.muted, size: 13, weight: 500, anchor: "end" })}
 </svg>`;
 }
 
@@ -555,7 +556,7 @@ export async function exportProgressionImage(data, {
   }
 }
 
-// Shared with the Chord Lab image so both downloads use one v4 look.
+// Shared with the chord shapes image so both downloads use one v4 look.
 export {
   BRAND_FONT,
   DISPLAY_FONT,

@@ -12,7 +12,7 @@ const workspaceCss = read("styles/song-workspace-v3.css");
 const secondaryCss = read("styles/secondary-pages.css");
 const pagesCss = read("styles/pages.css");
 const indexablePages = [
-  "tracks", "chord-dictionary", "chord-lab", "scale", "chord-progressions", "progression-writer",
+  "tracks", "chord-dictionary", "scale", "chord-progressions", "progression-writer",
   "fretboard-trainer", "key-finder", "song-workspace", "feedback", "legal", "privacy-policy"
 ];
 
@@ -33,10 +33,8 @@ test("section headings are 30px on every inner page and 24px on phones", () => {
 
 test("standard buttons are 46px, 15px and weight 600 across the site", () => {
   assert.match(toolCss, /main\.v3-tool-page :is\(\.primary-button, \.secondary-button\) \{\s*min-height: 46px;[^}]*font-size: 15px;\s*font-weight: 600;/);
-  assert.match(toolCss, /main\.v3-tool-page \.select-key-button \{[^}]*font-size: 15px;\s*font-weight: 600;/);
   assert.match(toolCss, /\.dictionary-play-button \{\s*min-height: 46px;\s*padding: 0 20px;\s*font-size: 15px;\s*font-weight: 600;/);
   assert.match(toolCss, /:is\(\.scale-play-button, \.scale-download-button\) \{\s*min-height: 46px;\s*padding: 0 20px;\s*font-size: 15px;\s*font-weight: 600;/);
-  assert.match(toolCss, /\.key-finder-link-form :is\(input, \.secondary-button\),\s*html\[data-theme\] main\.v3-tool-page \.helper-download-link \{\s*box-sizing: border-box;\s*min-height: 46px;\s*height: 46px;/);
   assert.match(workspaceCss, /\.workspace-button \{[^}]*font-size: 15px;/);
   assert.match(pagesCss, /\.v3-home \.hero-actions \.secondary-button \{\s*display: inline-flex;\s*align-items: center;\s*min-height: 46px;/);
   assert.match(pagesCss, /main\.tracks-library-page \.v3-sort-button \{\s*min-height: 44px;/);
@@ -98,7 +96,8 @@ test("Privacy starts in English and Legal gets the same page entrance as Privacy
 test("the sitemap lists every indexable page and robots.txt points to it", () => {
   const sitemap = read("sitemap.xml");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.deepEqual(urls, ["https://jamtrackshub.com/", ...indexablePages.map(page => `https://jamtrackshub.com/${page}`)]);
+  const english = ["", ...indexablePages];
+  assert.deepEqual(urls, [...english, ...english.map(page => `zh-TW/${page}`)].map(page => `https://jamtrackshub.com/${page}`));
   assert.doesNotMatch(sitemap, /404|service-waking|\.html/);
   assert.match(read("robots.txt"), /^Sitemap: https:\/\/jamtrackshub\.com\/sitemap\.xml$/m);
   const build = read("tools/scripts/build-cloudflare.js");

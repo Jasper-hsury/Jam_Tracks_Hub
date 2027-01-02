@@ -19,7 +19,7 @@ test("every local stylesheet and classic script is content-hashed", () => {
     ...fs.readdirSync(path.join(root, "scripts")).filter(name => name.endsWith(".js")).sort().map(name => `scripts/${name}`)
   ];
   assert.deepEqual(HASHED_ASSETS, expected);
-  ["styles/pages.css", "styles/v4.css", "styles/chord-lab.css", "styles/base.css", "scripts/i18n-init.js", "scripts/site-animations.js"]
+  ["styles/pages.css", "styles/v4.css", "styles/chord-finder.css", "styles/base.css", "scripts/i18n-init.js", "scripts/site-animations.js"]
     .forEach(file => assert.ok(HASHED_ASSETS.includes(file), file));
 });
 

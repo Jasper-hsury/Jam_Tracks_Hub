@@ -1,0 +1,4 @@
+# Chord Lab became part of the Chord Dictionary. Cloudflare keeps the query
+# string, so old ?chord= links open the same chord.
+/chord-lab /chord-dictionary 301
+/chord-lab.html /chord-dictionary 301

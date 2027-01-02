@@ -162,7 +162,7 @@ test("preserves footer content and external-link safety", () => {
   const footer = read("src/components/site/SiteFooter.vue");
 
   assert.match(footer, /footer\.rights/);
-  assert.match(footer, /class="footer-legal-link" href="\/legal\.html"/);
+  assert.match(footer, /class="footer-legal-link" :href="localePath\('\/legal\.html'\)"/);
   assert.match(footer, /youtube\.com\/\@weekly_backing_track/);
   assert.match(footer, /instagram\.com\/reyu_jasper/);
   assert.equal((footer.match(/rel="noopener noreferrer"/g) || []).length, 2);
@@ -213,5 +213,17 @@ test("keeps the Phase 4D version and dependency boundary unchanged", () => {
   assert.deepEqual(packageJson.dependencies, { vue: "3.5.42" });
   ["vue-router", "pinia", "vue-i18n", "@vueuse/core"].forEach(name => {
     assert.equal(packageJson.dependencies[name], undefined);
+  });
+});
+
+test("every component imports the Vue functions it calls", () => {
+  const files = fs.readdirSync(path.join(root, "src"), { recursive: true }).filter(file => /\.(?:vue|js)$/.test(file));
+  assert.ok(files.length > 20);
+  files.forEach(file => {
+    const source = read(`src/${file}`).replace(/<template>[\s\S]*<\/template>/, "");
+    const imported = (source.match(/import \{([^}]*)\} from "vue"/) || ["", ""])[1];
+    ["computed", "ref", "shallowRef", "reactive", "readonly", "watch", "watchEffect", "nextTick", "onMounted", "onUnmounted", "onBeforeUnmount"].forEach(name => {
+      if (new RegExp(`(?<![\\w.$])${name}\\(`).test(source)) assert.match(imported, new RegExp(`\\b${name}\\b`), `${file} ${name}`);
+    });
   });
 });

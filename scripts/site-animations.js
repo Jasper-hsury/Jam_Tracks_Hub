@@ -8,6 +8,7 @@
     const hasMotionPath = Boolean(window.MotionPathPlugin);
     let homeStepIntroTimeline = null;
     let homeTextAnimationGeneration = 0;
+    const drawnShapeCards = new WeakSet();
 
     if (reduceMotion) {
         document.documentElement.classList.add("motion-reduced");
@@ -1145,14 +1146,12 @@
             return;
         }
 
-        if (root?.classList?.contains("is-flipping-shapes")) {
-            return;
-        }
-
-        const cards = elements(".chord-shape-card", root);
+        // A card that stays on screen keeps its finished drawing.
+        const cards = elements(".chord-shape-card", root).filter(card => !drawnShapeCards.has(card));
         if (!cards.length) {
             return;
         }
+        cards.forEach(card => drawnShapeCards.add(card));
 
         gsap.fromTo(cards, {
             y: 14,
@@ -1233,24 +1232,11 @@
 
     function observeChordShapes() {
         const grid = document.getElementById("chordShapeGrid");
-        if (!grid || !window.MutationObserver) {
+        if (!grid) {
             return;
         }
 
-        let pending = 0;
-        let suppressNextMutationAnimation = false;
-        const observer = new MutationObserver(() => {
-            if (suppressNextMutationAnimation) {
-                suppressNextMutationAnimation = false;
-                return;
-            }
-            window.cancelAnimationFrame(pending);
-            pending = window.requestAnimationFrame(() => animateChordShapes(grid));
-        });
-
-        observer.observe(grid, { childList: true });
         window.addEventListener("dictionary:shapes-rendered", event => {
-            suppressNextMutationAnimation = true;
             animateChordShapes(event.detail?.root || grid);
         });
         animateChordShapes(grid);

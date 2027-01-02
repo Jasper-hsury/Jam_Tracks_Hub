@@ -19,7 +19,6 @@ const finder = useKeyFinder();
 const resultRegion = ref(null);
 
 const apiStatusText = computed(() => messages.value[finder.apiStatus.code] || messages.value.checkingApi);
-const helperStatusText = computed(() => messages.value[finder.helperStatus.code] || messages.value.checkingYoutube);
 const apiOnPreview = computed(() => finder.apiStatus.code === "apiPreview");
 const serviceWakeTitle = computed(() => {
   if (apiOnPreview.value) return messages.value.previewTitle;
@@ -36,10 +35,8 @@ const resultClass = computed(() => {
   if (finder.result.value) return `result-mode-${finder.currentResultMode.value}`;
   return "key-finder-empty";
 });
-const errorStatusText = computed(() => finder.error.value?.inputType === "youtube" ? helperStatusText.value : apiStatusText.value);
 const plainStatusText = computed(() => ({
   "empty-file": messages.value.emptyFile,
-  "empty-youtube": messages.value.emptyYoutube,
   "file-too-large": messages.value.fileTooLarge,
   "container-too-large": messages.value.containerTooLarge,
   stopped: messages.value.stopped
@@ -71,7 +68,7 @@ onUnmounted(finder.dispose);
   <main id="main-content" class="tracks-page key-finder-page v3-tool-page">
     <ToolPageHeading
       heading-class="page-heading-row"
-      aside="uploadFirst"
+      aside="audioFormats"
       :eyebrow="messages.eyebrow"
     >
       <h1>{{ messages.title }}</h1>
@@ -89,16 +86,6 @@ onUnmounted(finder.dispose);
           <span class="status-dot" aria-hidden="true"></span>
           <span class="status-text">{{ apiStatusText }}</span>
         </div>
-        <div class="api-status helper-status" :class="finder.helperStatus.state" role="status" aria-live="polite">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span class="status-text">{{ helperStatusText }}</span>
-        </div>
-        <button
-          v-if="finder.helperStatus.state === 'is-offline'"
-          class="text-button helper-start-button"
-          type="button"
-          @click="finder.startYoutubeHelper"
-        >{{ messages.startHelper }}</button>
         <div class="segmented-control" role="group" :aria-label="messages.resultDetail">
           <button
             class="result-mode-button"
@@ -124,11 +111,10 @@ onUnmounted(finder.dispose);
         <div>
           <strong>{{ serviceWakeTitle }}</strong>
           <p>{{ serviceWakeCopy }}</p>
-          <a v-if="!apiOnPreview" class="service-wake-link" href="service-waking.html">{{ messages.openServiceStatus }}</a>
+          <a v-if="!apiOnPreview" class="service-wake-link" href="/service-waking.html">{{ messages.openServiceStatus }}</a>
         </div>
       </div>
 
-      <div class="key-finder-divider key-finder-divider-primary"><span>{{ messages.uploadDivider }}</span></div>
       <div class="key-finder-upload">
         <input
           id="audioKeyFile"
@@ -144,38 +130,10 @@ onUnmounted(finder.dispose);
           <strong>{{ finder.selectedFile.value?.name || messages.chooseAudioFile }}</strong>
           <small id="audioFileRequirements">{{ messages.audioRequirements }}</small>
         </label>
-        <button class="primary-button analyze-file-button" type="button" :disabled="finder.isAnalyzing.value" @click="finder.submitFile()">{{ messages.analyzeFile }}</button>
+        <button v-if="finder.isAnalyzing.value" class="secondary-button analyze-file-button" type="button" @click="finder.cancel">{{ common.cancel }}</button>
+        <button v-else class="primary-button analyze-file-button" type="button" @click="finder.submitFile()">{{ messages.analyzeFile }}</button>
       </div>
       <p id="uploadPrivacyNote" class="upload-privacy-note">{{ messages.uploadPrivacy }}</p>
-
-      <div class="key-finder-divider"><span>{{ messages.youtubeDivider }}</span></div>
-      <div class="key-finder-form key-finder-link-form">
-        <input
-          v-model="finder.youtubeUrl.value"
-          type="url"
-          :placeholder="messages.youtubePlaceholder"
-          autocomplete="off"
-          :aria-label="messages.youtubeLink"
-          :disabled="finder.isAnalyzing.value"
-          @keydown.enter.prevent="finder.submitYoutube()"
-        >
-        <button class="secondary-button" type="button" :disabled="finder.isAnalyzing.value" @click="finder.submitYoutube()">{{ messages.analyzeLink }}</button>
-        <button v-if="finder.isAnalyzing.value" class="secondary-button" type="button" @click="finder.cancel">{{ common.cancel }}</button>
-      </div>
-      <p class="upload-privacy-note">{{ messages.youtubePrivacy }}</p>
-
-      <details class="helper-install-card helper-install-details" :aria-label="messages.helperSetup">
-        <summary>{{ messages.helperSummary }}</summary>
-        <div class="helper-install-copy">
-          <strong>{{ messages.helperLead }}</strong>
-          <p>{{ messages.helperCopy }}</p>
-          <ol><li>{{ messages.helperMac }}</li><li>{{ messages.helperWindows }}</li><li>{{ messages.helperReturn }}</li></ol>
-        </div>
-        <div class="helper-download-actions">
-          <a class="secondary-button helper-download-link" href="downloads/jasper-youtube-helper-mac.zip" download>{{ messages.downloadMac }}</a>
-          <a class="secondary-button helper-download-link" href="downloads/jasper-youtube-helper-windows.zip" download>{{ messages.downloadWindows }}</a>
-        </div>
-      </details>
 
       <div
         ref="resultRegion"
@@ -196,7 +154,7 @@ onUnmounted(finder.dispose);
           v-else-if="finder.error.value"
           :error="finder.error.value"
           :messages="messages"
-          :status-text="errorStatusText"
+          :status-text="apiStatusText"
         />
         <KeyFinderResult
           v-else-if="finder.result.value"

@@ -1,3 +1,6 @@
+import { pitchFromName } from "./chordDictionary.mjs";
+import { generateVoicings, parseChord, rankVoicings } from "./chordVoicings.mjs";
+
 export const KEY_DEFINITIONS = Object.freeze([
   { majorLabel: "C", majorKey: "C major", majorNotes: ["C", "D", "E", "F", "G", "A", "B"], minorLabel: "Cm", minorKey: "C minor", minorNotes: ["C", "D", "Eb", "F", "G", "Ab", "Bb"] },
   { majorLabel: "Db", majorKey: "Db major", majorNotes: ["Db", "Eb", "F", "Gb", "Ab", "Bb", "C"], minorLabel: "C#m", minorKey: "C# minor", minorNotes: ["C#", "D#", "E", "F#", "G#", "A", "B"] },
@@ -58,17 +61,34 @@ export const PROGRESSION_COPY_TRANSLATION_KEYS = Object.freeze({
   "A direct four-chord loop for modern songs and big choruses.": "progression.extra.14",
   "Starts on the relative minor for a more wistful version of the pop loop.": "progression.extra.15",
   "Classic circular movement for ballads, oldies, and gentle songwriting.": "progression.extra.16",
-  "Twelve-bar form with the turnaround on the last bar.": "progression.extra.17"
+  "Twelve-bar form with the turnaround on the last bar.": "progression.extra.17",
+  "12 Bar Blues": "progression.extra.18",
+  "Jazz / Pop Turnaround": "progression.extra.19",
+  "Neo Soul / Jazz": "progression.extra.20",
+  "Emotional / Pop Rock": "progression.extra.21",
+  "Rock / Dramatic": "progression.extra.22",
+  "Dark Pop / Cinematic": "progression.extra.23",
+  "Natural Minor / Traditional": "progression.extra.24",
+  "Minor 12 Bar Blues": "progression.extra.25",
+  "Minor Jazz Turnaround": "progression.extra.26",
+  "Neo Soul / Jazz Minor": "progression.extra.27",
+  "Harmonic Minor Flavor": "progression.extra.28",
+  "The plain-language foundation for folk, rock, country, and simple melodies.": "progression.extra.29",
+  "The core jazz cadence. Aim melodic lines toward the third and seventh of each chord.": "progression.extra.30",
+  "A warm loop that can sound old-school, jazz-pop, or city-pop.": "progression.extra.31",
+  "A smooth chain of diatonic movement that works well with seventh chords.": "progression.extra.32",
+  "Starts away from home, then gradually pulls the harmony back to I.": "progression.extra.33",
+  "A strong minor-key loop for emotional rock, pop, and cinematic writing.": "progression.extra.34",
+  "A descending minor color with a lift back into the loop.": "progression.extra.35",
+  "Keeps the home chord dark, then opens up through the relative major area.": "progression.extra.36",
+  "A plain natural-minor movement with no raised leading tone.": "progression.extra.37",
+  "Minor blues form with a dominant V turnaround for stronger pull.": "progression.extra.38",
+  "The minor-key version of ii - V - I, with a half-diminished ii chord.": "progression.extra.39",
+  "A compact minor loop that moves from stable minor color into dominant tension.": "progression.extra.40",
+  "A longer minor path with a clear jazz cadence at the end.": "progression.extra.41",
+  "The major V adds a raised leading tone and a stronger pull back to i.": "progression.extra.42"
 });
 
-export const PROGRESSION_STRING_NAMES = Object.freeze(["E", "A", "D", "G", "B", "e"]);
-
-const PITCH_CLASSES = Object.freeze({
-  C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, Fb: 4,
-  "E#": 5, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8,
-  A: 9, "A#": 10, Bb: 10, B: 11, Cb: 11
-});
-const GUITAR_TUNING = Object.freeze([40, 45, 50, 55, 59, 64]);
 const voicingCache = new Map();
 
 export function keyDefinitionForMode(definition, mode) {
@@ -80,13 +100,38 @@ export function keyDefinitionForMode(definition, mode) {
   };
 }
 
+const SCALE_STEPS = Object.freeze({ major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10] });
+const LETTERS = "CDEFGAB";
+
+// The key's notes on seven letters in a row, or null when that takes more than
+// six sharps or flats and the other name of the key is easier to read.
+function spellKey(tonic, mode) {
+  const rootPitch = pitchFromName(tonic);
+  let accidentals = 0;
+  const notes = SCALE_STEPS[mode].map((step, index) => {
+    const letter = LETTERS[(LETTERS.indexOf(tonic[0]) + index) % 7];
+    const distance = (rootPitch + step - pitchFromName(letter) + 18) % 12 - 6;
+    accidentals += Math.abs(distance);
+    return letter + (distance > 0 ? "#" : "b").repeat(Math.abs(distance));
+  });
+  return accidentals <= 6 ? notes : null;
+}
+
+// Other pages link with either name of a black key. F# major keeps its own
+// spelling; C# major, with seven sharps, opens as Db major.
 export function findKeyDefinition(requestedKey) {
-  const normalized = String(requestedKey || "").toLowerCase();
-  if (!normalized) return null;
-  return KEY_DEFINITIONS.find(definition =>
-    definition.majorKey.toLowerCase() === normalized
-      || definition.minorKey.toLowerCase() === normalized
-  ) || null;
+  const match = String(requestedKey || "").trim().match(/^([a-g])([#b]?)\s+(major|minor)$/i);
+  if (!match) return null;
+  const tonic = match[1].toUpperCase() + match[2].toLowerCase();
+  const mode = match[3].toLowerCase();
+  const key = `${tonic} ${mode}`;
+  const exact = KEY_DEFINITIONS.find(definition => definition[`${mode}Key`] === key);
+  if (exact) return exact;
+  const definition = KEY_DEFINITIONS.find(item => pitchFromName(item[`${mode}Notes`][0]) === pitchFromName(tonic));
+  const notes = spellKey(tonic, mode);
+  return notes
+    ? Object.freeze({ ...definition, [`${mode}Label`]: tonic + (mode === "minor" ? "m" : ""), [`${mode}Key`]: key, [`${mode}Notes`]: Object.freeze(notes) })
+    : definition;
 }
 
 export function buildMajorDiatonicChords(notes, useSevenths = false) {
@@ -123,113 +168,38 @@ export function chordDictionaryUrl(chordName) {
   return `chord-dictionary.html?root=${encodeURIComponent(parsed.root)}&chord=${encodeURIComponent(parsed.chord)}`;
 }
 
-export function parseChordForVoicing(chordName) {
-  const match = String(chordName || "").match(/^([A-G](?:#|b)?)(m7b5|maj7|m7|dim|m|7)?$/);
-  if (!match || PITCH_CLASSES[match[1]] === undefined) return null;
-  const qualityMap = {
-    "": { label: "major", intervals: [0, 4, 7] },
-    m: { label: "minor", intervals: [0, 3, 7] },
-    dim: { label: "diminished", intervals: [0, 3, 6] },
-    7: { label: "dominant 7", intervals: [0, 4, 7, 10] },
-    maj7: { label: "major 7", intervals: [0, 4, 7, 11] },
-    m7: { label: "minor 7", intervals: [0, 3, 7, 10] },
-    m7b5: { label: "half-diminished 7", intervals: [0, 3, 6, 10] }
-  };
-  const quality = qualityMap[match[2] || ""] || qualityMap[""];
-  return { root: match[1], rootPc: PITCH_CLASSES[match[1]], quality: quality.label, intervals: quality.intervals };
-}
-
-function positiveModulo(value, modulo) {
-  return ((value % modulo) + modulo) % modulo;
-}
-
-function chordToneForPitch(pitchClass, parsed) {
-  const interval = positiveModulo(pitchClass - parsed.rootPc, 12);
-  if (!parsed.intervals.includes(interval)) return null;
-  const labels = { 0: "R", 3: "b3", 4: "3", 6: "b5", 7: "5", 8: "#5", 10: "b7", 11: "7" };
-  const family = interval === 0 ? "root"
-    : (interval === 3 || interval === 4) ? "third"
-      : (interval === 6 || interval === 7 || interval === 8) ? "fifth"
-        : (interval === 10 || interval === 11) ? "seventh" : "extension";
-  return { label: labels[interval] || String(interval), family, interval };
-}
-
-function buildStringOptions(parsed, stringIndex) {
-  const options = [];
-  for (let fret = 0; fret <= 12; fret += 1) {
-    const pitch = positiveModulo(GUITAR_TUNING[stringIndex] + fret, 12);
-    const tone = chordToneForPitch(pitch, parsed);
-    if (tone) options.push({ fret, tone, pitch });
+// The Chord Dictionary's first shape with the root in the bass, so both pages teach the same grip.
+export function rootPositionShape(chordName) {
+  if (!voicingCache.has(chordName)) {
+    const parsed = parseChordForDictionary(chordName) ? parseChord(chordName) : null;
+    const voicing = parsed?.ok
+      ? rankVoicings(generateVoicings(parsed.chord)).find(item => item.labels[0] === "R")
+      : null;
+    voicingCache.set(chordName, voicing ? { chord: parsed.chord, voicing } : null);
   }
-  return options;
+  return voicingCache.get(chordName);
 }
 
-function getVoicingSpan(values) {
-  const fretted = values.filter(value => value && typeof value.fret === "number" && value.fret > 0).map(value => value.fret);
-  return fretted.length ? Math.max(...fretted) - Math.min(...fretted) : 0;
-}
-
-export function buildRootPositionVoicing(chordName) {
-  const cacheKey = String(chordName || "");
-  if (voicingCache.has(cacheKey)) return voicingCache.get(cacheKey);
-  const parsed = parseChordForVoicing(chordName);
-  if (!parsed) {
-    voicingCache.set(cacheKey, null);
-    return null;
-  }
-
-  let best = null;
-  GUITAR_TUNING.forEach((_openPitch, rootString) => {
-    const rootChoices = buildStringOptions(parsed, rootString).filter(option => option.tone?.label === "R");
-    rootChoices.forEach(rootChoice => {
-      const voicing = Array.from({ length: 6 }, () => ({ fret: "x", tone: null, pitch: null }));
-      voicing[rootString] = rootChoice;
-      for (let stringIndex = rootString + 1; stringIndex < 6; stringIndex += 1) {
-        const currentIntervals = new Set(voicing.filter(value => value?.tone).map(value => value.tone.interval));
-        const choices = buildStringOptions(parsed, stringIndex);
-        let bestOption = { fret: "x", tone: null, pitch: null };
-        let bestOptionScore = -Infinity;
-        choices.forEach(option => {
-          const candidate = voicing.slice();
-          candidate[stringIndex] = option;
-          if (getVoicingSpan(candidate) > 4) return;
-          const distance = option.fret === 0 ? 0 : Math.abs(option.fret - rootChoice.fret);
-          const coverageBonus = currentIntervals.has(option.tone.interval) ? 0 : 28;
-          const openBonus = option.fret === 0 ? 6 : 0;
-          const rootBonus = option.tone.label === "R" ? 3 : 0;
-          const score = coverageBonus + openBonus + rootBonus + stringIndex * 0.4 - distance;
-          if (score > bestOptionScore) {
-            bestOptionScore = score;
-            bestOption = option;
-          }
-        });
-        voicing[stringIndex] = bestOption;
-      }
-
-      const sounding = voicing.filter(value => value?.tone);
-      const intervals = new Set(sounding.map(value => value.tone.interval));
-      const lowest = sounding[0];
-      if (!parsed.intervals.every(interval => intervals.has(interval)) || !lowest || lowest.tone.label !== "R" || sounding.length < Math.min(parsed.intervals.length, 4)) return;
-      const span = getVoicingSpan(voicing);
-      const mutedCount = voicing.filter(value => !value || value.fret === "x").length;
-      const fretted = voicing.filter(value => value && typeof value.fret === "number" && value.fret > 0).map(value => value.fret);
-      const baseFret = fretted.length ? Math.min(...fretted) : 1;
-      const score = sounding.length * 12 - span * 6 - baseFret * 1.4 - mutedCount * 4 - rootString * 1.2 + (rootChoice.fret === 0 ? 8 : 0);
-      if (!best || score > best.score) best = { chordName: cacheKey, parsed, frets: voicing, baseFret, score };
-    });
+export function progressionChords(progression, chordMap) {
+  const blues = progression.category === "12 bar blues";
+  return progression.numerals.map(numeral => {
+    const chord = chordMap[numeral] || numeral;
+    // The blues is built on dominant chords: C7 F7 G7, not the key's own Cmaj7 and Fmaj7.
+    return blues ? chord.replace(/maj7$/, "7") : chord;
   });
-  voicingCache.set(cacheKey, best);
-  return best;
 }
 
-export function chunkProgressionItems(items, size = 4) {
-  const chunks = [];
-  for (let index = 0; index < items.length; index += size) chunks.push(items.slice(index, index + size));
-  return chunks;
+// ø names a half-diminished seventh chord, so the triad on the same step is written ii°.
+export function numeralText(numeral, chord) {
+  return chord.endsWith("dim") ? numeral.replace("ø", "°") : numeral;
 }
+
+// Major and minor have the same five styles in the same order, so one id names both.
+export const PROGRESSION_STYLE_IDS = Object.freeze(["pop", "basics", "blues", "jazz", "neo-soul"]);
 
 export function progressionCategories(progressions) {
-  return Array.from(new Set(progressions.map(progression => progression.category))).map(category => ({
+  return Array.from(new Set(progressions.map(progression => progression.category))).map((category, index) => ({
+    id: PROGRESSION_STYLE_IDS[index],
     category,
     progressions: progressions.filter(progression => progression.category === category)
   }));

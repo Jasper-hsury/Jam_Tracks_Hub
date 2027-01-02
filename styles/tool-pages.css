@@ -748,83 +748,6 @@ html[data-theme] main.v3-tool-page .v3-mode-buttons button[aria-pressed="true"] 
 }
 
 /* Chord Progressions -------------------------------------------------------- */
-html[data-theme] main.v3-tool-page .key-selector {
-    display: grid;
-    gap: 24px;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    background: none;
-    border: 0;
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .key-selector > .tool-section-heading {
-    margin: 0;
-    text-align: left;
-}
-
-html[data-theme] main.v3-tool-page .key-selector > .tool-section-heading h2 {
-    margin: 0 0 8px;
-    color: var(--ink);
-    font-size: 30px;
-    text-align: left;
-}
-
-html[data-theme] main.v3-tool-page .key-selector > .tool-section-heading p {
-    max-width: 680px;
-    margin: 0;
-    color: var(--text-body);
-    text-align: left;
-}
-
-html[data-theme] main.v3-tool-page .select-key-button {
-    justify-self: start;
-    width: auto;
-    min-height: 46px;
-    margin: 0;
-    padding: 0 20px;
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--ink);
-    border-radius: 0;
-    box-shadow: none;
-    font-size: 15px;
-    font-weight: 600;
-    transform: none;
-}
-
-html[data-theme] main.v3-tool-page .select-key-button::before {
-    display: none;
-}
-
-html[data-theme] main.v3-tool-page .select-key-button:hover {
-    color: var(--paper);
-    background: var(--ink);
-    box-shadow: none;
-    transform: none;
-}
-
-html[data-theme] main.v3-tool-page .progression-write-link::after {
-    content: "\00a0→";
-}
-
-html[data-theme] main.v3-tool-page .key-options {
-    padding: 28px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .key-mode-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin: 0 0 22px;
-}
 
 html[data-theme] main.v3-tool-page .result-kicker {
     display: block;
@@ -839,19 +762,6 @@ html[data-theme] main.v3-tool-page .result-kicker {
 html[data-theme]:lang(zh) main.v3-tool-page .result-kicker {
     font-size: 13px;
     letter-spacing: 0.08em;
-}
-
-html[data-theme] main.v3-tool-page .key-mode-heading h2 {
-    margin: 0;
-    color: var(--ink);
-    font-size: 30px;
-    text-align: left;
-}
-
-html[data-theme] main.v3-tool-page .key-button-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 6px;
 }
 
 html[data-theme] main.v3-tool-page .key-button {
@@ -908,175 +818,20 @@ html[data-theme] main.v3-tool-page .key-result > p {
     color: var(--text-muted);
 }
 
-/* Selected key: the dark band. */
-html[data-theme] main.v3-tool-page .progression-selected-heading {
-    margin: -28px -28px 28px;
-    padding: 28px;
-    color: var(--on-band);
-    background: var(--band);
-    border: 0;
-    border-bottom: 1px solid var(--band-edge);
-    border-radius: 0;
-}
-
-html[data-theme] main.v3-tool-page .progression-selected-heading .result-kicker {
-    color: var(--accent-on-band);
-}
-
-html[data-theme] main.v3-tool-page .progression-selected-heading h3 {
-    margin: 0;
-    color: var(--on-band);
-    font-size: clamp(40px, 5vw, 60px);
-    line-height: 1;
-}
-
-html[data-theme] main.v3-tool-page .progression-toolbar-simple {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px 24px;
-    margin: 0 0 20px;
-    padding: 0;
-    background: none;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .progression-toolbar-heading h4 {
-    margin: 0 0 6px;
-    color: var(--ink);
-    font-size: 30px;
-    line-height: 1.12;
-}
-
-html[data-theme] main.v3-tool-page .progression-toolbar-heading p {
-    max-width: 620px;
-    margin: 0;
-    color: var(--text-muted);
-}
-
-html[data-theme] main.v3-tool-page .progression-chord-mode-control > span {
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-html[data-theme] main.v3-tool-page .progression-extension-toggle {
-    gap: 0;
-    padding: 0;
-    background: transparent;
-    border: 1px solid var(--ink);
-    border-radius: 0;
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .progression-extension-option {
-    min-height: 44px;
-    padding: 0 18px;
-    color: var(--ink);
-    background: transparent;
-    border: 0;
-    border-left: 1px solid var(--ink);
-    border-radius: 0;
-    box-shadow: none;
-    transform: none;
-}
-
-html[data-theme] main.v3-tool-page .progression-extension-option:first-child {
-    border-left: 0;
-}
-
-html[data-theme] main.v3-tool-page .progression-extension-option:hover {
-    background: var(--surface-sunken);
-}
-
-html[data-theme] main.v3-tool-page .progression-extension-option.is-selected,
-html[data-theme] main.v3-tool-page .progression-extension-option.is-selected:hover {
-    color: var(--paper);
-    background: var(--ink);
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .progression-category-list {
+html[data-theme] main.v3-tool-page .progression-key-notes {
     display: grid;
-    gap: 0;
-    border-top: 1px solid var(--ink);
-}
-
-html[data-theme] main.v3-tool-page .progression-voicing-category,
-html[data-theme] main.v3-tool-page .progression-voicing-category[open] {
+    gap: 4px;
     margin: 0;
-    background: none;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
+    color: inherit;
 }
 
-html[data-theme] main.v3-tool-page .progression-voicing-heading {
-    padding: 18px 40px 18px 0;
-    background: none;
-    border-bottom: 0;
-}
-
-html[data-theme] main.v3-tool-page .progression-voicing-heading::after {
-    right: 4px;
-    color: var(--ink);
-    font-weight: 400;
-}
-
-html[data-theme] main.v3-tool-page .progression-voicing-category[open] .progression-voicing-heading::after {
-    content: "\2212";
-}
-
-html[data-theme] main.v3-tool-page .progression-voicing-heading:hover {
-    background: none;
-}
-
-html[data-theme] main.v3-tool-page .progression-category-title {
-    color: var(--ink);
-    font-family: var(--font-serif);
-    font-size: 22px;
-}
-
-html[data-theme]:lang(zh) main.v3-tool-page .progression-category-title {
-    font-weight: 600;
-}
-
-html[data-theme] main.v3-tool-page .progression-category-meta strong {
-    color: var(--accent);
-    background: none;
-    border: 0;
+html[data-theme] main.v3-tool-page .progression-key-notes span {
     font-size: 13px;
+    opacity: 0.8;
 }
 
-html[data-theme] main.v3-tool-page .progression-voicing-grid {
-    padding: 0 0 24px;
-}
-
-html[data-theme] main.v3-tool-page .progression-voicing-card {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .progression-numeral-token {
-    color: var(--accent);
-}
-
-html[data-theme] main.v3-tool-page .progression-chord-token {
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .progression-style {
-    color: var(--text-muted);
+html[data-theme] main.v3-tool-page .progression-key-notes strong {
+    font-size: 18px;
 }
 
 html[data-theme] main.v3-tool-page .progression-shape-card {
@@ -1099,7 +854,7 @@ html[data-theme] main.v3-tool-page .progression-mini-neck {
     --neck-line: rgba(var(--ink-rgb), 0.34);
 }
 
-html[data-theme] main.v3-tool-page :is(.progression-style, .progression-shape-card-head span, .progression-open-row, .progression-base-fret, .progression-string-row, .progression-group-label) {
+html[data-theme] main.v3-tool-page :is(.progression-shape-card-head span, .progression-open-row, .progression-base-fret, .progression-string-row) {
     color: var(--text-muted);
 }
 
@@ -1580,12 +1335,6 @@ html[data-theme] main.v3-tool-page .api-status.is-offline .status-dot {
     background: var(--danger);
 }
 
-html[data-theme] main.v3-tool-page .helper-start-button {
-    color: var(--ink);
-    border-bottom: 1px solid var(--accent);
-    border-radius: 0;
-}
-
 html[data-theme] main.v3-tool-page .service-wake-panel {
     padding: 16px 18px;
     color: var(--ink);
@@ -1603,22 +1352,6 @@ html[data-theme] main.v3-tool-page .service-wake-link {
     font-weight: 600;
     text-decoration: none;
     border-bottom: 1px solid var(--accent);
-}
-
-html[data-theme] main.v3-tool-page .key-finder-divider {
-    margin-top: 24px;
-    color: var(--text-muted);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-}
-
-html[data-theme] main.v3-tool-page .key-finder-divider-primary {
-    color: var(--accent);
-}
-
-html[data-theme] main.v3-tool-page .key-finder-divider::before,
-html[data-theme] main.v3-tool-page .key-finder-divider::after {
-    background: var(--line);
 }
 
 html[data-theme] main.v3-tool-page .upload-file-label {
@@ -1661,46 +1394,6 @@ html[data-theme] main.v3-tool-page .analyze-file-button {
     min-height: 46px;
     border-radius: 0;
     box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .key-finder-form input {
-    min-height: 46px;
-    color: var(--ink);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .key-finder-form input:is(:hover, :focus) {
-    border-color: var(--ink);
-}
-
-html[data-theme] main.v3-tool-page .helper-install-details {
-    margin-top: 24px;
-    padding: 0;
-    background: none;
-    border: 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .helper-install-details[open] {
-    padding-bottom: 20px;
-}
-
-html[data-theme] main.v3-tool-page .helper-install-details summary {
-    min-height: 52px;
-    color: var(--ink);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-}
-
-html[data-theme] main.v3-tool-page .helper-install-details summary::after {
-    color: var(--ink);
-    font-weight: 400;
 }
 
 html[data-theme] main.v3-tool-page .key-finder-result {
@@ -1779,21 +1472,17 @@ html[data-theme] main.v3-tool-page .certainty-badge {
 
 /* Phones: tighter panels ----------------------------------------------------- */
 @media (max-width: 760px) {
-    html[data-theme] main.v3-tool-page :is(.dictionary-browser, .dictionary-detail, .scale-control-panel, .scale-summary, .key-options, .key-result, .progression-writer-panel, .progression-writer-meta, .progression-writer-entry, .progression-writer-saved, .trainer-card, .key-finder-panel) {
+    html[data-theme] main.v3-tool-page :is(.dictionary-browser, .dictionary-detail, .scale-control-panel, .scale-summary, .key-result, .progression-writer-panel, .progression-writer-meta, .progression-writer-entry, .progression-writer-saved, .trainer-card, .key-finder-panel) {
         padding: 20px;
     }
 
-    html[data-theme] main.v3-tool-page :is(.v3-selected-band, .progression-selected-heading) {
+    html[data-theme] main.v3-tool-page :is(.v3-selected-band) {
         margin: -20px -20px 20px;
         padding: 20px;
     }
 
     html[data-theme] main.v3-tool-page .scale-display-toolbar {
         padding: 16px 20px;
-    }
-
-    html[data-theme] main.v3-tool-page .key-button-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 }
 
@@ -1830,6 +1519,48 @@ html[data-theme] main.v3-tool-page .dictionary-browser-heading {
 html[data-theme] main.v3-tool-page .dictionary-search {
     flex: none;
     width: 100%;
+}
+
+/* Keep a result clear of the floating header when the page scrolls to it. The
+   extra room covers sections that slide up about 30px as they appear. */
+html[data-theme] main.v3-tool-page :is(.dictionary-detail, .dictionary-shape-grid) {
+    scroll-margin-top: 120px;
+}
+
+/* "Did you mean" lines for chord names the page cannot read. */
+html[data-theme] main.v3-tool-page .dictionary-notice {
+    margin: 14px 0 0;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+html[data-theme] main.v3-tool-page .dictionary-notice:empty {
+    display: none;
+}
+
+html[data-theme] main.v3-tool-page .chord-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--ink);
+}
+
+html[data-theme] main.v3-tool-page .chord-suggestions button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 /* Safari ignores min-height on native selects, so draw them ourselves. */
@@ -1869,7 +1600,6 @@ html[data-theme] main.v3-tool-page :is(
     .scale-play-button,
     .scale-download-button,
     .scale-select-field select,
-    .select-key-button,
     .key-button,
     .primary-button,
     .secondary-button,
@@ -1879,7 +1609,6 @@ html[data-theme] main.v3-tool-page :is(
     .api-status,
     .upload-file-label,
     .analyze-file-button,
-    .key-finder-form input,
     .progression-writer-chord-field input,
     .progression-writer-saved-picker select,
     .scale-interval-chip
@@ -1887,7 +1616,7 @@ html[data-theme] main.v3-tool-page :is(
     border-radius: var(--tool-control-radius);
 }
 
-html[data-theme] main.v3-tool-page :is(.segmented-control, .v3-mode-buttons, .progression-extension-toggle) {
+html[data-theme] main.v3-tool-page :is(.segmented-control, .v3-mode-buttons) {
     overflow: hidden;
     border-radius: var(--tool-control-radius);
 }
@@ -1922,9 +1651,7 @@ html[data-theme] main.v3-tool-page .note-answer-grid button.is-correct {
 
 html[data-theme] main.v3-tool-page .segmented-control button:is(.is-selected, .active),
 html[data-theme] main.v3-tool-page .segmented-control button:is(.is-selected, .active):hover,
-html[data-theme] main.v3-tool-page .v3-mode-buttons button[aria-pressed="true"],
-html[data-theme] main.v3-tool-page .progression-extension-option.is-selected,
-html[data-theme] main.v3-tool-page .progression-extension-option.is-selected:hover {
+html[data-theme] main.v3-tool-page .v3-mode-buttons button[aria-pressed="true"] {
     color: var(--tool-selected-text);
     background: var(--tool-selected-bg);
 }
@@ -2017,36 +1744,6 @@ html[data-theme="default"] main.v3-tool-page.chord-progressions-page :is(.progre
     --tone-bg: #6f7964;
 }
 
-/* Chord Progressions cards: the chords sit above their shapes at every width,
-   so the shapes get the card's full width instead of a narrow side column.
-   The card is a size container: four shapes per row once each can be about
-   200px wide, two on medium cards and one on phones. */
-html[data-theme] main.v3-tool-page.chord-progressions-page :is(.progression-voicing-card, .progression-voicing-card.has-four-voicings) {
-    grid-template-columns: minmax(0, 1fr);
-    container-type: inline-size;
-}
-
-html[data-theme] main.v3-tool-page.chord-progressions-page :is(.progression-voicing-summary, .progression-summary-stack) {
-    width: 100%;
-    max-width: 560px;
-}
-
-html[data-theme] main.v3-tool-page.chord-progressions-page :is(.progression-chord-voicings, .progression-voicing-card.has-four-voicings .progression-chord-voicings) {
-    grid-template-columns: minmax(0, 1fr);
-}
-
-@container (min-width: 440px) {
-    html[data-theme] main.v3-tool-page.chord-progressions-page :is(.progression-chord-voicings, .progression-voicing-card.has-four-voicings .progression-chord-voicings) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@container (min-width: 880px) {
-    html[data-theme] main.v3-tool-page.chord-progressions-page :is(.progression-chord-voicings, .progression-voicing-card.has-four-voicings .progression-chord-voicings) {
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    }
-}
-
 /* Inset the neck to five sixths so its strings line up with the open-string
    and string-name columns, and edge dots stay clear of the fret number. */
 html[data-theme] main.v3-tool-page.chord-progressions-page .progression-mini-diagram {
@@ -2060,57 +1757,118 @@ html[data-theme] main.v3-tool-page.chord-progressions-page .progression-mini-nec
     width: calc(100% * 5 / 6);
 }
 
-/* Grouped progressions (12-bar blues and friends): each group of bars sits
-   directly above its own shapes instead of every group, then every shape. */
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars :is(.progression-summary-stack, .progression-voicing-stack) {
-    display: contents;
+html[data-theme] main.v3-tool-page.chord-progressions-page .progression-mini-neck.is-nut {
+    border-top: 4px solid var(--ink);
 }
 
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-voicing-summary:nth-child(1) { order: 1; }
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-chord-voicing-group:nth-child(1) { order: 2; }
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-voicing-summary:nth-child(2) { order: 3; }
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-chord-voicing-group:nth-child(2) { order: 4; }
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-voicing-summary:nth-child(3) { order: 5; }
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-chord-voicing-group:nth-child(3) { order: 6; }
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-voicing-summary:nth-child(4) { order: 7; }
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-chord-voicing-group:nth-child(4) { order: 8; }
-
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-voicing-summary:not(:last-child) {
-    padding-bottom: 0;
-    border-bottom: 0;
-}
-
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-voicing-summary:not(:first-child) {
-    max-width: none;
-    margin-top: 6px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-}
-
-html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars .progression-voicing-summary:not(:first-child) > * {
-    max-width: 560px;
-}
-
-/* Chord Progressions key mode: once the legacy rule stacks the heading on
-   narrow screens, keep it on the left edge instead of the desktop
-   bottom-right alignment. */
-@media (max-width: 768px) {
-    html[data-theme] main.v3-tool-page .key-mode-heading {
-        align-items: flex-start;
-    }
-}
-
-/* Section headings: 30px on every tool page, 24px on phones. Key Finder's
-   link row and helper downloads use the standard 46px control height. */
+/* Section headings: 30px on every tool page, 24px on phones. */
 @media (max-width: 760px) {
-    html[data-theme] main.v3-tool-page :is(.dictionary-browser-heading h2, .scale-control-heading h2, .key-selector > .tool-section-heading h2, .key-mode-heading h2, .section-title, .trainer-card h2, .key-finder-panel .tool-section-heading h2) {
+    html[data-theme] main.v3-tool-page :is(.dictionary-browser-heading h2, .scale-control-heading h2, .section-title, .trainer-card h2, .key-finder-panel .tool-section-heading h2) {
         font-size: 24px;
     }
 }
 
-html[data-theme] main.v3-tool-page .key-finder-link-form :is(input, .secondary-button),
-html[data-theme] main.v3-tool-page .helper-download-link {
-    box-sizing: border-box;
-    min-height: 46px;
-    height: 46px;
+
+/* Key Finder: the Analyze File column grows with its label. A fixed 116px
+   column pushed the text against the right edge. */
+@media (min-width: 769px) {
+    html[data-theme] main.v3-tool-page .key-finder-upload {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    html[data-theme] main.v3-tool-page .analyze-file-button {
+        min-width: 140px;
+        padding-inline: 24px;
+    }
+}
+
+/* Fretboard Trainer on phones: the question, all twelve answers and Next
+   question fit on one screen, so a round needs no scrolling. */
+@media (max-width: 640px) {
+    html[data-theme] main.v3-tool-page .trainer-workspace {
+        gap: 12px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-card:not(.trainer-reference) {
+        padding: 16px;
+    }
+
+    html[data-theme] main.v3-tool-page :is(.trainer-question-topline, .trainer-answer-heading) {
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-question-topline .trainer-kicker {
+        margin: 0;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-answer-heading .trainer-kicker {
+        display: none;
+    }
+
+    html[data-theme] main.v3-tool-page :is(.trainer-question-card, .trainer-answer-card) h2 {
+        font-size: 20px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-question-display {
+        margin: 10px 0;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-question-display div {
+        padding: 8px 14px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-question-display strong {
+        margin: 2px 0;
+        font-size: 44px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-question-display small {
+        font-size: 13px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-feedback {
+        display: grid;
+        align-items: center;
+        min-height: 58px;
+        padding: 6px 14px;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-score {
+        align-self: center;
+        padding: 2px 12px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-score strong {
+        font-size: 20px;
+    }
+
+    html[data-theme] main.v3-tool-page .note-answer-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    html[data-theme] main.v3-tool-page .note-answer-grid button {
+        min-height: 46px;
+        padding: 4px 2px;
+        font-size: 14px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-actions :is(.primary-button, .secondary-button) {
+        padding-inline: 10px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-actions #resetTrainerButton {
+        grid-column: 1 / -1;
+    }
 }

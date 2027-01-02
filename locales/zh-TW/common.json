@@ -10,13 +10,13 @@
   "nav": {
     "home": "首頁",
     "tracks": "即興伴奏",
+    "chords": "和弦",
     "chordDictionary": "和弦圖鑑",
     "scaleExplorer": "音階",
     "keyFinder": "調性分析",
     "chordProgressions": "和弦進行",
     "songWorkspace": "歌曲工作區",
     "fretboardTrainer": "指板練習",
-    "chordLab": "和弦實驗室",
     "about": "關於",
     "tools": "工具",
     "appearance": "外觀",
@@ -54,7 +54,6 @@
     "chordProgressions": "和弦進行｜Jam Tracks Hub",
     "songWorkspace": "歌曲工作區｜Jam Tracks Hub",
     "progressionWriter": "自訂你的和弦進行｜Jam Tracks Hub",
-    "chordLab": "和弦實驗室｜Jam Tracks Hub",
     "fretboardTrainer": "指板練習｜Jam Tracks Hub",
     "feedback": "意見回饋｜Jam Tracks Hub",
     "privacy": "隱私與使用者內容｜Jam Tracks Hub",
@@ -67,8 +66,14 @@
       "title": "Jam Tracks Hub",
       "tagline": "捕捉感受，譜出心聲。",
       "stageTaglines": {
-        "day": ["燈光亮起，", "來排練吧。"],
-        "night": ["燈光暗下，", "換你上場。"]
+        "day": [
+          "燈光亮起，",
+          "來排練吧。"
+        ],
+        "night": [
+          "燈光暗下，",
+          "換你上場。"
+        ]
       },
       "volume": "第 {{number}} 輯",
       "description": "為想要深入聆聽、理解和聲、掌握指板，並有目的地創作的音樂人，提供原創即興伴奏與專注實用的工具。",
@@ -89,8 +94,7 @@
       "keyFinder": "調性分析",
       "progressions": "和弦進行",
       "trainer": "指板練習",
-      "songWorkspace": "歌曲工作區",
-      "chordLab": "和弦實驗室"
+      "songWorkspace": "歌曲工作區"
     },
     "workflow": {
       "label": "選擇音樂使用流程",
@@ -177,11 +181,11 @@
       "01": "練習",
       "02": "依調性瀏覽曲目，並可依最新或最舊排序。",
       "03": "參考",
-      "04": "比較和弦公式、組成音、根音所在弦與精簡吉他指型。",
+      "04": "輸入或點選任何和弦，看組成音、最好按的五個指型、轉位與更簡單的替代和弦。",
       "05": "視覺化",
       "06": "將音階標示在 15 或 22 格指板上，並下載附標籤的 PNG 圖片。",
       "07": "分析",
-      "08": "上傳音訊或貼上 YouTube 連結，找出歌曲調性。",
+      "08": "上傳歌曲音訊檔，找出歌曲調性。",
       "09": "創作",
       "10": "選擇調性，探索常見和弦進行，作為創作靈感。",
       "11": "訓練",
@@ -195,12 +199,11 @@
       "19": "Jam Tracks Hub 由 Jasper 設計與開發，希望把自己在練習時真正需要的工具集中在一個專注的空間裡。這裡整合了原創伴奏、實用的樂理工具，以及以本機優先為核心的 Song Workspace，讓你可以自然地從聆聽、學習一路到整理自己的歌曲。",
       "23": "有問題、合作提案或曲目建議？歡迎與我聯絡。",
       "25": "在 YouTube 觀看",
-      "27": "每週新伴奏上線時通知我",
+      "27": "新伴奏上線時通知我",
       "28": "訂閱",
       "29": "提供意見",
       "30": "聯絡我",
-      "31": "已傳送",
-      "chordLab": "輸入任何和弦符號，找出最好按的五個吉他指型，也包含無根音指型。"
+      "31": "已傳送"
     }
   },
   "pages": {
@@ -228,136 +231,245 @@
     },
     "toolShell": {
       "standardTuning": "標準調弦 · E A D G B E",
-      "uploadFirst": "優先上傳音訊 · YouTube 為選用"
-    },
-    "chordLab": {
-      "title": "和弦實驗室",
-      "eyebrow": "進階和弦 • 指型計算 • 簡化建議",
-      "tagline": "輸入任何和弦，當場算出最好按的指型。",
-      "dictionaryHint": "只想查基本和弦？",
-      "dictionaryLink": "打開和弦圖鑑",
-      "inputLabel": "和弦名稱",
-      "inputPlaceholder": "例如 Gmaj7add13、D/F#、G7alt",
-      "submit": "計算指型",
-      "inputHint": "#／b 或 ♯／♭ 都可以，括號寫法如 G7(b9) 也支援。",
-      "examplesTitle": "寫法範例 · 點一下帶入",
-      "exampleGroups": {
-        "seventh": "七和弦",
-        "add": "add",
-        "sus": "sus",
-        "extended": "延伸音",
-        "altered": "#11 · b9 · b13",
-        "slash": "Slash 和弦",
-        "omit": "omit",
-        "alt": "alt",
-        "sixth": "6 · 6/9",
-        "minorMajor": "m(maj7)",
-        "dimAug": "dim · aug"
-      },
-      "resultKicker": "計算結果",
-      "tonesLabel": "組成音",
-      "optionalTag": "可省略",
-      "optionalNote": "可省略的音如 {{tones}} 常被拿掉，讓指型更好按。",
-      "bassNote": "低音 {{note}} 放在最低的那條弦。",
-      "nearFret": "把位",
-      "nearBest": "推薦",
-      "nearOpen": "空弦",
-      "rootFilter": "根音",
-      "rootAll": "全部",
-      "rootIncluded": "含根音",
-      "rootless": "Rootless",
-      "download": "下載 PNG",
-      "downloading": "產生中…",
-      "rootlessTitle": "Rootless 按法",
-      "rootlessNote": "不含根音，Funk 和爵士很常用（根音交給 Bass 或鍵盤）。目前網站其他工具的指型都含根音，所以這裡會特別標示。",
-      "topTitle": "最適合的 {{count}} 種按法",
-      "allTitle": "所有按法",
-      "sortBest": "推薦排序：手型跨度、按壓手指數、和弦音完整度。",
-      "sortOpen": "優先顯示含空弦的按法。",
-      "sortNear": "依靠近第 {{fret}} 格排序。",
-      "showAll": "查看所有按法（共 {{count}} 種）",
-      "showTop": "收合，只看前 {{count}} 種",
-      "showMore": "顯示更多",
-      "rank": "#{{rank}}",
-      "fretPosition": "第 {{fret}} 格",
-      "openPosition": "全空弦",
-      "meta": "跨度 {{span}} 格 · {{fingers}} 指",
-      "metaOne": "跨度 {{span}} 格 · 1 指",
-      "metaOpen": "只用空弦",
-      "rootlessTag": "Rootless · Funk／爵士常用",
-      "rootlessCardNote": "根音交給 Bass。",
-      "playShape": "播放 {{name}} {{frets}}",
-      "playing": "播放中",
-      "diagramLabel": "{{name}} 指型 {{rank}}：{{frets}}。組成音：{{tones}}。",
-      "simplifyButton": "覺得太難按嗎？推薦稍微簡化的和弦。",
-      "simplifyLead": "分三層：先省略音，再換近親和弦，最後才改變色彩。",
-      "tier1Title": "聲音幾乎一樣",
-      "tier1Sub": "同一個和弦，只是少按幾個音。",
-      "tier2Title": "相近色彩",
-      "tier2Sub": "換成近親和弦，大方向不變。",
-      "tier3Title": "好按但色彩不同",
-      "tier3Sub": "更好按，但聲音性格會改變。",
-      "simplifyEmpty": "這個和弦已經差不多是最簡單的寫法了。",
-      "changeOmit": "省略 {{tones}}",
-      "changeSame": "同樣的音，比較好按",
-      "changeRemove": "拿掉 {{tones}}",
-      "changeAdd": "加入 {{tones}}",
-      "changeDropBass": "低音 {{note}} 交給 Bass",
-      "toneWithNote": "{{label}}（{{note}}）",
-      "listSeparator": "、",
-      "legendTitle": "顏色說明",
-      "legendRoot": "根音",
-      "legendThird": "三度",
-      "legendFifth": "五度",
-      "legendSeventh": "七度",
-      "legendExtension": "延伸音、sus 與加音",
-      "errorEmpty": "輸入和弦名稱開始。",
-      "errorRoot": "請以 A 到 G 的根音開頭，例如 Gmaj7。",
-      "errorQuality": "看不懂「{{text}}」這段寫法，試試下面的範例。",
-      "noShapes": "在四格範圍內找不到可以按的指型，試試下面的簡化和弦。",
-      "imageShapes": "推薦指型",
-      "downloaded": "已下載指型圖片。",
-      "downloadedSvg": "已下載指型圖片（SVG）。"
+      "audioFormats": "音訊檔上限 60 MB"
     },
     "chordDictionary": {
       "title": "和弦圖鑑",
-      "tagline": "認識和弦，看懂組成音，找到指型。",
+      "tagline": "輸入或點選和弦，馬上看到最好按的指型。",
       "eyebrow": "和弦組成音 • 公式 • 吉他指型",
-      "step": "第 1 步",
-      "browseTitle": "選擇根音與和弦類型",
-      "searchLabel": "和弦符號或類型",
-      "searchPlaceholder": "例如 Cm7、CM7、C7、suspended……",
+      "pickerLabel": "選擇和弦",
+      "inputLabel": "和弦名稱",
+      "inputPlaceholder": "例如 Gmaj7add13、D/F#、G7alt",
+      "submit": "顯示指型",
+      "unread": "看不懂「{{text}}」。",
+      "unreadEmpty": "輸入和弦名稱開始。",
+      "tryName": "試試 Cmaj7 或 G7alt 這樣的寫法。",
+      "didYouMean": "你是不是要找",
+      "closestShown": "下面先顯示最接近的 {{chord}}。",
       "rootNote": "根音",
-      "selectedChord": "已選和弦",
-      "playChord": "播放和弦",
-      "playing": "播放中",
-      "symbol": "符號",
-      "formula": "公式",
-      "notes": "組成音",
+      "categoriesLabel": "和弦分類",
+      "typesLabel": "和弦類型",
+      "customType": "組合和弦",
+      "customDescription": "由你輸入的記號組成，所有音都列在這裡。",
+      "partialNoteOne": "{{name}} 的音太多，一隻手按不完。下面每個指型都省略一個音，省略哪個音標在卡片上。",
+      "partialNote": "{{name}} 的音太多，一隻手按不完。下面每個指型都省略 {{count}} 個音，省略哪些音標在卡片上。",
+      "tonesLabel": "組成音",
       "relatedTools": "相關音樂工具",
-      "availableShapes": "可用吉他指型",
-      "shapeHelp": "標準調弦 E A D G B E。每個指型最多跨越四個相鄰琴格。X 表示悶音；O 表示空弦。",
-      "findingShapes": "正在尋找指型",
-      "noShapes": "找不到指型",
-      "shapeCount_one": "找到 {{count}} 個指型",
-      "shapeCount_other": "找到 {{count}} 個指型",
-      "shapeCountFiltered_one": "顯示 {{count}}／{{total}} 個指型",
-      "shapeCountFiltered_other": "顯示 {{count}}／{{total}} 個指型",
-      "position": "把位",
-      "near": "{{fret}} 格附近",
-      "rootString": "根音弦",
-      "stringSet": "弦組",
-      "allShapes": "全部指型",
-      "topThree": "1–3 弦三和弦",
-      "topFour": "1–4 弦三和弦／七和弦",
-      "topFive": "1–5 弦三和弦／七和弦",
-      "pageStatus": "第 {{page}} 頁，共 {{total}} 頁",
-      "viewScale": "查看對應音階",
+      "viewScale": "對應音階：{{scale}}",
       "buildProgressions": "以此根音建立和弦進行",
-      "practiceNotes": "練習指板音名",
-      "rootPosition": "根音位置",
-      "muted": "悶音",
-      "open": "空弦"
+      "inversions": "轉位",
+      "rootPosition": "原位",
+      "bestTitle": "最好按的 {{count}} 個指型",
+      "matchTitle": "符合條件的指型",
+      "allTitle": "全部指型",
+      "filters": "篩選",
+      "filtersOn": "篩選（使用中）",
+      "position": "把位",
+      "lowestString": "最低音在",
+      "open": "空弦",
+      "fretPosition": "第 {{fret}} 格",
+      "string6": "6 弦",
+      "string5": "5 弦",
+      "string4": "4 弦",
+      "noShapes": "沒有符合這些條件的指型，換一個把位或弦試試。",
+      "mostCommon": "最常用",
+      "rootless": "無根音",
+      "leavesOut": "省略 {{tones}}",
+      "toneWithNote": "{{label}}（{{note}}）",
+      "listSeparator": "、",
+      "diagramLabel": "{{name}} 指型：{{frets}}。組成音：{{tones}}。",
+      "playShape": "播放 {{name}} {{frets}}",
+      "showAll": "看全部 {{count}} 個指型",
+      "showMore": "再看更多",
+      "showLess": "只看最好按的",
+      "download": "下載 PNG",
+      "downloading": "產生中…",
+      "downloaded": "已下載指型圖片。",
+      "downloadedSvg": "已下載指型圖片（SVG）。",
+      "imageShapes": "推薦指型",
+      "simplifyTitle": "覺得太難按嗎？",
+      "simplifyLead": "換成這些比較簡單的和弦，點一下就看指型。",
+      "changeRemove": "拿掉 {{tones}}",
+      "changeAdd": "加入 {{tones}}",
+      "changeDropBass": "低音交給 Bass",
+      "changeSame": "一樣的音",
+      "categories": {
+        "triads": {
+          "name": "三和弦"
+        },
+        "seventh": {
+          "name": "七和弦"
+        },
+        "sixth-added": {
+          "name": "六・加音"
+        },
+        "extended": {
+          "name": "延伸"
+        },
+        "suspended-power": {
+          "name": "懸掛・強力"
+        },
+        "altered": {
+          "name": "變化屬"
+        },
+        "more": {
+          "name": "更多範例"
+        }
+      },
+      "types": {
+        "major": {
+          "name": "大三和弦",
+          "description": "基本大三和弦：穩定、開闊且具有解決感。"
+        },
+        "minor": {
+          "name": "小三和弦",
+          "description": "基本小三和弦：較陰暗、內斂而富有情緒。"
+        },
+        "diminished": {
+          "name": "減三和弦",
+          "description": "緊張而對稱的三和弦，由兩個小三度疊成。"
+        },
+        "augmented": {
+          "name": "增三和弦",
+          "description": "明亮但不安定的三和弦，五度升高半音。"
+        },
+        "dominant7": {
+          "name": "屬七和弦",
+          "description": "帶藍調感的屬七色彩，具有強烈解決傾向。"
+        },
+        "major7": {
+          "name": "大七和弦",
+          "description": "明亮的大和弦色彩，搭配柔和、漂浮感的七度音。"
+        },
+        "minor7": {
+          "name": "小七和弦",
+          "description": "小和弦色彩搭配流暢、帶爵士感的七度音。"
+        },
+        "minorMajor7": {
+          "name": "小大七和弦",
+          "description": "小三和弦加上大七度，聲音充滿戲劇感。"
+        },
+        "diminished7": {
+          "name": "減七和弦",
+          "description": "完全對稱的減和弦，帶有強烈的推進感。"
+        },
+        "halfDiminished7": {
+          "name": "半減七和弦",
+          "description": "緊張的小七降五色彩，適合爵士和聲與導向式進行。"
+        },
+        "sixth": {
+          "name": "大六和弦",
+          "description": "大三和弦加上甜美、協和的六度。"
+        },
+        "minor6": {
+          "name": "小六和弦",
+          "description": "小三和弦加上大六度，色彩細膩成熟。"
+        },
+        "add9": {
+          "name": "加九和弦",
+          "description": "大三和弦加上九度，不含七度。"
+        },
+        "minorAdd9": {
+          "name": "小加九和弦",
+          "description": "小三和弦加上九度，聲音寬廣。"
+        },
+        "sixNine": {
+          "name": "六九和弦",
+          "description": "同時有六度和九度，圓潤精緻的大和弦色彩。"
+        },
+        "ninth": {
+          "name": "屬九和弦",
+          "description": "屬七和弦再加上色彩豐富的九度。"
+        },
+        "major9": {
+          "name": "大九和弦",
+          "description": "大七和弦加上九度，聲音飽滿華麗。"
+        },
+        "minor9": {
+          "name": "小九和弦",
+          "description": "小七和弦加上九度，寬廣而柔和。"
+        },
+        "eleventh": {
+          "name": "屬十一和弦",
+          "description": "一路疊到十一度，聲音厚實的屬和弦。"
+        },
+        "minor11": {
+          "name": "小十一和弦",
+          "description": "開闊的小和弦色彩，實際彈奏時常省略部分組成音。"
+        },
+        "thirteenth": {
+          "name": "屬十三和弦",
+          "description": "豐富的屬和弦，特色音是十三度。"
+        },
+        "major13": {
+          "name": "大十三和弦",
+          "description": "結合大七度、九度和十三度的寬廣大和弦色彩。"
+        },
+        "minor13": {
+          "name": "小十三和弦",
+          "description": "加上大十三度、充滿靈魂樂味道的小和弦。"
+        },
+        "sus2": {
+          "name": "掛二和弦",
+          "description": "以二度取代三度的懸掛和弦聲響。"
+        },
+        "sus4": {
+          "name": "掛四和弦",
+          "description": "以四度取代三度的懸掛和弦聲響。"
+        },
+        "sevenSus4": {
+          "name": "屬七掛四和弦",
+          "description": "屬七和弦的三度換成四度。"
+        },
+        "power": {
+          "name": "強力和弦",
+          "description": "只有根音和五度：直接、中性，很適合破音吉他。"
+        },
+        "sevenFlat5": {
+          "name": "屬七降五和弦",
+          "description": "五度降低半音的屬七和弦。"
+        },
+        "sevenSharp5": {
+          "name": "屬七升五和弦",
+          "description": "五度升高半音的屬七和弦。"
+        },
+        "sevenFlat9": {
+          "name": "屬七降九和弦",
+          "description": "加上降九度、張力強烈的屬七和弦。"
+        },
+        "sevenSharp9": {
+          "name": "屬七升九和弦",
+          "description": "同時帶有大三度和小三度色彩的屬七和弦。"
+        },
+        "nineSus4": {
+          "name": "屬九掛四和弦",
+          "description": "屬九和弦的三度換成四度。"
+        },
+        "thirteenFlat9": {
+          "name": "屬十三降九和弦",
+          "description": "結合降九度和十三度，聲音厚重的變化屬和弦。"
+        },
+        "altered7": {
+          "name": "變化屬和弦",
+          "description": "五度與九度都可以升降，張力最強的屬和弦。"
+        },
+        "major7Sharp11": {
+          "name": "大七升十一和弦",
+          "description": "大七和弦加上升十一度，明亮而懸浮。"
+        },
+        "major7Add13": {
+          "name": "大七加十三和弦",
+          "description": "大七和弦加上十三度。"
+        },
+        "sevenFlat9Flat13": {
+          "name": "屬七降九降十三和弦",
+          "description": "常用來解決到小和弦的屬和弦。"
+        },
+        "add11": {
+          "name": "加十一和弦",
+          "description": "大三和弦加上十一度，不含七度。"
+        }
+      }
     },
     "scaleExplorer": {
       "title": "音階",
@@ -402,47 +514,27 @@
       "tagline": "深入聆聽，找出調性。",
       "eyebrow": "上傳音訊 • 調性估計 • 速度",
       "analyzeTitle": "分析歌曲",
-      "intro": "上傳音訊檔案可獲得最可靠的調性估計。當雲端服務或本機輔助程式能夠存取影片時，也可使用 YouTube 連結作為次要分析方式。",
+      "intro": "上傳歌曲音訊檔，估算它的調性。MP3 和 WAV 的結果最可靠。",
       "checkingApi": "正在檢查 API……",
-      "checkingYoutube": "正在檢查 YouTube 存取……",
       "apiReady": "分析器已就緒",
       "apiStarting": "API 啟動中……",
       "apiOffline": "分析器無法使用",
       "apiPreview": "預覽版不提供",
-      "helperReady": "YouTube 輔助程式已就緒",
-      "helperOffline": "YouTube 輔助程式離線",
-      "cloudBlocked": "YouTube 已封鎖雲端 API",
-      "startHelper": "啟動輔助程式",
       "quick": "快速",
       "detailed": "詳細",
       "resultDetail": "結果詳細資訊",
       "wakingTitle": "正在喚醒分析器",
       "wakingCopy": "閒置一段時間後的第一次請求可能需要數秒。",
       "unavailableTitle": "分析器無法使用",
-      "unavailableCopy": "稍後重新整理，或改用本機輔助程式／上傳音訊的備援方式。",
+      "unavailableCopy": "請稍候片刻，重新整理頁面後再試一次。",
       "previewTitle": "預覽版不連線分析器",
       "previewCopy": "預覽版無法連到分析器。要分析歌曲，請到 jamtrackshub.com。",
       "openServiceStatus": "查看服務狀態",
-      "uploadDivider": "建議：上傳音訊",
       "audioFile": "音訊檔案",
       "chooseAudioFile": "選擇音訊檔案",
       "audioRequirements": "建議使用 MP3／WAV。MP4 或 WEBM 應僅含音訊，且小於 25 MB。",
       "analyzeFile": "分析檔案",
       "uploadPrivacy": "你上傳的檔案僅用於分析，工作完成後會從暫存空間刪除。",
-      "youtubeDivider": "選用：YouTube 連結",
-      "youtubePlaceholder": "https://youtu.be/...",
-      "youtubeLink": "YouTube 連結",
-      "analyzeLink": "分析連結",
-      "youtubePrivacy": "YouTube 分析仰賴雲端下載存取權限。若 YouTube 封鎖伺服器，請改用本機輔助程式或上傳音訊檔案。",
-      "helperSetup": "本機輔助程式設定說明",
-      "helperSummary": "本機輔助程式備援",
-      "helperLead": "僅在雲端 API 無法下載 YouTube 連結時使用此功能。",
-      "helperCopy": "輔助程式會在你的電腦上執行，作為 YouTube 連結的備援。上傳音訊檔案不需要使用輔助程式。",
-      "helperMac": "在 Mac 上，解壓縮輔助程式後，執行一次 INSTALL_MAC_HELPER_PROTOCOL.command。",
-      "helperWindows": "在 Windows 上，解壓縮輔助程式後，執行一次設定檔案。",
-      "helperReturn": "回到此頁，只有在需要執行本機備援時才使用「啟動輔助程式」。",
-      "downloadMac": "下載 Mac 版",
-      "downloadWindows": "下載 Windows 版",
       "ready": "準備好就可以開始。",
       "recentAnalyses": "最近分析",
       "savingHistory": "最近分析",
@@ -459,22 +551,11 @@
       "status": "狀態",
       "suggestedFix": "建議修正方式",
       "emptyFile": "請先選擇音訊檔案。",
-      "emptyYoutube": "請先貼上 YouTube 連結。",
       "fileTooLarge": "請選擇小於 60 MB 的檔案。",
       "containerTooLarge": "請將此 MP4／WEBM 匯出為小於 25 MB 的 MP3 或 WAV。",
       "stopped": "已停止等待分析結果。伺服器可能仍會在背景完成工作。",
       "uploading": "正在上傳音訊",
-      "downloadingYoutube": "正在下載 YouTube 音訊",
       "analyzingAudio": "正在分析音訊",
-      "checkingHelper": "正在檢查 YouTube 輔助程式……",
-      "tryingAnalyzer": "正在嘗試其他分析器……",
-      "tryingHelper": "正在嘗試本機 YouTube 輔助程式……",
-      "waitingHelper": "正在等待 YouTube 輔助程式……",
-      "startingHelper": "正在啟動 YouTube 輔助程式……",
-      "openingHelper": "正在開啟 YouTube 輔助程式……",
-      "siteApi": "透過網站 API 分析 YouTube",
-      "cloudApi": "透過雲端 API 分析 YouTube",
-      "helperConnected": "YouTube 輔助程式已連線",
       "apiConnected": "API 已連線",
       "fileSelected": "已選擇 {{name}}",
       "uploadedAudio": "已上傳音訊",
@@ -485,31 +566,17 @@
       "title": "和弦進行",
       "tagline": "學會撐起每首歌的和弦走向。",
       "eyebrow": "調性 • 三和弦與七和弦 • 常見進行",
-      "explorerTitle": "和弦進行探索器",
-      "intro": "選擇調性，在三和弦與七和弦之間切換，並比較適合吉他的根音位置和弦配置。",
       "writeOwn": "自訂你的和弦進行",
-      "selectAnother": "選擇其他調性",
-      "keyMode": "調性模式",
-      "chooseTonic": "選擇主音",
       "major": "大調",
       "minor": "小調",
       "switchMode": "在大調與小調之間切換",
       "selectKey": "選擇調性",
-      "selectKeyCopy": "點選上方調性以查看其音符。",
-      "selectMajorKey": "選擇 {{mode}} 調性",
-      "selectTonicCopy": "點選上方主音以查看其音符。",
-      "selectedKey": "已選調性",
-      "chordLibrary": "和弦資料庫",
       "commonProgressions": "常見和弦進行",
-      "libraryIntro": "在三和弦與七和弦之間切換。每個和弦皆附有精簡的根音位置吉他指型。",
-      "chords": "和弦",
       "chordType": "和弦類型",
       "triads": "三和弦",
       "sevenths": "七和弦",
-      "notesInKey": "{{key}} 的音符",
-      "progressionsFor": "{{key}} 的和弦進行",
-      "progressionCount_one": "{{count}} 組和弦進行",
-      "progressionCount_other": "{{count}} 組和弦進行",
+      "notesInKey": "{{key}}的調內音",
+      "progressionsFor": "{{key}}的和弦進行",
       "loop": "循環",
       "playing": "播放中",
       "play": "播放",
@@ -517,8 +584,20 @@
       "saved": "已儲存",
       "delete": "刪除",
       "openDictionary": "在和弦圖鑑中開啟 {{chord}}",
-      "bars": "第 {{start}}–{{end}} 小節",
-      "shapeLabel": "第 {{start}}–{{end}} 小節和弦指型"
+      "majorKey": "{{tonic}} 大調",
+      "minorKey": "{{tonic}} 小調",
+      "pickerLabel": "選擇調性與和弦類型",
+      "ownIdea": "有自己的想法？",
+      "stylesLabel": "風格",
+      "chordsNeeded": "會用到的和弦",
+      "tempo": "速度",
+      "slower": "慢一點",
+      "faster": "快一點",
+      "loopOn": "循環：開",
+      "loopOff": "循環：關",
+      "playProgression": "播放{{name}}",
+      "stopProgression": "停止{{name}}",
+      "hearBar": "第 {{bar}} 小節，{{chord}}：試聽"
     },
     "progressionWriter": {
       "title": "自訂你的和弦進行",
@@ -902,7 +981,7 @@
     "disclaimerCopy": "樂理建議、移調、和弦與移調夾結果及調性分析均為實用輔助。結果可能不完整、並非完全無誤，也可能暫時無法使用；請自行判斷並核對重要成果。"
   },
   "footer": {
-    "rights": "© 2026 Jam Tracks Hub。保留所有權利。",
+    "rights": "© {{year}} Jam Tracks Hub。保留所有權利。",
     "legal": "法律與使用規範",
     "youtubeLabel": "前往 Jam Tracks Hub 的 YouTube 頻道",
     "instagramLabel": "前往 Jasper 的 Instagram 個人頁面"
@@ -915,7 +994,6 @@
     "keyFinder": "調性分析",
     "chordProgressions": "和弦進行",
     "progressionWriter": "自訂你的和弦進行",
-    "chordLab": "和弦實驗室",
     "fretboardTrainer": "指板練習",
     "backingTrackExample": "F 大調 Neo Soul 即興伴奏"
   },
@@ -962,18 +1040,6 @@
       "21": "心動",
       "22": "驚艷",
       "23": "流行"
-    }
-  },
-  "chord": {
-    "description": {
-      "major": "基本大三和弦：穩定、開闊且具有解決感。",
-      "minor": "基本小三和弦：較陰暗、內斂而富有情緒。",
-      "maj7": "明亮的大和弦色彩，搭配柔和、漂浮感的七度音。",
-      "m7": "小和弦色彩搭配流暢、帶爵士感的七度音。",
-      "7": "帶藍調感的屬七色彩，具有強烈解決傾向。",
-      "m7b5": "緊張的小七降五色彩，適合爵士和聲與導向式進行。",
-      "sus4": "以四度取代三度的懸掛和弦聲響。",
-      "sus2": "以二度取代三度的懸掛和弦聲響。"
     }
   },
   "scale": {
@@ -1059,7 +1125,32 @@
       "14": "直接明確的四和弦循環，適合現代歌曲與開闊有力的副歌。",
       "15": "從關係小調開始，讓流行和弦循環帶有更惆悵的色彩。",
       "16": "經典的循環式和聲走向，適合抒情曲、懷舊歌曲與柔和創作。",
-      "17": "十二小節形式，最後一小節使用轉折進行。"
+      "17": "十二小節形式，最後一小節使用轉折進行。",
+      "18": "十二小節藍調",
+      "19": "爵士／流行回轉",
+      "20": "Neo Soul／爵士",
+      "21": "情感／流行搖滾",
+      "22": "搖滾／戲劇張力",
+      "23": "暗黑流行／電影感",
+      "24": "自然小調／傳統",
+      "25": "小調十二小節藍調",
+      "26": "小調爵士回轉",
+      "27": "Neo Soul／爵士小調",
+      "28": "和聲小調色彩",
+      "29": "民謠、搖滾、鄉村與簡單旋律最基本的和弦進行。",
+      "30": "爵士最核心的終止式。旋律可以瞄準每個和弦的三音與七音。",
+      "31": "溫暖的循環，可以彈出復古、爵士流行或 City Pop 的味道。",
+      "32": "一連串順暢的調內和弦，搭配七和弦特別好聽。",
+      "33": "從主和弦以外開始，再一步步把和聲帶回 I。",
+      "34": "有力的小調循環，適合情感搖滾、流行與電影感的創作。",
+      "35": "小調下行的色彩，最後再往上接回循環開頭。",
+      "36": "主和弦保持陰暗，再經由關係大調打開空間。",
+      "37": "單純的自然小調進行，不升高導音。",
+      "38": "小調藍調形式，用屬和弦 V 做轉折，拉力更強。",
+      "39": "小調版的 ii - V - I，ii 級使用半減和弦。",
+      "40": "精簡的小調循環，從穩定的小調色彩走向屬和弦的張力。",
+      "41": "較長的小調走向，結尾是清楚的爵士終止式。",
+      "42": "大三和弦 V 帶來升高的導音，更強烈地拉回 i。"
     }
   },
   "service": {

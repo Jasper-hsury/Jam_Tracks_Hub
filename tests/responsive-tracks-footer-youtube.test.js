@@ -26,7 +26,7 @@ test("mobile footer renders copyright, legal, and social content as three balanc
     const footer = read("src/components/site/SiteFooter.vue");
 
     assert.match(footer, /class="footer-rights"/);
-    assert.match(footer, /class="footer-legal-link" href="\/legal\.html"/);
+    assert.match(footer, /class="footer-legal-link" :href="localePath\('\/legal\.html'\)"/);
     assert.match(footer, /youtube\.com\/@weekly_backing_track[\s\S]*instagram\.com\/reyu_jasper/);
     assert.match(css, /@media \(max-width: 720px\)[\s\S]*?\.footer > p\s*\{[^}]*flex-direction:\s*column[^}]*align-items:\s*center/s);
     assert.match(css, /\.footer-rights,\s*\.footer-legal-link,\s*\.footer \.social-links a\s*\{[^}]*font-size:\s*inherit[^}]*line-height:/s);
@@ -79,7 +79,7 @@ test("homepage workflow uses four visible responsive groups without horizontal t
     assert.equal((home.match(/class="home-workflow-group v3-tracklist-group"/g) || []).length, 1);
     assert.doesNotMatch(home, /home-step-card|home-step-track|home-step-rail/);
     assert.match(home, /v-for="group in workflowGroups"/);
-    assert.match(home, /\{ href: "\/song-workspace", title: "songWorkspace", workspace: true, no: "A2" \}/);
+    assert.match(home, /\{ href: "song-workspace\.html", title: "songWorkspace", workspace: true, no: "A2" \}/);
     assert.match(home, /<nav class="home-workflow-links" :aria-label="home\.workflow\[group\.id\]">/);
     assert.doesNotMatch(home, /home-workflow-group--workspace|home-workspace-badges|home-workspace-link/);
 });

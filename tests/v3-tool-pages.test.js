@@ -11,12 +11,11 @@ const { HASHED_ASSETS, versionedAsset } = require("../tools/scripts/asset-versio
 
 const toolPages = [
   { html: "chord-dictionary.html", view: "ChordDictionaryView", aside: "standardTuning" },
-  { html: "chord-lab.html", view: "ChordLabView", aside: "standardTuning" },
   { html: "scale.html", view: "ScaleExplorerView", aside: "standardTuning" },
   { html: "chord-progressions.html", view: "ChordProgressionsView", aside: null },
   { html: "progression-writer.html", view: "ProgressionWriterView", aside: "standardTuning" },
   { html: "fretboard-trainer.html", view: "FretboardTrainerView", aside: "standardTuning" },
-  { html: "key-finder.html", view: "KeyFinderView", aside: "uploadFirst" }
+  { html: "key-finder.html", view: "KeyFinderView", aside: "audioFormats" }
 ];
 
 test("every tool page loads the v3 tool stylesheet right before v4.css", () => {
@@ -94,11 +93,10 @@ test("tool page rules are scoped so Feedback and other pages keep their look", (
   }));
 });
 
-test("Chord Dictionary groups the selected chord into a dark band without changing its controls", () => {
+test("Chord Dictionary shows the chosen chord on a dark band between the picker and its shapes", () => {
   const view = read("src/views/ChordDictionaryView.vue");
-  assert.match(view, /<div class="v3-selected-band">\s*<div class="dictionary-detail-heading">[\s\S]*?id="playChordButton"[\s\S]*?<dl class="dictionary-facts">[\s\S]*?id="dictionaryRelatedActions"[\s\S]*?<\/div>\s*<\/div>\s*<div class="dictionary-shape-heading">/);
-  assert.match(css, /main\.v3-tool-page \.v3-selected-band \{[^}]*background: var\(--band\);/);
-  assert.match(css, /\.dictionary-position-filter button\)\.is-selected/);
+  assert.match(view, /class="chord-finder-panel"[\s\S]*class="chord-finder-band"[\s\S]*id="selectedChordName"[\s\S]*id="dictionaryRelatedActions"[\s\S]*class="chord-finder-shapes"[\s\S]*id="chordShapeGrid"[\s\S]*class="chord-finder-simpler"/);
+  assert.match(read("styles/chord-finder.css"), /\.chord-finder-band \{[^}]*color: var\(--on-band\);[^}]*var\(--stage\);/);
 });
 
 test("Scale Explorer keeps interval colors while the current scale becomes a dark band", () => {
@@ -108,14 +106,14 @@ test("Scale Explorer keeps interval colors while the current scale becomes a dar
   assert.doesNotMatch(css, /\.fret-note[^{]*\{[^}]*background/);
 });
 
-test("Chord Progressions picks major or minor with two buttons and keeps the mode prompt", () => {
+test("Chord Progressions keeps its key, mode and chord type buttons on the page at all times", () => {
   const view = read("src/views/ChordProgressionsView.vue");
-  assert.match(view, /<div class="v3-mode-buttons" id="keyModeToggle" role="group" :aria-label="messages\.switchMode">/);
-  assert.match(view, /:aria-pressed="String\(state\.mode\.value === 'major'\)"\s*@click="setMode\('major'\)"/);
-  assert.match(view, /:aria-pressed="String\(state\.mode\.value === 'minor'\)"\s*@click="setMode\('minor'\)"/);
-  assert.match(view, /function setMode\(mode\) \{\s*if \(state\.mode\.value === mode\) return;\s*state\.setMode\(mode\);\s*modePrompt\.value = true;/);
-  assert.doesNotMatch(view, /key-mode-toggle|type="checkbox"/);
-  assert.match(css, /\.progression-selected-heading \{[^}]*background: var\(--band\);/);
+  const template = view.slice(view.indexOf("<template>"));
+  assert.match(template, /class="chord-finder-panel"[\s\S]*class="v3-mode-buttons"[\s\S]*class="key-button"[\s\S]*class="chord-finder-band"[\s\S]*<ProgressionLibrary/);
+  assert.match(view, /id: "keyModeToggle",\s*label: messages\.value\.switchMode,/);
+  assert.match(view, /id: "chordTypeToggle",\s*label: messages\.value\.chordType,/);
+  assert.match(template, /:aria-pressed="String\(group\.selected === option\.value\)"/);
+  assert.doesNotMatch(template, /:hidden|v-if|v-show|selectAnother|type="checkbox"/);
   assert.match(css, /\.progression-mini-neck \{\s*--neck-line: rgba\(var\(--ink-rgb\), 0\.34\);/);
 });
 
@@ -142,7 +140,7 @@ test("Fretboard Trainer shows the question as a dark band and marks answers with
 
 test("Key Finder keeps its flow and restyles upload, status and result surfaces", () => {
   const view = read("src/views/KeyFinderView.vue");
-  ["key-finder-status-row", "service-wake-panel", "key-finder-divider-primary", "upload-file-label", "key-finder-link-form", "helper-install-details", "key-finder-result"]
+  ["key-finder-status-row", "service-wake-panel", "upload-file-label", "key-finder-result"]
     .forEach(name => assert.match(view, new RegExp(name), name));
   assert.match(css, /main\.v3-tool-page \.upload-file-label \{[^}]*border: 1px dashed var\(--ink\);/);
   assert.match(css, /main\.v3-tool-page \.key-finder-result\.key-finder-empty \{[^}]*font-style: italic;/);
@@ -152,7 +150,7 @@ test("Key Finder keeps its flow and restyles upload, status and result surfaces"
 test("phones get tighter panels and a full-height Analyze File button", () => {
   assert.match(css, /\.analyze-file-button \{\s*min-height: 46px;/);
   assert.match(css, /@media \(max-width: 760px\) \{[\s\S]*?\.key-finder-panel\) \{\s*padding: 20px;/);
-  assert.match(css, /@media \(max-width: 760px\) \{[\s\S]*?\.key-button-grid \{\s*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);/);
+  assert.match(read("styles/chord-finder.css"), /@media \(max-width: 1100px\) \{[^}]*\.progression-key-grid \{\s*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);/);
 });
 
 test("Chord Dictionary diagrams inset the neck so edge-string dots stay inside the card", () => {
@@ -173,7 +171,7 @@ test("tool page fields fit their text in Safari and controls get softer corners"
   assert.match(css, /main\.v3-tool-page \.dictionary-browser-heading \{\s*display: grid;/);
   assert.match(css, /:is\(\.scale-select-field select, \.progression-writer-saved-picker select\) \{\s*-webkit-appearance: none;\s*appearance: none;[^}]*min-height: 46px;/);
   assert.match(css, /--tool-control-radius: var\(--radius-control, 6px\);/);
-  assert.match(css, /:is\(\.segmented-control, \.v3-mode-buttons, \.progression-extension-toggle\) \{\s*overflow: hidden;\s*border-radius: var\(--tool-control-radius\);/);
+  assert.match(css, /:is\(\.segmented-control, \.v3-mode-buttons\) \{\s*overflow: hidden;\s*border-radius: var\(--tool-control-radius\);/);
 });
 
 test("buttons, fields and dropdowns share one rounded corner across the site", () => {
@@ -192,7 +190,7 @@ test("tool page selections use cocoa instead of ink, with a lighter cocoa in the
   assert.ok(block.length > 0);
   assert.match(block, /main\.v3-tool-page \{\s*--tool-selected-bg: var\(--band\);\s*--tool-selected-text: var\(--on-band\);/);
   assert.match(block, /html\[data-theme="default"\] main\.v3-tool-page \{\s*--tool-selected-bg: #5c4b3f;/);
-  [".key-button:is([aria-pressed=\"true\"], .is-selected)", ".note-answer-grid button.is-correct", ".v3-mode-buttons button[aria-pressed=\"true\"]", ".progression-extension-option.is-selected", ".segmented-control button:is(.is-selected, .active)"]
+  [".key-button:is([aria-pressed=\"true\"], .is-selected)", ".note-answer-grid button.is-correct", ".v3-mode-buttons button[aria-pressed=\"true\"]", ".segmented-control button:is(.is-selected, .active)"]
     .forEach(selector => assert.ok(block.includes(selector), selector));
   assert.doesNotMatch(read("styles/pages.css") + read("styles/themes.css"), /--tool-selected-bg/);
 });
@@ -219,22 +217,13 @@ test("Chord Progressions mini shapes use the shared chord-shape palette", () => 
   ["#2d7b76", "#9d6a3d", "#b88b56", "#b06b7a"].forEach(color => assert.ok(dictionary.includes(color), color));
 });
 
-test("Chord Progressions cards stack chords above full-width shapes sized by the card, not the viewport", () => {
-  const page = "html\\[data-theme\\] main\\.v3-tool-page\\.chord-progressions-page";
-  assert.match(css, new RegExp(`${page} :is\\(\\.progression-voicing-card, \\.progression-voicing-card\\.has-four-voicings\\) \\{\\s*grid-template-columns: minmax\\(0, 1fr\\);\\s*container-type: inline-size;`));
-  assert.match(css, new RegExp(`${page} :is\\(\\.progression-voicing-summary, \\.progression-summary-stack\\) \\{\\s*width: 100%;\\s*max-width: 560px;`));
-  assert.match(css, /@container \(min-width: 440px\) \{[^}]*\{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
-  assert.match(css, /@container \(min-width: 880px\) \{[^}]*\{\s*grid-template-columns: repeat\(auto-fit, minmax\(200px, 1fr\)\);/);
-  assert.match(css, new RegExp(`${page} \\.progression-mini-neck \\{\\s*justify-self: center;\\s*width: calc\\(100% \\* 5 / 6\\);`));
-});
-
-test("grouped Chord Progressions put each group of bars directly above its own shapes", () => {
-  const card = "html\\[data-theme\\] main\\.v3-tool-page\\.chord-progressions-page \\.progression-voicing-card\\.has-grouped-bars";
-  assert.match(css, new RegExp(`${card} :is\\(\\.progression-summary-stack, \\.progression-voicing-stack\\) \\{\\s*display: contents;`));
-  [1, 2, 3, 4].forEach(group => {
-    assert.match(css, new RegExp(`${card} \\.progression-voicing-summary:nth-child\\(${group}\\) \\{ order: ${group * 2 - 1}; \\}`));
-    assert.match(css, new RegExp(`${card} \\.progression-chord-voicing-group:nth-child\\(${group}\\) \\{ order: ${group * 2}; \\}`));
-  });
+test("Chord Progressions draws its shapes in one grid with dots that fit narrow cards", () => {
+  const page = "html\\[data-theme\\] main\\.chord-progressions-page\\.v3-tool-page";
+  const pageCss = read("styles/chord-finder.css");
+  assert.match(pageCss, new RegExp(`${page} \\.progression-shape-grid \\{[^}]*grid-template-columns: repeat\\(auto-fit, minmax\\(150px, 1fr\\)\\);`));
+  assert.match(pageCss, new RegExp(`${page} \\.progression-shape-card \\{\\s*container-type: inline-size;`));
+  assert.match(pageCss, /@container \(max-width: 210px\) \{[\s\S]*?:is\(\.progression-fret-marker, \.progression-open-tone\) \{\s*width: 20px;/);
+  assert.match(css, /main\.v3-tool-page\.chord-progressions-page \.progression-mini-neck \{\s*justify-self: center;\s*width: calc\(100% \* 5 \/ 6\);/);
 });
 
 test("tool eyebrows stay left-aligned on phones even though they reuse the homepage eyebrow class", () => {
@@ -249,7 +238,6 @@ test("phones get a compact, centred tool heading while desktop and tablet stay l
   assert.match(phone, /main\.v3-tool-page \.v3-tool-meta \{\s*justify-content: center;/);
 });
 
-test("phone heading intros stay centred with balanced lines, and the stacked key mode heading sits on the left", () => {
+test("phone heading intros stay centred with balanced lines", () => {
   assert.match(css, /\.v3-tool-heading \.trainer-lead \{\s*max-width: 34ch;\s*margin-inline: auto;\s*text-align: center;\s*text-wrap: balance;/);
-  assert.match(css, /@media \(max-width: 768px\) \{\s*html\[data-theme\] main\.v3-tool-page \.key-mode-heading \{\s*align-items: flex-start;/);
 });

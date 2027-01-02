@@ -27,7 +27,7 @@ test("preserves Homepage SEO, analytics, CSP-compatible assets, and route metada
   const html = read("index.html");
 
   assert.match(html, /<title>Jam Tracks Hub \| Backing Tracks and Guitar Tools<\/title>/);
-  assert.match(html, /content="Original weekly backing tracks and focused guitar tools for chords, scales, keys, fretboard practice, and custom progression diagrams\."/);
+  assert.match(html, /content="Original backing tracks and focused guitar tools for chords, scales, keys, fretboard practice, and custom progression diagrams\."/);
   assert.match(html, /<link rel="canonical" href="https:\/\/jamtrackshub\.com\/" \/>/);
   assert.match(html, /property="og:url" content="https:\/\/jamtrackshub\.com\/"/);
   assert.match(html, /property="og:image" content="https:\/\/jamtrackshub\.com\/share_icon\.png"/);
@@ -61,7 +61,7 @@ test("preserves Homepage content, links, media, and accessibility contracts in V
     "key-finder.html",
     "chord-progressions.html",
     "fretboard-trainer.html",
-    "/song-workspace",
+    "song-workspace.html",
     "feedback.html",
     "mailto:Jamtrackshubwork@gmail.com",
     "https://www.youtube.com/@Weekly_Backing_Track"
@@ -177,8 +177,8 @@ test("keeps the compact About, contact, and Subscribe experience localized and c
   assert.equal(zh.home.extra["19"], "Jam Tracks Hub 由 Jasper 設計與開發，希望把自己在練習時真正需要的工具集中在一個專注的空間裡。這裡整合了原創伴奏、實用的樂理工具，以及以本機優先為核心的 Song Workspace，讓你可以自然地從聆聽、學習一路到整理自己的歌曲。");
   assert.equal(en.home.extra["23"], "Questions, collaborations, or track suggestions? Feel free to get in touch.");
   assert.equal(zh.home.extra["23"], "有問題、合作提案或曲目建議？歡迎與我聯絡。");
-  assert.equal(en.home.extra["27"], "Get notified when a new weekly backing track is released.");
-  assert.equal(zh.home.extra["27"], "每週新伴奏上線時通知我");
+  assert.equal(en.home.extra["27"], "Get notified when a new backing track is released.");
+  assert.equal(zh.home.extra["27"], "新伴奏上線時通知我");
   assert.equal(en.home.extra["28"], "Subscribe");
   assert.equal(zh.home.extra["28"], "訂閱");
   assert.equal(en.home.extra["30"], "Contact");
@@ -200,7 +200,7 @@ test("keeps the compact About, contact, and Subscribe experience localized and c
   assert.match(view, /data-subscribe-source="homepage-about"/);
   assert.doesNotMatch(view, /about-portrait|assets\/images\/cover\.jpeg/);
   assert.match(view, /<div class="v3-sleeve-stage v4-record-stage" aria-hidden="true">/);
-  assert.match(view, /<img class="v3-sleeve-art" :src="'assets\/images\/icon\.png'" alt=""/);
+  assert.match(view, /<img class="v3-sleeve-art" :src="'\/assets\/images\/icon\.png'" alt=""/);
 });
 
 test("renders three separate About paragraphs in both English and Traditional Chinese", async () => {
@@ -230,8 +230,8 @@ test("surfaces Song Workspace through the hero and four purpose-led workflow gro
 
   assert.match(config, /"\/song-workspace", "\/song-workspace\.html"/);
   assert.match(view, /<a href="tracks\.html" class="primary-button v4-knob-button">\s*<span>\{\{ home\.hero\.exploreTracks \}\}<\/span>/);
-  assert.match(view, /<a href="\/song-workspace" class="secondary-button">\{\{ home\.hero\.openSongWorkspace \}\}<\/a>/);
-  assert.ok(view.indexOf('href="tracks.html" class="primary-button v4-knob-button"') < view.indexOf('href="/song-workspace" class="secondary-button"'));
+  assert.match(view, /<a :href="localePath\('\/song-workspace'\)" class="secondary-button">\{\{ home\.hero\.openSongWorkspace \}\}<\/a>/);
+  assert.ok(view.indexOf('href="tracks.html" class="primary-button v4-knob-button"') < view.indexOf(`:href="localePath('/song-workspace')" class="secondary-button"`));
 
   assert.equal((view.match(/id: "(?:play|chords|fretboard|key)"/g) || []).length, 4);
   ["play", "chords", "fretboard", "key"].forEach(group => {
@@ -243,9 +243,8 @@ test("surfaces Song Workspace through the hero and four purpose-led workflow gro
     "key-finder.html",
     "scale.html",
     "chord-dictionary.html",
-    "chord-lab.html",
     "chord-progressions.html",
-    "/song-workspace"
+    "song-workspace.html"
   ].forEach(href => assert.ok(view.includes(`href: "${href}"`), href));
   assert.match(view, /v-for="group in workflowGroups"/);
   assert.match(view, /<strong>\{\{ home\.workflow\[group\.id\] \}\}<\/strong>/);
@@ -273,9 +272,8 @@ test("surfaces Song Workspace through the hero and four purpose-led workflow gro
     zh.home.workflow.fretboard,
     zh.home.workflow.key
   ], ["演奏", "和弦", "指板", "調性"]);
-  assert.equal(en.home.tools.chordLab, "Chord Lab");
-  assert.equal(zh.home.tools.chordLab, "和弦實驗室");
-  assert.ok(en.home.extra.chordLab && zh.home.extra.chordLab);
+  assert.match(en.home.extra["04"], /five best shapes/);
+  assert.match(zh.home.extra["04"], /五個指型/);
   assert.equal(en.home.workflow.songWorkspace.description, "Build chord-and-lyric sheets, transpose songs, and find a comfortable capo position. Your songs stay in this browser.");
   assert.equal(zh.home.workflow.songWorkspace.description, "建立和弦歌詞譜、移調並尋找適合的 Capo 位置。歌曲只會保存在這個瀏覽器中。");
 });

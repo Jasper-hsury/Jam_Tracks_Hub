@@ -1,3 +1,4 @@
+import { withCurrentYear } from "./copyrightYear.mjs";
 import { fileSafeName } from "../music/progressionWriter.mjs";
 import {
   diagramBaseFret,
@@ -5,7 +6,7 @@ import {
   fretsText,
   STRING_NAMES,
   toneForString
-} from "../music/chordLab.mjs";
+} from "../music/chordVoicings.mjs";
 import {
   BRAND_FONT,
   DISPLAY_FONT,
@@ -22,11 +23,11 @@ import {
 } from "./progressionWriterExport.mjs";
 
 const DEFAULT_TEXT = Object.freeze({
-  tool: "Chord Lab",
+  tool: "Chord Dictionary",
   standardTuning: "Standard tuning: E A D G B E",
   shapes: "Recommended shapes",
   rootless: "Rootless",
-  rights: "© 2026 Jam Tracks Hub. All rights reserved."
+  rights: "© {{year}} Jam Tracks Hub. All rights reserved."
 });
 
 const CARD_HEIGHT = 392;
@@ -103,10 +104,13 @@ function svgShapeCard(chord, item, x, y, width, palette, text) {
     parts.push(svgRoundedRect(x + width / 2 - 52, y + 356, 104, 24, { fill: palette.tone.fifth.fill, radius: 12 }));
     parts.push(svgText(x + width / 2, y + 373, text.rootless, { fill: palette.tone.fifth.text, size: 12, weight: 700, anchor: "middle" }));
   }
+  if (item.missingText) {
+    parts.push(svgText(x + width / 2, y + (item.voicing.rootless ? 48 : 373), item.missingText, { fill: palette.text, size: 12, weight: 700, anchor: "middle" }));
+  }
   return parts.join("");
 }
 
-export function generateChordLabSvg({ chord, items, tonesText }, { theme = "default", imageText = {} } = {}) {
+export function generateChordShapesSvg({ chord, items, tonesText }, { theme = "default", imageText = {} } = {}) {
   const text = { ...DEFAULT_TEXT, ...imageText };
   const palette = paletteForTheme(theme);
   const width = 1400;
@@ -151,21 +155,21 @@ export function generateChordLabSvg({ chord, items, tonesText }, { theme = "defa
     ${svgText(contentX, titleY, text.shapes, { fill: palette.text, size: 28, weight: 400, family: DISPLAY_FONT })}
     ${cards}
     ${svgText(margin + 4, footerY, "JAM TRACKS HUB", { fill: palette.text, size: 22, weight: 400, family: BRAND_FONT })}
-    ${svgText(width - margin - 4, footerY, `jamtrackshub.com · ${text.rights}`, { fill: palette.muted, size: 13, weight: 500, anchor: "end" })}
+    ${svgText(width - margin - 4, footerY, `jamtrackshub.com · ${withCurrentYear(text.rights)}`, { fill: palette.muted, size: 13, weight: 500, anchor: "end" })}
 </svg>`;
 }
 
 // File names stay ASCII: "#" becomes "sharp" and a slash bass becomes "over".
-export function chordLabFilename(symbol) {
+export function chordShapesFilename(symbol) {
   const readable = String(symbol || "chord")
     .replace(/#/g, "sharp")
     .replace(/\//g, "-over-");
-  return `${fileSafeName(readable)}-chord-lab`;
+  return `${fileSafeName(readable)}-chord-shapes`;
 }
 
-export async function exportChordLabImage(data, { theme = "default", imageText = {}, ...options } = {}) {
-  const svg = generateChordLabSvg(data, { theme, imageText });
-  const filename = chordLabFilename(data.chord.symbol);
+export async function exportChordShapesImage(data, { theme = "default", imageText = {}, ...options } = {}) {
+  const svg = generateChordShapesSvg(data, { theme, imageText });
+  const filename = chordShapesFilename(data.chord.symbol);
   try {
     let pngBlob;
     try {
