@@ -25,6 +25,7 @@ const playingKey = ref("");
 const downloading = ref(false);
 const statusText = ref("");
 const band = ref(null);
+const categoryRow = ref(null);
 const resultHeading = ref(null);
 const shapeGrid = ref(null);
 const audioPlayer = createChordDictionaryAudioPlayer();
@@ -217,6 +218,19 @@ function dispatchShapesRendered() {
 
 watch(state.shapes, dispatchShapesRendered, { flush: "post" });
 onMounted(() => nextTick(dispatchShapesRendered));
+
+// On a phone the category row scrolls sideways, so the open category could sit out of view.
+function showOpenCategory() {
+  const row = categoryRow.value;
+  const open = row?.querySelector('[aria-pressed="true"]');
+  if (open) row.scrollLeft = open.offsetLeft - row.offsetLeft - (row.clientWidth - open.offsetWidth) / 2;
+}
+watch(state.category, showOpenCategory, { flush: "post" });
+onMounted(() => {
+  nextTick(showOpenCategory);
+  // The web font makes the row wider once it loads.
+  document.fonts?.ready.then(showOpenCategory);
+});
 onUnmounted(() => audioPlayer.dispose(() => { playingKey.value = ""; }));
 </script>
 
@@ -271,7 +285,7 @@ onUnmounted(() => audioPlayer.dispose(() => { playingKey.value = ""; }));
       </fieldset>
 
       <div class="chord-finder-types">
-        <div class="chord-finder-categories" role="group" :aria-label="messages.categoriesLabel">
+        <div ref="categoryRow" class="chord-finder-categories" role="group" :aria-label="messages.categoriesLabel">
           <button
             v-for="id in TYPE_CATEGORIES"
             :key="id"

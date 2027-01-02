@@ -314,3 +314,11 @@ test("a chord change draws each new shape once, before it can show finished", ()
   const observe = animations.match(/function observeChordShapes\(\) \{([\s\S]*?)\n    \}/)[1];
   assert.doesNotMatch(observe, /MutationObserver/, "one trigger only, or the drawing plays twice");
 });
+
+test("the open category stays in view when the row scrolls sideways", () => {
+  const view = read("src/views/ChordDictionaryView.vue");
+  assert.match(view, /watch\(state\.category, showOpenCategory, \{ flush: "post" \}\)/);
+  assert.match(view, /nextTick\(showOpenCategory\);/);
+  assert.match(view, /document\.fonts\?\.ready\.then\(showOpenCategory\)/);
+  assert.match(view, /<div ref="categoryRow" class="chord-finder-categories"/);
+});
