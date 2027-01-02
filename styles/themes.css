@@ -34,7 +34,8 @@
     --danger: #ff8a7a;
     --shadow-color: rgba(0, 0, 0, 0.35);
 
-    /* v4 extras shared by both themes: the yellow highlight, the stage navy and the teal. */
+    /* v4 extras: the yellow highlight, the stage navy and the teal. Day has its
+       own, softer navy below. */
     --highlight: #f2b705;
     --on-highlight: #0f2b4c;
     --stage: #0f2b4c;
@@ -132,8 +133,8 @@ html[data-theme="light"] {
     --surface: #f8f5ef;
     --surface-rgb: 248, 245, 239;
     --surface-sunken: #e2dcd0;
-    --ink: #0f2b4c;
-    --ink-rgb: 15, 43, 76;
+    --ink: #244c74;
+    --ink-rgb: 36, 76, 116;
     --text-body: #2c3e54;
     --text-muted: #4e5d70;
     --line: #cec6b7;
@@ -143,19 +144,21 @@ html[data-theme="light"] {
     --accent-soft: #d6e6e2;
     --on-accent: #f8f5ef;
     --sleeve: #9a3b2e;
-    --band: #0f2b4c;
-    --band-edge: #1c3a5e;
+    --band: #244c74;
+    --band-edge: #335c85;
     --on-band: #f1e9d8;
     --on-band-muted: #c9d3de;
     --accent-on-band: #f2b705;
     --focus: #1d6b6b;
     --success: #2f6b4f;
     --danger: #b3261e;
-    --shadow-color: rgba(15, 43, 76, 0.12);
+    --shadow-color: rgba(36, 76, 116, 0.12);
+    --on-highlight: #183a5b;
+    --stage: #244c74;
     --v4-teal: #2e8c8c;
     --glass: rgba(255, 255, 255, 0.6);
     --glass-strong: rgba(255, 255, 255, 0.78);
-    --glass-border: rgba(15, 43, 76, 0.08);
+    --glass-border: rgba(36, 76, 116, 0.1);
     --glow: rgba(242, 183, 5, 0.22);
 }
 

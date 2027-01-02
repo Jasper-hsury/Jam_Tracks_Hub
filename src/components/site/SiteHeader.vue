@@ -12,16 +12,15 @@ const props = defineProps({
   }
 });
 
-// Grouped by task: play (Tracks, Song Workspace), chords (Dictionary and
-// Progressions), then fretboard and analysis (Scale Explorer, Fretboard
-// Trainer, Key Finder). That last group moves into the Tools menu on
-// mid-size desktop screens (v4.css).
+// Tracks, chords (Dictionary, Progressions) and Song Workspace, then fretboard
+// and analysis (Scale Explorer, Fretboard Trainer, Key Finder). That last group
+// moves into the Tools menu on mid-size desktop screens (v4.css).
 const navItems = [
   { href: "/index.html#home", page: "index", key: "nav.home", fallback: "Home" },
   { href: "/tracks.html", page: "tracks", key: "nav.tracks", fallback: "Tracks" },
-  { href: "/song-workspace.html", page: "song-workspace", key: "nav.songWorkspace", fallback: "Song Workspace" },
   { href: "/chord-dictionary.html", page: "chord-dictionary", key: "nav.chordDictionary", fallback: "Chord Dictionary" },
   { href: "/chord-progressions.html", page: "chord-progressions", key: "nav.chordProgressions", fallback: "Chord Progressions" },
+  { href: "/song-workspace.html", page: "song-workspace", key: "nav.songWorkspace", fallback: "Song Workspace" },
   { href: "/scale.html", page: "scale", key: "nav.scaleExplorer", fallback: "Scale Explorer" },
   { href: "/fretboard-trainer.html", page: "fretboard-trainer", key: "nav.fretboardTrainer", fallback: "Fretboard Trainer" },
   { href: "/key-finder.html", page: "key-finder", key: "nav.keyFinder", fallback: "Key Finder" },

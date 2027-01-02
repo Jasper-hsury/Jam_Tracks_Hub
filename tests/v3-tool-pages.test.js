@@ -158,9 +158,12 @@ test("Chord Dictionary diagrams inset the neck so edge-string dots stay inside t
   assert.match(css, /\.chord-shape-card \.diagram-base-fret \{\s*right: calc\(100% \+ 13px\);/);
 });
 
-test("the band is the v4 stage navy in both themes and every page fetches the new themes.css", () => {
+test("the band is the stage navy of each theme and every page fetches the new themes.css", () => {
   const themes = read("styles/themes.css");
-  assert.equal((themes.match(/--band: #0f2b4c;\s*--band-edge: #1c3a5e;\s*--on-band: #f1e9d8;\s*--on-band-muted: #c9d3de;\s*--accent-on-band: #f2b705;/g) || []).length, 2);
+  const band = (navy, edge) => new RegExp(`--band: ${navy};\\s*--band-edge: ${edge};\\s*--on-band: #f1e9d8;\\s*--on-band-muted: #c9d3de;\\s*--accent-on-band: #f2b705;`);
+  const day = themes.indexOf('html[data-theme="light"] {');
+  assert.match(themes.slice(0, day), band("#0f2b4c", "#1c3a5e"));
+  assert.match(themes.slice(day), band("#244c74", "#335c85"));
   const pages = fs.readdirSync(root).filter(file => file.endsWith(".html") && read(file).includes("themes.css"));
   assert.ok(pages.length >= 14);
   pages.forEach(page => assert.match(read(page), /themes\.css"/, page));

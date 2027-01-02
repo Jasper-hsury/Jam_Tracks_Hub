@@ -10,13 +10,13 @@ const v4 = read("styles/v4.css");
 
 const navPages = () => [...header.match(/const navItems = \[([\s\S]*?)\];/)[1].matchAll(/page: "([^"]+)"/g)].map(match => match[1]);
 
-test("header links are grouped by task: play, chords, then fretboard and analysis", () => {
+test("header links run from tracks and chords to Song Workspace, then fretboard and analysis", () => {
   assert.deepEqual(navPages(), [
     "index",
     "tracks",
-    "song-workspace",
     "chord-dictionary",
     "chord-progressions",
+    "song-workspace",
     "scale",
     "fretboard-trainer",
     "key-finder",
