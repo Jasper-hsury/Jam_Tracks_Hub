@@ -181,7 +181,7 @@ test("keeps data loading local and normalized without mutating its payload", asy
     }
   });
 
-  assert.deepEqual(request, { url: "data/tracks.json", options: { cache: "no-store" } });
+  assert.deepEqual(request, { url: "/data/tracks.json", options: { cache: "no-store" } });
   assert.equal(tracks[0].id, "W20");
   assert.equal(tracks[0].title, "Test");
   assert.deepEqual(source, [{ id: " W20 ", title: " Test ", key: " G major ", youtubeUrl: "#" }]);

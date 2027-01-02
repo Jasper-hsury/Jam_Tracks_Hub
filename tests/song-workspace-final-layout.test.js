@@ -113,7 +113,7 @@ test("one localized hero badge owns neutral, saving, saved, and unavailable stat
 });
 
 test("shared localized footer access points to a bookmarkable legal page", () => {
-    assert.match(siteFooter, /class="footer-legal-link" href="\/legal\.html"/);
+    assert.match(siteFooter, /class="footer-legal-link" :href="localePath\('\/legal\.html'\)"/);
     assert.match(siteFooter, /translate\("footer\.legal", "Legal & Usage Policy"\)/);
     assert.match(componentsCss, /\.footer-legal-link/);
     assert.match(i18nInit, /"legal\.html": "titles\.legal"/);

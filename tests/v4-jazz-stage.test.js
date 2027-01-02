@@ -251,7 +251,7 @@ test("the share preview image is copied into the Cloudflare build and verified t
 });
 
 test("on desktop the two hero buttons share the wider button's width", () => {
-  assert.match(css, /@media \(min-width: 981px\) \{\s*html\[data-theme\] \.v3-home \.home-hero \.hero-actions \{\s*display: grid;\s*justify-self: start;\s*justify-items: stretch;\s*width: max-content;/);
+  assert.match(css, /@media \(min-width: 981px\) \{\s*html\[data-theme\] \.v3-home \.home-hero \.hero-actions \{\s*display: grid;\s*grid-template-columns: 1fr 1fr;\s*justify-self: start;\s*justify-items: stretch;\s*width: max-content;/);
 });
 
 test("Progression Writer song information uses labelled rounded fields that never squeeze on tablets", () => {
@@ -265,4 +265,20 @@ test("Progression Writer song information uses labelled rounded fields that neve
 test("Song Workspace selects drop the native look, and the subscribe form stacks on narrow phones", () => {
   assert.match(css, /body\[data-vue-page="song-workspace"\] \.workspace-field select \{\s*appearance: none;\s*-webkit-appearance: none;\s*padding-right: 40px;/);
   assert.match(css, /@media \(max-width: 480px\) \{\s*html\[data-theme\] \.v3-home \.about-connect \.home-subscribe-form \{\s*grid-template-columns: minmax\(0, 1fr\);/);
+});
+
+test("the hero summary and buttons sit with the title, above the record on phones", () => {
+  const home = read("src/views/HomeView.vue");
+  const order = ["v4-hero-title\"", "v4-hero-summary", "hero-actions", "v4-stage-tray"].map(name => home.indexOf(name));
+  assert.ok(order.every(index => index > 0), String(order));
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
+  assert.match(css, /--hero-jam: clamp\(120px, min\(18vw, \(100svh - 375px\) \/ 2\.1\), 260px\);/);
+});
+
+test("phones show a whole Fretboard Trainer round on one screen", () => {
+  const tools = read("styles/tool-pages.css");
+  const phone = tools.slice(tools.indexOf("/* Fretboard Trainer on phones"));
+  assert.match(phone, /\.note-answer-grid \{\s*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);/);
+  assert.match(phone, /\.note-answer-grid button \{\s*min-height: 46px;/);
+  assert.match(tools, /\.key-finder-upload \{\s*grid-template-columns: minmax\(0, 1fr\) auto;/);
 });

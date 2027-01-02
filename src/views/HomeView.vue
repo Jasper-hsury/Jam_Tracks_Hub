@@ -6,6 +6,7 @@ import traditionalChineseMessages from "../../locales/zh-TW/common.json";
 import TrackTitle from "../components/home/TrackTitle.vue";
 import { useSiteLocale } from "../i18n/useSiteLocale.js";
 import { coverImage } from "../services/trackCovers.mjs";
+import { fromSiteRoot } from "../services/tracksData.mjs";
 import {
   submitSubscription,
   validateSubscriberEmail
@@ -25,7 +26,7 @@ const workflowGroups = [
     sideStart: true,
     tools: [
       { href: "tracks.html", title: "tracks", copy: "02", no: "A1" },
-      { href: "/song-workspace", title: "songWorkspace", workspace: true, no: "A2" }
+      { href: "song-workspace.html", title: "songWorkspace", workspace: true, no: "A2" }
     ]
   },
   {
@@ -59,7 +60,7 @@ const releases = releaseIds
   .map(id => trackCatalog.find(track => track.id === id))
   .filter(Boolean);
 
-const { language } = useSiteLocale();
+const { language, localePath } = useSiteLocale();
 const localeMessages = computed(() => messages[language.value] || messages.en);
 const home = computed(() => localeMessages.value.home);
 const tracks = computed(() => localeMessages.value.pages.tracks);
@@ -167,6 +168,16 @@ async function handleSubscribe() {
             <span class="v4-title-line" aria-hidden="true">Hub</span>
           </h1>
           <p class="v4-volume">{{ featuredVolume }}<br>{{ home.tracklist.recordSide }}</p>
+          <p class="v4-hero-summary">{{ home.hero.summary }}</p>
+          <div class="hero-actions">
+            <a href="tracks.html" class="primary-button v4-knob-button">
+              <span>{{ home.hero.exploreTracks }}</span>
+              <span class="v4-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15"><path d="M7 4.5v15l13-7.5z"></path></svg>
+              </span>
+            </a>
+            <a :href="localePath('/song-workspace')" class="secondary-button">{{ home.hero.openSongWorkspace }}</a>
+          </div>
         </div>
 
         <div class="v4-stage-tray">
@@ -178,7 +189,7 @@ async function handleSubscribe() {
               </div>
               <div class="v3-sleeve">
                 <span class="v3-sleeve-brand">Jam Tracks Hub</span>
-                <img class="v3-sleeve-art" :src="'assets/images/icon.png'" alt="" width="2048" height="2048" decoding="async" />
+                <img class="v3-sleeve-art" :src="'/assets/images/icon.png'" alt="" width="2048" height="2048" decoding="async" />
                 <span class="v3-sleeve-stage-line"></span>
                 <span class="v3-sleeve-tagline">{{ home.hero.tagline }}</span>
               </div>
@@ -198,15 +209,6 @@ async function handleSubscribe() {
           <div><dt>24</dt><dd>{{ home.hero.stats.keys }}</dd></div>
           <div><dt>7</dt><dd>{{ home.hero.stats.tools }}</dd></div>
         </dl>
-        <div class="hero-actions">
-          <a href="tracks.html" class="primary-button v4-knob-button">
-            <span>{{ home.hero.exploreTracks }}</span>
-            <span class="v4-knob" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="15" height="15"><path d="M7 4.5v15l13-7.5z"></path></svg>
-            </span>
-          </a>
-          <a href="/song-workspace" class="secondary-button">{{ home.hero.openSongWorkspace }}</a>
-        </div>
       </div>
     </section>
 
@@ -297,7 +299,7 @@ async function handleSubscribe() {
               </p>
               <div class="release-actions">
                 <a :href="track.youtubeUrl" class="text-link" target="_blank" rel="noopener noreferrer">YouTube</a>
-                <a :href="track.slidesUrl" class="text-link">{{ tracks.downloadSlides }}</a>
+                <a :href="fromSiteRoot(track.slidesUrl)" class="text-link">{{ tracks.downloadSlides }}</a>
               </div>
             </div>
           </article>

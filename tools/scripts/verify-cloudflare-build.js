@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { HASHED_ASSETS, versionedAsset } = require("./asset-versions.js");
+const { PAGES: CHINESE_PAGES, PREFIX: CHINESE_PREFIX, pageUrls } = require("./chinese-pages.js");
 
 const root = path.resolve(__dirname, "../..");
 const dist = path.join(root, "dist");
@@ -142,6 +143,27 @@ if (/\.html</.test(sitemap) || /404|service-waking/.test(sitemap)) fail("sitemap
 if (!/Sitemap: https:\/\/jamtrackshub\.com\/sitemap\.xml/.test(fs.readFileSync(path.join(dist, "robots.txt"), "utf8"))) {
   fail("robots.txt must point to the sitemap");
 }
+
+// Each indexable page has a Chinese copy, and both versions name each other.
+Object.keys(CHINESE_PAGES).forEach(function(file) {
+  const urls = pageUrls(file);
+  const english = fs.readFileSync(path.join(dist, file), "utf8");
+  const chinese = fs.readFileSync(path.join(dist, CHINESE_PREFIX, file), "utf8");
+  [[english, urls.en], [chinese, urls.zh]].forEach(function([html, canonical]) {
+    if (!html.includes(`rel="canonical" href="${canonical}"`)) fail(`${canonical} canonical metadata differs`);
+    [["en", urls.en], ["zh-TW", urls.zh], ["x-default", urls.en]].forEach(function([language, href]) {
+      if (!html.includes(`<link rel="alternate" hreflang="${language}" href="${href}">`)) fail(`${canonical} lacks its ${language} alternate`);
+    });
+    if (!sitemap.includes(`<loc>${canonical}</loc>`)) fail(`sitemap.xml lacks ${canonical}`);
+  });
+  if (!/<html lang="zh-TW" data-locale="zh-TW"/.test(chinese)) fail(`${CHINESE_PREFIX}/${file} is not marked as Chinese`);
+  Array.from(chinese.matchAll(/(?:href|src)="([^"]+)"/g), match => match[1])
+    .filter(reference => !/^(?:https?:|data:|#)/.test(reference))
+    .forEach(function(reference) {
+      if (!reference.startsWith("/")) fail(`${CHINESE_PREFIX}/${file} reference is not root-relative: ${reference}`);
+      if (!fs.existsSync(path.join(dist, reference.split(/[?#]/, 1)[0]))) fail(`${CHINESE_PREFIX}/${file} links a missing file: ${reference}`);
+    });
+});
 
 const migrated404 = fs.readFileSync(path.join(dist, "404.html"), "utf8");
 if (!/<meta name="robots" content="noindex">/.test(migrated404)) fail("404 noindex metadata is missing");

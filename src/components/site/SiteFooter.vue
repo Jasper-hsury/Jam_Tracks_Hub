@@ -3,7 +3,7 @@ import { computed } from "vue";
 import { useSiteLocale } from "../../i18n/useSiteLocale.js";
 import { withCurrentYear } from "../../services/copyrightYear.mjs";
 
-const { translate } = useSiteLocale();
+const { localePath, translate } = useSiteLocale();
 const rights = computed(() => withCurrentYear(
   translate("footer.rights", "© {{year}} Jam Tracks Hub. All rights reserved.")
 ));
@@ -14,7 +14,7 @@ const rights = computed(() => withCurrentYear(
     <p>
       <span class="footer-rights">{{ rights }}</span>
       <span class="footer-legal-separator" aria-hidden="true"> · </span>
-      <a class="footer-legal-link" href="/legal.html">{{ translate("footer.legal", "Legal & Usage Policy") }}</a>
+      <a class="footer-legal-link" :href="localePath('/legal.html')">{{ translate("footer.legal", "Legal & Usage Policy") }}</a>
     </p>
     <div class="social-links">
       <a

@@ -104,6 +104,7 @@
         const isSongWorkspacePage = Boolean(document.querySelector(".song-workspace-page"));
         const heroPieces = elements([
             ".home-hero .home-eyebrow",
+            ".home-hero .v4-hero-summary",
             ".home-hero .home-lead",
             ".home-hero .hero-actions > *",
             ".page-heading-row",

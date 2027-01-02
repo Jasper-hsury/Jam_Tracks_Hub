@@ -247,6 +247,7 @@ The frontend is a Vue 3 multi-page application built with Vite: 14 visible HTML 
 | `scripts/song-workspace-core.js`, `scripts/song-workspace-storage.js`, `scripts/song-workspace-import.js` | Retained Song Workspace domain, browser storage, and import modules. |
 | `locales/`, `styles/` | English/Traditional Chinese text and shared/page styling. |
 | `data/tracks.json` | Canonical track identities, music metadata, covers, YouTube and download links. |
+| `tools/scripts/cover-thumbnails.mjs`, `chinese-pages.js` | Build steps: cover thumbnails for every track, and the `/zh-TW/` pages with their Chinese titles and descriptions. |
 | `slides/`, `downloads/`, `assets/` | Practice resources, artwork, and README/analytics images. |
 | `api-server/` | FastAPI key-analysis service and Python dependencies. |
 | `worker.js`, `functions/api/` | Site Worker and API handlers, including feedback/subscription services. |

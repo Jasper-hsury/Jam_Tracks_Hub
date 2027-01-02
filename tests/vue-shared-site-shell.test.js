@@ -162,7 +162,7 @@ test("preserves footer content and external-link safety", () => {
   const footer = read("src/components/site/SiteFooter.vue");
 
   assert.match(footer, /footer\.rights/);
-  assert.match(footer, /class="footer-legal-link" href="\/legal\.html"/);
+  assert.match(footer, /class="footer-legal-link" :href="localePath\('\/legal\.html'\)"/);
   assert.match(footer, /youtube\.com\/\@weekly_backing_track/);
   assert.match(footer, /instagram\.com\/reyu_jasper/);
   assert.equal((footer.match(/rel="noopener noreferrer"/g) || []).length, 2);

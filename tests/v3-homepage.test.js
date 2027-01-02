@@ -12,7 +12,7 @@ test("workflows read as a two-sided tracklist numbered A1 to B3 in header order"
   const numbers = [...view.matchAll(/no: "([AB]\d)"/g)].map(match => match[1]);
   assert.deepEqual(numbers, ["A1", "A2", "A3", "A4", "A5", "B1", "B2", "B3"]);
   const hrefs = [...view.matchAll(/\{ href: "([^"]+)", title:/g)].map(match => match[1]);
-  assert.deepEqual(hrefs, ["tracks.html", "/song-workspace", "chord-dictionary.html", "chord-lab.html", "chord-progressions.html", "scale.html", "fretboard-trainer.html", "key-finder.html"]);
+  assert.deepEqual(hrefs, ["tracks.html", "song-workspace.html", "chord-dictionary.html", "chord-lab.html", "chord-progressions.html", "scale.html", "fretboard-trainer.html", "key-finder.html"]);
   assert.match(view, /id: "play",\s*side: "a",\s*sideStart: true/);
   assert.match(view, /id: "chords",\s*side: "a",/);
   assert.match(view, /id: "fretboard",\s*side: "b",\s*sideStart: true/);
@@ -38,7 +38,7 @@ test("tracklist copy is localized in English and Traditional Chinese", () => {
 
 test("record sleeve hero is decorative, uses the site silhouette, and shows no portrait", () => {
   assert.match(view, /<div class="v3-sleeve-stage v4-record-stage" aria-hidden="true">/);
-  assert.match(view, /:src="'assets\/images\/icon\.png'" alt=""/);
+  assert.match(view, /:src="'\/assets\/images\/icon\.png'" alt=""/);
   assert.doesNotMatch(view, /cover\.jpeg|about-portrait|home-jam-mark/);
   assert.match(css, /html\[data-theme\] \.v3-home \.v3-sleeve \{[^}]*z-index: 2;[^}]*background: var\(--sleeve\);/);
   assert.match(css, /html\[data-theme\] \.v3-home \.v3-record \{[^}]*z-index: 1;/);

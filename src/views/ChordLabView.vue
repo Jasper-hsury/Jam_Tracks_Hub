@@ -231,7 +231,7 @@ onUnmounted(() => audioPlayer.dispose(value => { if (!value) playingKey.value = 
     <ToolPageHeading heading-class="dictionary-heading chord-lab-heading" aside="standardTuning" :eyebrow="messages.eyebrow">
       <h1>{{ messages.title }}</h1>
       <p class="hero-tagline signature-slogan">{{ messages.tagline }}</p>
-      <p class="chord-lab-dictionary-hint">{{ messages.dictionaryHint }} <a href="/chord-dictionary.html">{{ messages.dictionaryLink }}</a></p>
+      <p class="chord-lab-dictionary-hint">{{ messages.dictionaryHint }} <a href="chord-dictionary.html">{{ messages.dictionaryLink }}</a></p>
     </ToolPageHeading>
 
     <section class="chord-lab-input-panel" :aria-label="messages.inputLabel">

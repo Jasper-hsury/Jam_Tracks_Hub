@@ -124,7 +124,7 @@ onUnmounted(finder.dispose);
         <div>
           <strong>{{ serviceWakeTitle }}</strong>
           <p>{{ serviceWakeCopy }}</p>
-          <a v-if="!apiOnPreview" class="service-wake-link" href="service-waking.html">{{ messages.openServiceStatus }}</a>
+          <a v-if="!apiOnPreview" class="service-wake-link" href="/service-waking.html">{{ messages.openServiceStatus }}</a>
         </div>
       </div>
 
@@ -172,8 +172,8 @@ onUnmounted(finder.dispose);
           <ol><li>{{ messages.helperMac }}</li><li>{{ messages.helperWindows }}</li><li>{{ messages.helperReturn }}</li></ol>
         </div>
         <div class="helper-download-actions">
-          <a class="secondary-button helper-download-link" href="downloads/jasper-youtube-helper-mac.zip" download>{{ messages.downloadMac }}</a>
-          <a class="secondary-button helper-download-link" href="downloads/jasper-youtube-helper-windows.zip" download>{{ messages.downloadWindows }}</a>
+          <a class="secondary-button helper-download-link" href="/downloads/jasper-youtube-helper-mac.zip" download>{{ messages.downloadMac }}</a>
+          <a class="secondary-button helper-download-link" href="/downloads/jasper-youtube-helper-windows.zip" download>{{ messages.downloadWindows }}</a>
         </div>
       </details>
 

@@ -2114,3 +2114,107 @@ html[data-theme] main.v3-tool-page .helper-download-link {
     min-height: 46px;
     height: 46px;
 }
+
+/* Key Finder: the Analyze File column grows with its label. A fixed 116px
+   column pushed the text against the right edge. */
+@media (min-width: 769px) {
+    html[data-theme] main.v3-tool-page .key-finder-upload {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    html[data-theme] main.v3-tool-page .analyze-file-button {
+        min-width: 140px;
+        padding-inline: 24px;
+    }
+}
+
+/* Fretboard Trainer on phones: the question, all twelve answers and Next
+   question fit on one screen, so a round needs no scrolling. */
+@media (max-width: 640px) {
+    html[data-theme] main.v3-tool-page .trainer-workspace {
+        gap: 12px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-card:not(.trainer-reference) {
+        padding: 16px;
+    }
+
+    html[data-theme] main.v3-tool-page :is(.trainer-question-topline, .trainer-answer-heading) {
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-question-topline .trainer-kicker {
+        margin: 0;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-answer-heading .trainer-kicker {
+        display: none;
+    }
+
+    html[data-theme] main.v3-tool-page :is(.trainer-question-card, .trainer-answer-card) h2 {
+        font-size: 20px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-question-display {
+        margin: 10px 0;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-question-display div {
+        padding: 8px 14px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-question-display strong {
+        margin: 2px 0;
+        font-size: 44px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-question-display small {
+        font-size: 13px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-feedback {
+        display: grid;
+        align-items: center;
+        min-height: 58px;
+        padding: 6px 14px;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-score {
+        align-self: center;
+        padding: 2px 12px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-score strong {
+        font-size: 20px;
+    }
+
+    html[data-theme] main.v3-tool-page .note-answer-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    html[data-theme] main.v3-tool-page .note-answer-grid button {
+        min-height: 46px;
+        padding: 4px 2px;
+        font-size: 14px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-actions :is(.primary-button, .secondary-button) {
+        padding-inline: 10px;
+    }
+
+    html[data-theme] main.v3-tool-page .trainer-actions #resetTrainerButton {
+        grid-column: 1 / -1;
+    }
+}

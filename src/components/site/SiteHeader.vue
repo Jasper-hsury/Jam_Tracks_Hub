@@ -40,7 +40,7 @@ const menuButton = ref(null);
 const spacer = ref(null);
 const routePage = normalizePagePath(window.location.pathname);
 const currentPage = computed(() => props.activePage || routePage);
-const { translate } = useSiteLocale();
+const { localePath, translate } = useSiteLocale();
 const {
   handleNavClick,
   holdVisible,
@@ -67,7 +67,7 @@ function isCompactCurrent(item) {
     @click="holdVisible"
     @focusin="holdVisible"
   >
-    <a href="/index.html#home" class="logo">Jam Tracks Hub</a>
+    <a :href="localePath('/index.html#home')" class="logo">Jam Tracks Hub</a>
     <button
       ref="menuButton"
       class="nav-menu-button"
@@ -90,7 +90,7 @@ function isCompactCurrent(item) {
         :class="{ 'nav-item-in-tools': compactToolItems.includes(item) }"
       >
         <a
-          :href="item.href"
+          :href="localePath(item.href)"
           :class="{ active: isCurrent(item) }"
           :aria-current="isCurrent(item) ? 'page' : null"
         >{{ translate(item.key, item.fallback) }}</a>
@@ -106,7 +106,7 @@ function isCompactCurrent(item) {
             <a
               v-for="item in compactToolItems"
               :key="item.href"
-              :href="item.href"
+              :href="localePath(item.href)"
               :class="{ active: isCompactCurrent(item) }"
               :aria-current="isCompactCurrent(item) ? 'page' : null"
             >{{ translate(item.key, item.fallback) }}</a>

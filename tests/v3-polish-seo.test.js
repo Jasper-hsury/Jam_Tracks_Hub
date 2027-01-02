@@ -98,7 +98,8 @@ test("Privacy starts in English and Legal gets the same page entrance as Privacy
 test("the sitemap lists every indexable page and robots.txt points to it", () => {
   const sitemap = read("sitemap.xml");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.deepEqual(urls, ["https://jamtrackshub.com/", ...indexablePages.map(page => `https://jamtrackshub.com/${page}`)]);
+  const english = ["", ...indexablePages];
+  assert.deepEqual(urls, [...english, ...english.map(page => `zh-TW/${page}`)].map(page => `https://jamtrackshub.com/${page}`));
   assert.doesNotMatch(sitemap, /404|service-waking|\.html/);
   assert.match(read("robots.txt"), /^Sitemap: https:\/\/jamtrackshub\.com\/sitemap\.xml$/m);
   const build = read("tools/scripts/build-cloudflare.js");

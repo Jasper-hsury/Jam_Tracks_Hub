@@ -72,6 +72,7 @@
       },
       "volume": "第 {{number}} 輯",
       "description": "為想要深入聆聽、理解和聲、掌握指板，並有目的地創作的音樂人，提供原創即興伴奏與專注實用的工具。",
+      "summary": "免費的吉他即興伴奏，還有和弦、音階、調性與歌曲譜的練習工具。",
       "exploreTracks": "瀏覽即興伴奏",
       "openSongWorkspace": "開啟歌曲工作區",
       "stats": {

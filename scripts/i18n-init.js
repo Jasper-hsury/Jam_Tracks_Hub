@@ -73,7 +73,8 @@
     const savedLanguage = readStoredLanguage();
     const pageLocale = document.documentElement.dataset.locale || "";
     const pageLanguage = pageLocale ? normalizeLanguage(pageLocale) : "";
-    const initialLanguage = normalizeLanguage(savedLanguage || pageLanguage || languageFromBrowser() || DEFAULT_LANGUAGE);
+    // The /zh-TW/ pages are Chinese whatever was chosen before.
+    const initialLanguage = normalizeLanguage(pageLanguage || savedLanguage || languageFromBrowser() || DEFAULT_LANGUAGE);
     const resources = {};
 
     document.documentElement.lang = SUPPORTED_LANGUAGES[initialLanguage].htmlLang;

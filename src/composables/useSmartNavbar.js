@@ -4,6 +4,7 @@ export function normalizePagePath(pathname) {
   const path = String(pathname || "/")
     .split(/[?#]/, 1)[0]
     .replace(/^\/+|\/+$/g, "")
+    .replace(/^zh-TW(?:\/|$)/, "")
     .replace(/\.html$/i, "");
   return path || "index";
 }
