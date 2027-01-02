@@ -133,7 +133,9 @@ html[data-theme] .navbar .nav-compact-tools[open] summary {
 
 html[data-theme] .navbar .theme-toggle:hover,
 html[data-theme] .navbar .theme-toggle.is-light-theme:hover,
-html[data-theme] .navbar .language-switch-button:hover {
+html[data-theme] .navbar .language-switch-button:hover,
+html[data-theme] .navbar .nav-compact-tools[open] summary,
+html[data-theme] .navbar .nav-compact-tools summary:hover {
     color: var(--on-highlight);
     background: var(--highlight);
 }
@@ -145,9 +147,26 @@ html[data-theme] .navbar .nav-compact-tools-menu {
     box-shadow: 0 24px 50px -30px var(--shadow-color);
 }
 
-/* Chords and Tools are menus on desktop and headed sections in the drawer. */
-html[data-theme] .navbar .nav-drawer-group {
-    display: none;
+/* The links are grouped by task, and the last tool group (Scale Explorer,
+   Fretboard Trainer, Key Finder) moves into the Tools menu on mid-size
+   screens (1181-1380px, as in pages.css); the full row fits from 1381px.
+   Links are hidden by the .nav-item-in-tools class, never by position, so
+   reordering the header needs no CSS change. */
+@media (min-width: 1181px) and (max-width: 1380px) {
+    html[data-theme] .navbar .nav-links > li.nav-item-in-tools {
+        display: none;
+    }
+
+    html[data-theme] .navbar .nav-links > .nav-compact-tools-item {
+        display: flex;
+        position: relative;
+        align-items: center;
+    }
+
+    html[data-theme] .navbar .nav-compact-tools summary {
+        min-height: 44px;
+        padding: 0 15px;
+    }
 }
 
 @media (min-width: 1181px) {
@@ -206,51 +225,6 @@ html[data-theme] .navbar .nav-drawer-group {
         display: none;
     }
 
-    html[data-theme] .navbar .nav-group {
-        position: relative;
-        display: flex;
-        align-items: center;
-    }
-
-    html[data-theme] .navbar .nav-compact-tools summary {
-        min-height: 40px;
-        padding: 0 14px 0 12px;
-        font-size: 14px;
-        font-weight: 600;
-        background: transparent;
-        box-shadow: none;
-        transform: none;
-    }
-
-    html[data-theme] .navbar .nav-compact-tools summary:hover,
-    html[data-theme] .navbar .nav-compact-tools[open] summary {
-        color: var(--ink);
-        background: rgba(var(--ink-rgb), 0.07);
-        box-shadow: none;
-        transform: none;
-    }
-
-    html[data-theme] .navbar .nav-compact-tools.is-active summary,
-    html[data-theme] .navbar .nav-compact-tools.is-active summary:hover {
-        color: var(--paper);
-        background: var(--ink);
-    }
-
-    html[data-theme] .navbar .nav-compact-tools-menu a {
-        padding: 12px 14px;
-        border-radius: 14px;
-    }
-
-    html[data-theme] .navbar .nav-compact-tools-menu a:hover {
-        color: var(--ink);
-        background: rgba(var(--ink-rgb), 0.07);
-    }
-
-    html[data-theme] .navbar .nav-compact-tools-menu a.active {
-        color: var(--paper);
-        background: var(--ink);
-    }
-
     html[data-theme] .navbar .nav-theme-item {
         gap: 6px;
         margin-left: 6px;
@@ -261,33 +235,8 @@ html[data-theme] .navbar .nav-drawer-group {
     html[data-theme] .navbar .nav-links {
         background: var(--paper);
         border-left: 1px solid var(--glass-border);
+        /* Padding counts toward the height, so the last row stays reachable. */
         box-sizing: border-box;
-        gap: 6px;
-    }
-
-    html[data-theme] .navbar .nav-compact-tools {
-        display: none;
-    }
-
-    html[data-theme] .navbar .nav-drawer-group {
-        display: grid;
-        width: 100%;
-        padding: 10px 0;
-        border-block: 1px solid var(--glass-border);
-    }
-
-    html[data-theme] .navbar .nav-group + .nav-group .nav-drawer-group {
-        border-top: 0;
-        padding-top: 0;
-    }
-
-    html[data-theme] .navbar .nav-drawer-heading {
-        margin: 0;
-        padding: 4px 0;
-        color: var(--text-muted);
-        font-size: 13px;
-        font-weight: 600;
-        text-align: right;
     }
 
     html[data-theme] .navbar .logo {
