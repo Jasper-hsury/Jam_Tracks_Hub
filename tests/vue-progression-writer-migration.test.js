@@ -361,7 +361,7 @@ test("keeps every shared music/backend consumer byte-identical", () => {
     "scripts/song-workspace-core.js": "d792e65873c140deda2ac576370bcd940d14e1f35d9fb5da88bbd11431b28ecb",
     "scripts/song-workspace-storage.js": "b11c00dcb5cafb3ca414ccc9fec59bd6931dc39fe3658ecec33003f4d7d210ae",
     "scripts/song-workspace-import.js": "7c04c4890176ac235d93f29ed9ca2440466978b7973fbb4e07e5c3ee9d311b56",
-    "src/views/ChordDictionaryView.vue": "d38265256c3c06905aebb1e9b4a068b85674803f0db45d7f710d4ae222573caa",
+    "src/views/ChordDictionaryView.vue": "9d691331e9b67b551b07e61ccf2a083186a081bc8a6ec6fb972ff895f7715f01",
     "src/views/ChordProgressionsView.vue": "9481ec6b04ca15b8e76ef620cb188d1d2e004e48a6d920e918643bc18fe822b8",
     "src/views/ScaleExplorerView.vue": "34619269fa3c8233d13a7c7d130003986b5af829c903ff3b5780e0b259221cba",
     "src/views/FretboardTrainerView.vue": "7f6b1f5d330ca1d33606e4f35f6d8ae5805d12dd9f767f22b2dc230e32fc8dbc",

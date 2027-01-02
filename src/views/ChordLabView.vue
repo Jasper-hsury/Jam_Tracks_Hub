@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onUnmounted, ref } from "vue";
+import { computed, nextTick, onUnmounted, ref } from "vue";
 import ChordLabShapeCard from "../components/chords/ChordLabShapeCard.vue";
 import ChordSuggestions from "../components/chords/ChordSuggestions.vue";
 import ToolPageHeading from "../components/site/ToolPageHeading.vue";
@@ -19,6 +19,7 @@ import {
 import { suggestChords } from "../music/chordSuggestions.mjs";
 import { createChordDictionaryAudioPlayer } from "../services/chordDictionaryAudio.mjs";
 import { exportChordLabImage } from "../services/chordLabExport.mjs";
+import { scrollToResult } from "../utils/scrollToResult.js";
 import englishMessages from "../../locales/en/common.json";
 import traditionalChineseMessages from "../../locales/zh-TW/common.json";
 
@@ -166,9 +167,11 @@ function applySymbol(value) {
   }
 }
 
-function submit() {
-  applySymbol(inputText.value);
-  resultHeading.value?.focus?.({ preventScroll: true });
+async function showChord(value) {
+  applySymbol(value);
+  await nextTick();
+  resultHeading.value?.focus({ preventScroll: true });
+  scrollToResult(resultHeading.value);
 }
 
 function selectNear(value) {
@@ -239,7 +242,7 @@ onUnmounted(() => audioPlayer.dispose(value => { if (!value) playingKey.value = 
     </ToolPageHeading>
 
     <section class="chord-lab-input-panel" :aria-label="messages.inputLabel">
-      <form class="chord-lab-form" @submit.prevent="submit">
+      <form class="chord-lab-form" @submit.prevent="showChord(inputText)">
         <label class="chord-lab-field" for="chordLabInput">
           <span>{{ messages.inputLabel }}</span>
           <input
@@ -259,7 +262,7 @@ onUnmounted(() => audioPlayer.dispose(value => { if (!value) playingKey.value = 
       <p id="chordLabHint" class="chord-lab-hint">{{ messages.inputHint }}</p>
       <p v-if="errorText" id="chordLabError" class="chord-lab-error" role="alert">
         {{ errorText }}
-        <ChordSuggestions v-if="suggestions.length" :items="suggestions" :label="messages.didYouMean" @pick="applySymbol" />
+        <ChordSuggestions v-if="suggestions.length" :items="suggestions" :label="messages.didYouMean" @pick="showChord" />
       </p>
       <div class="chord-lab-examples">
         <p class="dictionary-kicker">{{ messages.examplesTitle }}</p>
@@ -272,7 +275,7 @@ onUnmounted(() => audioPlayer.dispose(value => { if (!value) playingKey.value = 
               type="button"
               :class="{ 'is-selected': currentSymbol === example }"
               :aria-pressed="String(currentSymbol === example)"
-              @click="applySymbol(example)"
+              @click="showChord(example)"
             >{{ example }}</button>
           </div>
         </div>

@@ -22,6 +22,7 @@ import { labToolUrl, parseLabChord } from "../music/chordLab.mjs";
 import { suggestChords } from "../music/chordSuggestions.mjs";
 import { SCALE_TYPES } from "../music/scaleExplorer.mjs";
 import { createChordDictionaryAudioPlayer } from "../services/chordDictionaryAudio.mjs";
+import { scrollToResult } from "../utils/scrollToResult.js";
 import englishMessages from "../../locales/en/common.json";
 import traditionalChineseMessages from "../../locales/zh-TW/common.json";
 
@@ -123,8 +124,16 @@ function search(event) {
   else state.setSearch(value);
 }
 
-function pickSuggestion(symbol) {
-  transitionShapes(() => state.setSearch(symbol));
+// Typing only updates the result; Enter or a suggestion also goes to it.
+function goToResult(event) {
+  if (!parseChordSymbolInput(state.searchText.value)) return;
+  event?.target.blur();
+  scrollToResult(dictionaryDetail.value);
+}
+
+async function pickSuggestion(symbol) {
+  await transitionShapes(() => state.setSearch(symbol));
+  goToResult();
 }
 
 function selectPosition(value) {
@@ -182,7 +191,7 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
           </div>
           <label class="dictionary-search" for="chordSearch">
             <span>{{ messages.searchLabel }}</span>
-            <input id="chordSearch" type="search" :value="state.searchText.value" :placeholder="messages.searchPlaceholder" autocomplete="off" @input="search">
+            <input id="chordSearch" type="search" :value="state.searchText.value" :placeholder="messages.searchPlaceholder" autocomplete="off" @input="search" @keydown.enter="goToResult">
           </label>
         </div>
 

@@ -209,6 +209,27 @@ test("links accept the same chord spellings as the search box and report what th
   assert.equal(state.unreadQuery.value, null);
 });
 
+test("a search goes to its result, but only when the result is out of view", async () => {
+  const { scrollToResult } = await import(path.join(root, "src/utils/scrollToResult.js"));
+  const previous = globalThis.window;
+  const calls = [];
+  const at = top => ({ getBoundingClientRect: () => ({ top }), scrollIntoView: options => calls.push(options.behavior) });
+  try {
+    globalThis.window = { innerHeight: 800, matchMedia: () => ({ matches: false }) };
+    [100, 479].forEach(top => scrollToResult(at(top)));
+    scrollToResult(null);
+    assert.deepEqual(calls, []);
+    [2400, -50].forEach(top => scrollToResult(at(top)));
+    globalThis.window.matchMedia = () => ({ matches: true });
+    scrollToResult(at(2400));
+    assert.deepEqual(calls, ["smooth", "smooth", "auto"]);
+  } finally {
+    globalThis.window = previous;
+  }
+  assert.match(read("src/views/ChordDictionaryView.vue"), /@keydown\.enter="goToResult"/);
+  assert.match(read("src/views/ChordLabView.vue"), /@submit\.prevent="showChord\(inputText\)"/);
+});
+
 test("preserves chord playback pitches, timing, overlap guard, and cleanup", async () => {
   const { createChordDictionaryAudioPlayer } = await import(path.join(root, "src/services/chordDictionaryAudio.mjs"));
   const events = [];
