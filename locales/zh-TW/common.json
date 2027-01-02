@@ -318,6 +318,7 @@
       "errorRoot": "請以 A 到 G 的根音開頭，例如 Gmaj7。",
       "errorQuality": "看不懂「{{text}}」這段寫法，試試下面的範例。",
       "errorUnread": "看不懂「{{text}}」。",
+      "closestShown": "下面先顯示最接近的 {{chord}}。",
       "didYouMean": "你是不是要找",
       "noShapes": "在四格範圍內找不到可以按的指型，試試下面的簡化和弦。",
       "imageShapes": "推薦指型",

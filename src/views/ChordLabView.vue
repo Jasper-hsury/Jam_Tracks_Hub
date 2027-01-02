@@ -16,7 +16,7 @@ import {
   TOP_VOICING_COUNT,
   TUNING_MIDI
 } from "../music/chordLab.mjs";
-import { suggestChords } from "../music/chordSuggestions.mjs";
+import { closestChord, suggestChords } from "../music/chordSuggestions.mjs";
 import { createChordDictionaryAudioPlayer } from "../services/chordDictionaryAudio.mjs";
 import { exportChordLabImage } from "../services/chordLabExport.mjs";
 import { scrollToResult } from "../utils/scrollToResult.js";
@@ -44,7 +44,12 @@ const resultHeading = ref(null);
 const audioPlayer = createChordDictionaryAudioPlayer();
 
 const parsed = computed(() => parseLabChord(currentSymbol.value));
-const chord = computed(() => parsed.value.ok ? parsed.value.chord : null);
+// Text that cannot be read still gets shapes: those of the closest chord.
+const closest = computed(() => parsed.value.ok ? null : closestChord(currentSymbol.value));
+const chord = computed(() => {
+  const result = closest.value ? parseLabChord(closest.value) : parsed.value;
+  return result.ok ? result.chord : null;
+});
 const voicings = computed(() => chord.value ? generateLabVoicings(chord.value) : []);
 const ranked = computed(() => rankLabVoicings(voicings.value, { near: near.value, rootMode: rootMode.value }));
 const cards = computed(() => showAll.value ? ranked.value.all.slice(0, visibleCount.value) : ranked.value.top);
@@ -272,6 +277,7 @@ onUnmounted(() => audioPlayer.dispose(value => { if (!value) playingKey.value = 
       <p v-if="errorText" id="chordLabError" class="chord-lab-error" role="alert">
         {{ errorText }}
         <ChordSuggestions v-if="suggestions.length" :items="suggestions" :label="messages.didYouMean" @pick="showChord" />
+        <span v-if="chord" class="chord-lab-closest">{{ format(messages.closestShown, { chord: chord.symbol }) }}</span>
       </p>
       <div class="chord-lab-examples">
         <p class="dictionary-kicker">{{ messages.examplesTitle }}</p>

@@ -6,7 +6,7 @@ export const MAX_SUGGESTIONS = 3;
 
 // Qualities with two accepted readings: C2 is Csus2 in some charts, Cadd9 in others;
 // Cadd7 may mean either seventh.
-const AMBIGUOUS = Object.freeze({ 2: ["sus2", "add9"], 4: ["sus4", "add11"], "/9": ["add9", "9"], "m/9": ["m(add9)", "m9"], add7: ["7", "maj7"] });
+const AMBIGUOUS = Object.freeze({ 2: ["sus2", "add9"], 4: ["sus4", "add11"], "2/4": ["sus2sus4"], "/9": ["add9", "9"], "m/9": ["m(add9)", "m9"], add7: ["7", "maj7"] });
 // Likely targets for a typing slip, the most common chords first.
 const TARGETS = Object.freeze([
   "7", "maj7", "m7", "m", "sus4", "sus2", "add9", "9", "6", "dim", "aug", "m7b5", "dim7", "7sus4", "maj9", "m9", "m6", "13", "m11",
@@ -24,6 +24,8 @@ function editDistance(a, b) {
   }
   return rows[a.length][b.length];
 }
+
+const isMinor = quality => /^(?:m(?!aj)|-)/.test(quality);
 
 function readable(symbol) {
   return parseLabChord(symbol).ok;
@@ -54,10 +56,30 @@ export function suggestChords(value) {
   TARGETS
     .map((suffix, order) => ({ suffix, order, distance: editDistance(typed, suffix.replace(/[()]/g, "")) }))
     .filter(item => item.distance <= limit && item.distance < typed.length)
+    // One slip may drop an "m"; a looser match must not turn minor into major.
+    .filter(item => item.distance === 1 || isMinor(typed) === isMinor(item.suffix))
     .sort((a, b) => a.distance - b.distance || a.order - b.order)
     .filter((item, _, all) => item.distance === all[0].distance)
     .forEach(item => add(item.suffix));
-  // Otherwise keep the longest start that reads as more than a plain triad.
-  for (let length = quality.length - 1; !found.length && length > 0; length -= 1) add(quality.slice(0, length));
+  // Otherwise leave out the shortest piece that makes the rest readable, so the
+  // other symbols all stay: Dsus4foo13 becomes Dsus413, C7xyz becomes C7.
+  for (let size = 1; !found.length && !/^h/i.test(text) && size < quality.length; size += 1) {
+    for (let start = quality.length - size; start >= 0; start -= 1) {
+      const rest = quality.slice(0, start) + quality.slice(start + size);
+      // Never cut a number in half: "add15" is not a typing slip for "add5".
+      if (/\d/.test(quality[start - 1] || "") && /\d/.test(quality[start])) continue;
+      if (/\d/.test(quality[start + size - 1]) && /\d/.test(quality[start + size] || "")) continue;
+      add(rest);
+    }
+  }
   return found.slice(0, MAX_SUGGESTIONS);
+}
+
+// The chord to show for text the site cannot read: the best suggestion, else
+// the triad on the typed root. Null when the text names no root.
+export function closestChord(value) {
+  const [suggestion] = suggestChords(value);
+  if (suggestion) return suggestion;
+  const root = String(value || "").trim().replace(/♯/g, "#").replace(/♭/g, "b").match(/^([a-g])([#b]?)/i);
+  return root ? `${root[1].toUpperCase()}${root[2]}` : null;
 }

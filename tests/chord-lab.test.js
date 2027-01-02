@@ -182,6 +182,18 @@ test("a chord too big for one hand gets shapes that say what they leave out", as
     m.generateLabVoicings(chordOf(m, symbol)).forEach(voicing => assert.deepEqual(voicing.missing, [], symbol)));
 });
 
+test("text it cannot read still leads to the closest chord", async () => {
+  const { closestChord } = await import(path.join(root, "src/music/chordSuggestions.mjs"));
+  const m = await lab();
+  const cases = {
+    Dsus4add15: "Dsus4", Dsus4foo13: "Dsus413", Cmaj7add15b9: "Cmaj7addb9", "Cm7add15/G": "Cm7/G", "C2/4": "Csus2sus4", C7xyz: "C7", Cmja7: "Cmaj7", C2: "Csus2", Cxyz: "C", "F♯quartal": "F#", H7: "B7", "": null, hello: null, 123: null
+  };
+  Object.entries(cases).forEach(([text, expected]) => {
+    assert.equal(closestChord(text), expected, text);
+    if (expected) assert.ok(m.generateLabVoicings(chordOf(m, expected)).length, text);
+  });
+});
+
 test("every generated shape is playable and contains the chord's required tones", async () => {
   const m = await lab();
   m.LAB_EXAMPLES.flatMap(group => group.examples).forEach(symbol => {

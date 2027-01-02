@@ -318,6 +318,7 @@
       "errorRoot": "Start with a root note from A to G, for example Gmaj7.",
       "errorQuality": "Couldn't read “{{text}}”. Try one of the examples.",
       "errorUnread": "Couldn't read “{{text}}”.",
+      "closestShown": "The shapes below are for {{chord}}, the closest chord.",
       "didYouMean": "Did you mean",
       "noShapes": "No playable shape fits within four frets. Try the simpler chords below.",
       "imageShapes": "Recommended shapes",

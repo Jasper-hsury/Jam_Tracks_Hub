@@ -128,6 +128,12 @@ html[data-theme] main.chord-lab-page .chord-lab-error {
     font-weight: 600;
 }
 
+html[data-theme] main.chord-lab-page .chord-lab-closest {
+    display: block;
+    margin-top: 4px;
+    color: var(--ink);
+}
+
 html[data-theme] main.chord-lab-page .chord-lab-examples {
     display: grid;
     gap: 12px;
