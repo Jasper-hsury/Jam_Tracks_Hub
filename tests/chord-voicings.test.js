@@ -5,12 +5,12 @@ const test = require("node:test");
 
 const root = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
-const lab = () => import(path.join(root, "src/music/chordLab.mjs"));
-const labExport = () => import(path.join(root, "src/services/chordLabExport.mjs"));
+const lab = () => import(path.join(root, "src/music/chordVoicings.mjs"));
+const labExport = () => import(path.join(root, "src/services/chordShapesExport.mjs"));
 const TUNING = [40, 45, 50, 55, 59, 64];
 
 function chordOf(m, symbol) {
-  const parsed = m.parseLabChord(symbol);
+  const parsed = m.parseChord(symbol);
   assert.equal(parsed.ok, true, symbol);
   return parsed.chord;
 }
@@ -64,7 +64,7 @@ test("an altered ninth replaces the natural ninth of an 11 or 13 chord", async (
   const m = await lab();
   const cases = { C13b9: "1 3 5? b7 b9 13", "C13#9": "1 3 5? b7 #9 13", "C13(b9)": "1 3 5? b7 b9 13", C13: "1 3 5? b7 9? 13", "C13#11": "1 3 5? b7 9? #11 13" };
   Object.entries(cases).forEach(([symbol, expected]) => assert.equal(degrees(chordOf(m, symbol)), expected, symbol));
-  m.generateLabVoicings(chordOf(m, "C13b9")).forEach(voicing => voicing.frets.forEach((fret, index) =>
+  m.generateVoicings(chordOf(m, "C13b9")).forEach(voicing => voicing.frets.forEach((fret, index) =>
     assert.ok(fret < 0 || (TUNING[index] + fret) % 12 !== 2, `D in ${voicing.frets}`)));
 });
 
@@ -91,7 +91,7 @@ test("keeps every note named in a combination of up to three symbols", async () 
     if (/(9|11|13)$/.test(base) && base !== "6/9") set.forEach(name => expected.delete(replaced[name]));
     set.forEach(name => expected.add(extras[name]));
     const symbol = `C${base}(${set.join(",")})`;
-    const parsed = m.parseLabChord(symbol);
+    const parsed = m.parseChord(symbol);
     const found = parsed.ok ? parsed.chord.tones.map(tone => tone.semitone).sort((a, b) => a - b).join() : "unread";
     if (found !== [...expected].sort((a, b) => a - b).join()) wrong.push(`${symbol}: ${found}`);
   }));
@@ -111,7 +111,7 @@ test("reads the other common spellings of a chord", async () => {
   ["Csus2sus4", "Csus4sus2", "Csus24", "Csus2/4"].forEach(symbol => assert.equal(degrees(chordOf(m, symbol)), "1 2 4 5?", symbol));
   assert.equal(degrees(chordOf(m, "C7sus4")), "1 4 5? b7");
   assert.equal(chordOf(m, "C7/E").bassName, "E");
-  ["C2", "C4"].forEach(symbol => assert.equal(m.parseLabChord(symbol).ok, false, `${symbol} has two readings`));
+  ["C2", "C4"].forEach(symbol => assert.equal(m.parseChord(symbol).ok, false, `${symbol} has two readings`));
 });
 
 test("reads less common but unambiguous spellings", async () => {
@@ -125,7 +125,7 @@ test("reads less common but unambiguous spellings", async () => {
     CDIM7: "1 b3 b5 bb7", CMIN7: "1 b3 5? b7", CMAJ7: "1 3 5? 7", "Cmin(maj9)": "1 b3 5? 7 9", Dsus4add13: "1 4 5? 13"
   };
   Object.entries(cases).forEach(([symbol, expected]) => assert.equal(degrees(chordOf(m, symbol)), expected, symbol));
-  ["Cadd7", "Cm/9", "C7#"].forEach(symbol => assert.equal(m.parseLabChord(symbol).ok, false, `${symbol} has no single reading`));
+  ["Cadd7", "Cm/9", "C7#"].forEach(symbol => assert.equal(m.parseChord(symbol).ok, false, `${symbol} has no single reading`));
 });
 
 test("spells chord tones from the typed root and keeps slash basses", async () => {
@@ -142,9 +142,9 @@ test("spells chord tones from the typed root and keeps slash basses", async () =
 
 test("rejects symbols it cannot read with a reason", async () => {
   const m = await lab();
-  assert.deepEqual(m.parseLabChord("").error.code, "empty");
-  assert.deepEqual(m.parseLabChord("H7").error.code, "root");
-  assert.deepEqual(m.parseLabChord("Cxyz").error, { code: "quality", detail: "xyz" });
+  assert.deepEqual(m.parseChord("").error.code, "empty");
+  assert.deepEqual(m.parseChord("H7").error.code, "root");
+  assert.deepEqual(m.parseChord("Cxyz").error, { code: "quality", detail: "xyz" });
 });
 
 test("suggests close chords for text it cannot read", async () => {
@@ -156,7 +156,7 @@ test("suggests close chords for text it cannot read", async () => {
   };
   Object.entries(cases).forEach(([text, expected]) => {
     assert.deepEqual(suggestChords(text), expected, text);
-    suggestChords(text).forEach(symbol => assert.ok(m.parseLabChord(symbol).ok, symbol));
+    suggestChords(text).forEach(symbol => assert.ok(m.parseChord(symbol).ok, symbol));
   });
 });
 
@@ -164,8 +164,8 @@ test("a chord too big for one hand gets shapes that say what they leave out", as
   const m = await lab();
   ["D6/9(b9,#9)", "D(add4,b9,#9)", "F#13(#9,b9,#11)", "Am7(b9,#11,b13)", "C7(b5,#5,b9)", "Eb(b5,omit3,omit5)", "D(add9,add11,#11)/F#"].forEach(symbol => {
     const chord = chordOf(m, symbol);
-    const voicings = m.generateLabVoicings(chord);
-    const top = m.rankLabVoicings(voicings).slice(0, 5);
+    const voicings = m.generateVoicings(chord);
+    const top = m.rankVoicings(voicings).slice(0, 5);
     assert.ok(top.length >= 3, `${symbol} has ${top.length} shapes`);
     const size = voicings[0].missing.length;
     voicings.forEach(voicing => {
@@ -177,7 +177,7 @@ test("a chord too big for one hand gets shapes that say what they leave out", as
     });
   });
   ["Cmaj7", "G7alt", "Gmaj7add13", "Dsus4add13"].forEach(symbol =>
-    m.generateLabVoicings(chordOf(m, symbol)).forEach(voicing => assert.deepEqual(voicing.missing, [], symbol)));
+    m.generateVoicings(chordOf(m, symbol)).forEach(voicing => assert.deepEqual(voicing.missing, [], symbol)));
 });
 
 test("text it cannot read still leads to the closest chord", async () => {
@@ -188,7 +188,7 @@ test("text it cannot read still leads to the closest chord", async () => {
   };
   Object.entries(cases).forEach(([text, expected]) => {
     assert.equal(closestChord(text), expected, text);
-    if (expected) assert.ok(m.generateLabVoicings(chordOf(m, expected)).length, text);
+    if (expected) assert.ok(m.generateVoicings(chordOf(m, expected)).length, text);
   });
 });
 
@@ -199,7 +199,7 @@ test("every generated shape is playable and contains the chord's required tones"
     "C7omit5", "G7(omit3)", "G7alt", "Am6", "C6/9", "Am(maj7)", "Bm7b5", "Caug"
   ].forEach(symbol => {
     const chord = chordOf(m, symbol);
-    const voicings = m.generateLabVoicings(chord);
+    const voicings = m.generateVoicings(chord);
     assert.ok(voicings.length >= 5, `${symbol} has ${voicings.length} shapes`);
     voicings.forEach(voicing => {
       const fretted = voicing.frets.filter(fret => fret > 0);
@@ -226,7 +226,7 @@ function shape(text) {
 }
 
 function findShape(m, symbol, text) {
-  return m.generateLabVoicings(chordOf(m, symbol)).find(voicing => voicing.frets.join() === shape(text).join());
+  return m.generateVoicings(chordOf(m, symbol)).find(voicing => voicing.frets.join() === shape(text).join());
 }
 
 test("counts a flat ring finger as one finger, so the standard ninth grip exists", async () => {
@@ -237,7 +237,7 @@ test("counts a flat ring finger as one finger, so the standard ninth grip exists
     const chord = chordOf(m, `${root}9`);
     const rootFret = (chord.rootPitch + 3) % 12 || 12;
     const expected = [-1, rootFret, rootFret - 1, rootFret, rootFret, rootFret].join();
-    assert.ok(m.generateLabVoicings(chord).some(voicing => voicing.frets.join() === expected), `${root}9 ${expected}`);
+    assert.ok(m.generateVoicings(chord).some(voicing => voicing.frets.join() === expected), `${root}9 ${expected}`);
   });
 });
 
@@ -247,7 +247,7 @@ test("a movable grip stays in every key, even where an open string also fits", a
   Object.entries(grips).forEach(([suffix, grip]) => {
     ["F#", "G", "Ab", "A", "Bb", "B", "C", "Db", "D"].forEach((root, step) => {
       const expected = shape(grip).map(fret => fret < 0 ? -1 : fret + step - 1).join();
-      assert.ok(m.generateLabVoicings(chordOf(m, `${root}${suffix}`)).some(voicing => voicing.frets.join() === expected), `${root}${suffix} ${expected}`);
+      assert.ok(m.generateVoicings(chordOf(m, `${root}${suffix}`)).some(voicing => voicing.frets.join() === expected), `${root}${suffix} ${expected}`);
     });
   });
   assert.equal(findShape(m, "C", "x3201x"), undefined, "open shapes still drop near-duplicates");
@@ -256,7 +256,7 @@ test("a movable grip stays in every key, even where an open string also fits", a
 test("every standard grip is offered in every key, and the customary open chord comes first", async () => {
   const m = await lab();
   const { MOVABLE_SHAPES, OPEN_SHAPES } = await import(path.join(root, "src/music/standardShapes.mjs"));
-  const shapes = symbol => m.rankLabVoicings(m.generateLabVoicings(chordOf(m, symbol)));
+  const shapes = symbol => m.rankVoicings(m.generateVoicings(chordOf(m, symbol)));
   Object.entries(OPEN_SHAPES).forEach(([symbol, list]) => {
     const all = shapes(symbol).map(voicing => voicing.frets.join());
     list.forEach(text => assert.ok(all.includes(shape(text).join()), `${symbol} ${text}`));
@@ -285,7 +285,7 @@ test("every standard grip is offered in every key, and the customary open chord 
 test("a slash chord may put its bass a whole step under the next note", async () => {
   const m = await lab();
   assert.ok(findShape(m, "Am/G", "302210"));
-  m.generateLabVoicings(chordOf(m, "Gadd9")).forEach(voicing => {
+  m.generateVoicings(chordOf(m, "Gadd9")).forEach(voicing => {
     const notes = voicing.frets.map((fret, index) => fret < 0 ? null : TUNING[index] + fret).filter(note => note !== null);
     assert.ok(notes[0] >= 50 || notes[1] - notes[0] >= 3, `Gadd9 ${voicing.frets}`);
   });
@@ -294,32 +294,32 @@ test("a slash chord may put its bass a whole step under the next note", async ()
 test("ranks five varied shapes, and keeps one rootless shape", async () => {
   const m = await lab();
   const chord = chordOf(m, "Gmaj7add13");
-  const voicings = m.generateLabVoicings(chord);
-  const best = m.rankLabVoicings(voicings);
+  const voicings = m.generateVoicings(chord);
+  const best = m.rankVoicings(voicings);
   assert.equal(best.slice(0, 5).filter(voicing => voicing.rootless).length, 1);
   assert.equal(new Set(best).size, voicings.length);
   assert.equal(chordOf(m, "C").allowRootless, false);
-  assert.ok(m.generateLabVoicings(chordOf(m, "C")).every(voicing => !voicing.rootless));
+  assert.ok(m.generateVoicings(chordOf(m, "C")).every(voicing => !voicing.rootless));
 });
 
 test("suggests three tiers of simpler chords", async () => {
   const m = await lab();
-  const tiers = m.simplifyLabChord(chordOf(m, "Gmaj7add13"));
+  const tiers = m.simplifyChord(chordOf(m, "Gmaj7add13"));
   assert.deepEqual(tiers.map(tier => tier.tier), [1, 2, 3]);
   assert.ok(tiers[0].items.every(item => item.symbol === "Gmaj7add13" && item.changes.every(change => change.type === "omit")));
   assert.deepEqual(tiers[1].items.map(item => item.symbol), ["G6", "Gmaj7"]);
   assert.deepEqual(tiers[2].items.map(item => item.symbol), ["Gsus4"]);
-  const toMinorSeventh = m.simplifyLabChord(chordOf(m, "Am(maj7)")).find(tier => tier.tier === 3).items[0];
+  const toMinorSeventh = m.simplifyChord(chordOf(m, "Am(maj7)")).find(tier => tier.tier === 3).items[0];
   const replaced = toMinorSeventh.changes.find(change => change.type === "replace");
   assert.deepEqual([toMinorSeventh.symbol, replaced.from.degree, replaced.to.degree], ["Am7", "7", "b7"]);
-  const slash = m.simplifyLabChord(chordOf(m, "D/F#"));
+  const slash = m.simplifyChord(chordOf(m, "D/F#"));
   assert.equal(slash.find(tier => tier.tier === 2).items[0].symbol, "D");
   assert.ok(slash.find(tier => tier.tier === 2).items[0].changes.some(change => change.type === "dropBass"));
 });
 
 test("offers the plain triad for sixth and seventh chords, and never turns maj7 into a dominant", async () => {
   const m = await lab();
-  const suggested = (symbol, tier) => (m.simplifyLabChord(chordOf(m, symbol)).find(item => item.tier === tier)?.items || []).map(item => item.symbol);
+  const suggested = (symbol, tier) => (m.simplifyChord(chordOf(m, symbol)).find(item => item.tier === tier)?.items || []).map(item => item.symbol);
   const triads = { Cmaj7: "C", C7: "C", Dm7: "Dm", C6: "C", Am6: "Am", "Am(maj7)": "Am", Bm7b5: "Bdim", Bdim7: "Bdim" };
   Object.entries(triads).forEach(([symbol, triad]) => assert.deepEqual(suggested(symbol, 2), [triad], symbol));
   ["Cmaj7", "Cmaj9", "Gmaj7add13"].forEach(symbol => assert.ok(!suggested(symbol, 3).includes(`${symbol[0]}7`), symbol));
@@ -328,10 +328,10 @@ test("offers the plain triad for sixth and seventh chords, and never turns maj7 
 
 test("the image export draws the chord, five cards and an ASCII file name", async () => {
   const m = await lab();
-  const { generateChordLabSvg, chordLabFilename } = await labExport();
+  const { generateChordShapesSvg, chordShapesFilename } = await labExport();
   const chord = chordOf(m, "Gmaj7add13");
-  const top = m.rankLabVoicings(m.generateLabVoicings(chord)).slice(0, 5);
-  const svg = generateChordLabSvg({
+  const top = m.rankVoicings(m.generateVoicings(chord)).slice(0, 5);
+  const svg = generateChordShapesSvg({
     chord,
     tonesText: "R G · 3 B",
     items: top.map((voicing, index) => ({ voicing, rankText: `#${index + 1}`, positionText: `Fret ${voicing.position}` }))
@@ -341,7 +341,7 @@ test("the image export draws the chord, five cards and an ASCII file name", asyn
   assert.equal((svg.match(/>#\d</g) || []).length, 5);
   assert.match(svg, />Rootless</);
   assert.match(svg, /fill="#ece7de"/);
-  assert.equal(chordLabFilename("D/F#"), "d-over-fsharp-chord-shapes");
+  assert.equal(chordShapesFilename("D/F#"), "d-over-fsharp-chord-shapes");
 });
 
 test("the old Chord Lab address opens the Chord Dictionary in both languages", () => {

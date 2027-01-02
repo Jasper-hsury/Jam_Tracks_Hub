@@ -1,6 +1,6 @@
 // "Did you mean …?" for chord symbols the site cannot read.
 import { CHORDS } from "./chordDictionary.mjs";
-import { parseLabChord } from "./chordLab.mjs";
+import { parseChord } from "./chordVoicings.mjs";
 
 export const MAX_SUGGESTIONS = 3;
 
@@ -28,7 +28,7 @@ function editDistance(a, b) {
 const isMinor = quality => /^(?:m(?!aj)|-)/.test(quality);
 
 function readable(symbol) {
-  return parseLabChord(symbol).ok;
+  return parseChord(symbol).ok;
 }
 
 // Readable chord symbols close to what was typed, best guess first. Empty when

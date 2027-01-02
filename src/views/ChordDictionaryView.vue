@@ -9,7 +9,7 @@ import { POSITION_TARGETS, rootButtonLabel, TUNING_MIDI } from "../music/chordDi
 import { BEST_SHAPES, LOWEST_STRINGS, TYPE_CATEGORIES } from "../music/chordPage.mjs";
 import { SCALE_TYPES } from "../music/scaleExplorer.mjs";
 import { createChordDictionaryAudioPlayer } from "../services/chordDictionaryAudio.mjs";
-import { exportChordLabImage } from "../services/chordLabExport.mjs";
+import { exportChordShapesImage } from "../services/chordShapesExport.mjs";
 import { centerPressedButton } from "../utils/centerPressedButton.js";
 import { scrollToResult } from "../utils/scrollToResult.js";
 import englishMessages from "../../locales/en/common.json";
@@ -186,7 +186,7 @@ async function downloadImage() {
   if (downloading.value) return;
   downloading.value = true;
   try {
-    const result = await exportChordLabImage({
+    const result = await exportChordShapesImage({
       chord: chord.value,
       tonesText: chord.value.tones.map(tone => `${tone.label} ${tone.note}`).join(" · "),
       items: state.shapes.value.slice(0, BEST_SHAPES).map((voicing, index) => ({

@@ -1,7 +1,7 @@
 // What the Chord Dictionary page shows around a chord: its type button, the same
 // chord on another root, its inversions, the shape filters and the chord a link asks for.
 import { CHORD_CATEGORIES, CHORDS, preferredRootName, readChordQuery, relatedScale, relatedToolUrls, rootName } from "./chordDictionary.mjs";
-import { parseLabChord } from "./chordLab.mjs";
+import { parseChord } from "./chordVoicings.mjs";
 
 export const DEFAULT_CHORD = "Cmaj7";
 export const LOWEST_STRINGS = Object.freeze([6, 5, 4]);
@@ -25,7 +25,7 @@ export const CHORD_TYPES = Object.freeze([
 export const TYPE_CATEGORIES = Object.freeze([...CHORD_CATEGORIES.map(category => category.id), "more"]);
 
 export function readChord(text) {
-  const result = parseLabChord(text);
+  const result = parseChord(text);
   return result.ok ? result.chord : null;
 }
 

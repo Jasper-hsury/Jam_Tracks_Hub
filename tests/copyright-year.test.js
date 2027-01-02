@@ -13,7 +13,7 @@ test("the copyright year follows the calendar in the footer and every exported i
     assert.match(withCurrentYear(rights, new Date(2031, 5, 1)), /^© 2031 Jam Tracks Hub/);
   }
   assert.match(read("src/components/site/SiteFooter.vue"), /withCurrentYear\(/);
-  for (const file of ["scaleExport", "progressionWriterExport", "chordLabExport"]) {
+  for (const file of ["scaleExport", "progressionWriterExport", "chordShapesExport"]) {
     assert.match(read(`src/services/${file}.mjs`), /withCurrentYear\(text\.rights\)/);
   }
   const sources = ["src", "locales"].flatMap(directory => fs.readdirSync(path.join(root, directory), { recursive: true })

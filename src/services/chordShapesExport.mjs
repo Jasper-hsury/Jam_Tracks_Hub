@@ -6,7 +6,7 @@ import {
   fretsText,
   STRING_NAMES,
   toneForString
-} from "../music/chordLab.mjs";
+} from "../music/chordVoicings.mjs";
 import {
   BRAND_FONT,
   DISPLAY_FONT,
@@ -110,7 +110,7 @@ function svgShapeCard(chord, item, x, y, width, palette, text) {
   return parts.join("");
 }
 
-export function generateChordLabSvg({ chord, items, tonesText }, { theme = "default", imageText = {} } = {}) {
+export function generateChordShapesSvg({ chord, items, tonesText }, { theme = "default", imageText = {} } = {}) {
   const text = { ...DEFAULT_TEXT, ...imageText };
   const palette = paletteForTheme(theme);
   const width = 1400;
@@ -160,16 +160,16 @@ export function generateChordLabSvg({ chord, items, tonesText }, { theme = "defa
 }
 
 // File names stay ASCII: "#" becomes "sharp" and a slash bass becomes "over".
-export function chordLabFilename(symbol) {
+export function chordShapesFilename(symbol) {
   const readable = String(symbol || "chord")
     .replace(/#/g, "sharp")
     .replace(/\//g, "-over-");
   return `${fileSafeName(readable)}-chord-shapes`;
 }
 
-export async function exportChordLabImage(data, { theme = "default", imageText = {}, ...options } = {}) {
-  const svg = generateChordLabSvg(data, { theme, imageText });
-  const filename = chordLabFilename(data.chord.symbol);
+export async function exportChordShapesImage(data, { theme = "default", imageText = {}, ...options } = {}) {
+  const svg = generateChordShapesSvg(data, { theme, imageText });
+  const filename = chordShapesFilename(data.chord.symbol);
   try {
     let pngBlob;
     try {

@@ -15,9 +15,9 @@ const semitones = label => {
 
 test("the chord engine labels every tone with its own interval", async () => {
   const { CHORDS } = await import(path.join(root, "src/music/chordDictionary.mjs"));
-  const { parseLabChord } = await import(path.join(root, "src/music/chordLab.mjs"));
+  const { parseChord } = await import(path.join(root, "src/music/chordVoicings.mjs"));
   for (const chord of CHORDS) {
-    for (const tone of parseLabChord(`A${chord.suffix}`).chord.tones) {
+    for (const tone of parseChord(`A${chord.suffix}`).chord.tones) {
       assert.equal(semitones(tone.label), tone.semitone, `A${chord.suffix} tone ${tone.semitone} is labelled ${tone.label}`);
     }
   }

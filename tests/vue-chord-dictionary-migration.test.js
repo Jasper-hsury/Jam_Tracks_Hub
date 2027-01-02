@@ -25,12 +25,12 @@ test("freezes the complete 12-root by 33-chord legacy catalog", async () => {
 });
 
 test("the chord engine gives every dictionary chord its tones and note names", async () => {
-  const { parseLabChord } = await import(path.join(root, "src/music/chordLab.mjs"));
+  const { parseChord } = await import(path.join(root, "src/music/chordVoicings.mjs"));
   const natural = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
   const pitchOf = note => [...note.slice(1)].reduce((pitch, sign) => pitch + (sign === "#" ? 1 : -1), natural[note[0]] + 12) % 12;
 
   fixture.toneCorpus.forEach(expected => {
-    const parsed = parseLabChord(expected.symbol);
+    const parsed = parseChord(expected.symbol);
     assert.ok(parsed.ok, expected.symbol);
     const tones = parsed.chord.tones.map(tone => ({ ...tone, pitch: (expected.rootPitch + tone.semitone) % 12 }));
     tones.forEach(tone => assert.equal(pitchOf(tone.note), tone.pitch, `${expected.symbol} ${tone.note}`));
@@ -43,7 +43,7 @@ test("the chord engine gives every dictionary chord its tones and note names", a
     tones.filter(tone => !expected.pitchClasses.includes(tone.pitch)).forEach(tone =>
       assert.equal(tone.required, false, `${expected.symbol} adds ${tone.note}`));
   });
-  const notes = symbol => parseLabChord(symbol).chord.tones.map(tone => tone.note);
+  const notes = symbol => parseChord(symbol).chord.tones.map(tone => tone.note);
   assert.deepEqual(notes("C#maj7"), ["C#", "E#", "G#", "B#"]);
   assert.deepEqual(notes("Ebm7"), ["Eb", "Gb", "Bb", "Db"]);
 });

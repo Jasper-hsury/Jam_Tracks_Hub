@@ -1,5 +1,5 @@
 import { pitchFromName } from "./chordDictionary.mjs";
-import { generateLabVoicings, parseLabChord, rankLabVoicings } from "./chordLab.mjs";
+import { generateVoicings, parseChord, rankVoicings } from "./chordVoicings.mjs";
 
 export const KEY_DEFINITIONS = Object.freeze([
   { majorLabel: "C", majorKey: "C major", majorNotes: ["C", "D", "E", "F", "G", "A", "B"], minorLabel: "Cm", minorKey: "C minor", minorNotes: ["C", "D", "Eb", "F", "G", "Ab", "Bb"] },
@@ -171,9 +171,9 @@ export function chordDictionaryUrl(chordName) {
 // The Chord Dictionary's first shape with the root in the bass, so both pages teach the same grip.
 export function rootPositionShape(chordName) {
   if (!voicingCache.has(chordName)) {
-    const parsed = parseChordForDictionary(chordName) ? parseLabChord(chordName) : null;
+    const parsed = parseChordForDictionary(chordName) ? parseChord(chordName) : null;
     const voicing = parsed?.ok
-      ? rankLabVoicings(generateLabVoicings(parsed.chord)).find(item => item.labels[0] === "R")
+      ? rankVoicings(generateVoicings(parsed.chord)).find(item => item.labels[0] === "R")
       : null;
     voicingCache.set(chordName, voicing ? { chord: parsed.chord, voicing } : null);
   }

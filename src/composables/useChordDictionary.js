@@ -1,5 +1,5 @@
 import { computed, readonly, ref, shallowRef } from "vue";
-import { generateLabVoicings, rankLabVoicings, simplifyLabChord } from "../music/chordLab.mjs";
+import { generateVoicings, rankVoicings, simplifyChord } from "../music/chordVoicings.mjs";
 import {
   CHORD_TYPES,
   chordToolLinks,
@@ -33,11 +33,11 @@ export function useChordDictionary({ search = globalThis.location?.search || "" 
     selected: item.id === type.value?.id,
     symbol: symbolForType(chord.value, item)
   })));
-  const ranked = computed(() => rankLabVoicings(generateLabVoicings(chord.value)));
+  const ranked = computed(() => rankVoicings(generateVoicings(chord.value)));
   const filtered = computed(() => position.value !== "all" || lowestString.value !== "all");
   const matching = computed(() => filterShapes(ranked.value, { position: position.value, lowestString: lowestString.value }));
   const shapes = computed(() => matching.value.slice(0, shapeLimit(extraPages.value, filtered.value)));
-  const simpler = computed(() => simplifyLabChord(chord.value, generateLabVoicings(chord.value))
+  const simpler = computed(() => simplifyChord(chord.value, generateVoicings(chord.value))
     .filter(tier => tier.tier > 1).flatMap(tier => tier.items).slice(0, SIMPLER_CHORDS));
 
   // Shows the chord, or the closest one when the text cannot be read. Empty text or

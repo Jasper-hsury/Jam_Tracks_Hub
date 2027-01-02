@@ -70,7 +70,7 @@ test("keeps the supported chord grammar bounded and dictionary URLs equivalent",
 
 test("every chord shows the Chord Dictionary's first root-position shape", async () => {
   const { buildDiatonicChords, KEY_DEFINITIONS, rootPositionShape } = await domain();
-  const { fretsText, generateLabVoicings, rankLabVoicings } = await import(path.join(root, "src/music/chordLab.mjs"));
+  const { fretsText, generateVoicings, rankVoicings } = await import(path.join(root, "src/music/chordVoicings.mjs"));
   const customary = {
     C: "x32010", Dm: "xx0231", F: "133211", G: "320003", Am: "x02210", G7: "320001", Bm: "x24432", Cm: "x35543",
     Bb: "x13331", Eb: "x68886", "F#m": "244222", Bm7b5: "x20201", "F#m7b5": "2x221x"
@@ -81,14 +81,14 @@ test("every chord shows the Chord Dictionary's first root-position shape", async
     Object.values(buildDiatonicChords(definition, mode, extension)).forEach(name => {
       const { chord, voicing } = rootPositionShape(name);
       assert.equal(voicing.labels[0], "R", name);
-      assert.equal(voicing.frets.join(), rankLabVoicings(generateLabVoicings(chord))[0].frets.join(), name);
+      assert.equal(voicing.frets.join(), rankVoicings(generateVoicings(chord))[0].frets.join(), name);
     });
   })));
 });
 
 test("every fretted note of every shape fits on the diagram", async () => {
   const { buildDiatonicChords, KEY_DEFINITIONS, rootPositionShape } = await domain();
-  const { diagramBaseFret, DIAGRAM_FRET_ROWS } = await import(path.join(root, "src/music/chordLab.mjs"));
+  const { diagramBaseFret, DIAGRAM_FRET_ROWS } = await import(path.join(root, "src/music/chordVoicings.mjs"));
   KEY_DEFINITIONS.forEach(definition => ["major", "minor"].forEach(mode => ["triads", "sevenths"].forEach(extension => {
     Object.values(buildDiatonicChords(definition, mode, extension)).forEach(name => {
       const { frets } = rootPositionShape(name).voicing;

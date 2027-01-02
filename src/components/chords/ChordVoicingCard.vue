@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import { diagramBaseFret, DIAGRAM_FRET_ROWS, STRING_NAMES, toneForString } from "../../music/chordLab.mjs";
+import { diagramBaseFret, DIAGRAM_FRET_ROWS, STRING_NAMES, toneForString } from "../../music/chordVoicings.mjs";
 
 const props = defineProps({
   chord: { type: Object, required: true },

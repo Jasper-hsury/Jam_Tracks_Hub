@@ -1,4 +1,4 @@
-// Chord Lab: parses free-form chord symbols (Gmaj7add13, D/F#, G7alt …),
+// Chord voicings: parses free-form chord symbols (Gmaj7add13, D/F#, G7alt …),
 // searches the neck for playable voicings, and suggests simpler chords.
 import { DIAGRAM_FRET_ROWS, pitchFromName, STRING_NAMES, TUNING_MIDI } from "./chordDictionary.mjs";
 import { MOVABLE_SHAPES, OPEN_SHAPES } from "./standardShapes.mjs";
@@ -262,7 +262,7 @@ function coreSuffix(spec, overrides = {}) {
   return s.sixth ? "6" : "";
 }
 
-export function parseLabChord(value) {
+export function parseChord(value) {
   const symbol = normalizeSymbol(value);
   if (!symbol) return fail("empty");
   const rootMatch = symbol.match(/^([A-Ga-g])(#|b)?/);
@@ -491,7 +491,7 @@ let standardShapes = null;
 function standardShapeIndex() {
   if (!standardShapes) {
     const index = (shapes, symbolFor, keyFor) => new Map(Object.entries(shapes)
-      .map(([name, list]) => [keyFor(parseLabChord(symbolFor(name)).chord), list.map(shapeFrets)]));
+      .map(([name, list]) => [keyFor(parseChord(symbolFor(name)).chord), list.map(shapeFrets)]));
     standardShapes = {
       open: index(OPEN_SHAPES, name => name, chord => chord.key),
       movable: index(MOVABLE_SHAPES, suffix => `C${suffix}`, qualityKey)
@@ -550,7 +550,7 @@ function searchVoicings(chord, missingAllowed) {
 
 // Playable shapes, best first. A chord with more notes than one hand can hold
 // (D6/9(b9,#9)) gets the shapes that leave out as few named tones as possible.
-export function generateLabVoicings(chord) {
+export function generateVoicings(chord) {
   if (voicingCache.has(chord.key)) return voicingCache.get(chord.key);
   let found = [];
   for (let missing = 0; !found.length && missing < chord.tones.length; missing += 1) found = searchVoicings(chord, missing);
@@ -592,7 +592,7 @@ function diversify(list, count, maxRootless = count) {
 }
 
 // Best shapes first: five varied ones with room for one rootless grip, then the rest by score.
-export function rankLabVoicings(voicings) {
+export function rankVoicings(voicings) {
   const top = diversify(voicings, TOP_VOICING_COUNT, 1);
   if (top.length === TOP_VOICING_COUNT && !top.some(voicing => voicing.rootless)) {
     const rootless = voicings.find(voicing => voicing.rootless);
@@ -663,16 +663,16 @@ function variantSymbols(chord) {
 }
 
 function variantEntry(chord, symbol, tier) {
-  const parsed = parseLabChord(symbol);
+  const parsed = parseChord(symbol);
   if (!parsed.ok || parsed.chord.key === chord.key) return null;
-  const voicing = easiest(generateLabVoicings(parsed.chord));
+  const voicing = easiest(generateVoicings(parsed.chord));
   if (!voicing) return null;
   return { tier, symbol: parsed.chord.symbol, chord: parsed.chord, voicing, changes: toneDiff(chord, parsed.chord) };
 }
 
 // Three tiers: (1) the same chord with fewer notes, (2) a close relative,
 // (3) an easier chord whose color changes.
-export function simplifyLabChord(chord, voicings = generateLabVoicings(chord)) {
+export function simplifyChord(chord, voicings = generateVoicings(chord)) {
   const best = voicings[0];
   const tiers = [];
   if (best) {
