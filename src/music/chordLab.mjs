@@ -108,6 +108,12 @@ function parseQuality(text) {
     return match;
   };
 
+  // C5 and a chord that already has an altered fifth (Cm7b5#5) keep both fifths.
+  const addFifth = degree => {
+    if (!spec.power && ["5", degree].includes(spec.fifth)) spec.fifth = degree;
+    else spec.alterations.push(degree);
+  };
+
   rest = rest.replace(/^M(?=\d)/, "maj").replace(/^M$/, "");
   rest = rest.toLowerCase().replace(/[(),]/g, "").replace(/6\/9/g, "69")
     .replace(/major/g, "maj").replace(/minor/g, "m")
@@ -156,7 +162,8 @@ function parseQuality(text) {
   while (rest.length) {
     let match;
     if ((match = take(/^sus(24|2|4)?/))) {
-      spec.sus = match[1] || "4";
+      const degree = match[1] || "4";
+      spec.sus = spec.sus && spec.sus !== degree ? "24" : degree;
     } else if ((match = take(/^add(b|#)?(2|4|6|9|11|13)/))) {
       spec.adds.push(`${match[1] || ""}${match[2]}`);
     } else if ((match = take(/^(?:omit|no)(3|5)/))) {
@@ -166,10 +173,10 @@ function parseQuality(text) {
       if (!spec.seventh) spec.seventh = "b7";
     } else if ((match = take(/^(b|#|\+|-)(5|9|11|13)/))) {
       const accidental = match[1] === "+" ? "#" : match[1] === "-" ? "b" : match[1];
-      if (match[2] === "5") spec.fifth = `${accidental}5`;
+      if (match[2] === "5") addFifth(`${accidental}5`);
       else spec.alterations.push(`${accidental}${match[2]}`);
     } else if (take(/^\+/)) {
-      spec.fifth = "#5";
+      addFifth("#5");
     } else if ((match = take(/^(?:maj|ma)7/))) {
       spec.seventh = "7";
     } else if ((match = take(/^(13|11|9|7|6)/))) {
@@ -202,36 +209,30 @@ function addTone(tones, tone) {
 function buildTones(spec) {
   const tones = [];
   addTone(tones, { degree: "1", role: "root", required: true });
-  if (spec.power) {
-    addTone(tones, { degree: "5", role: "fifth", required: true });
-    return tones;
-  }
-  const dominantEleven = spec.top === "11" && spec.third === "major" && !spec.sus;
+  // An altered ninth, eleventh or thirteenth replaces the natural one that the
+  // number implies: C13b9 has Db and no D, C11#11 has F# and no F.
+  const natural = degree => !spec.alterations.some(altered => altered.slice(1) === degree);
+  const dominantEleven = spec.top === "11" && spec.third === "major" && !spec.sus && natural("11");
   if (spec.sus) {
     [...spec.sus].forEach(degree => addTone(tones, { degree, role: "third", required: true }));
-  } else if (!spec.omits.includes("3")) {
+  } else if (!spec.power && !spec.omits.includes("3")) {
     addTone(tones, { degree: spec.third === "minor" ? "b3" : "3", role: "third", required: !dominantEleven });
   }
-  const alteredFifth = spec.fifth !== "5";
-  if (!spec.omits.includes("5") && !spec.alt) {
-    addTone(tones, { degree: spec.fifth, role: "fifth", required: alteredFifth });
+  const namedFifth = spec.power || spec.fifth !== "5";
+  if (!spec.omits.includes("5") && (namedFifth || !spec.alt)) {
+    addTone(tones, { degree: spec.fifth, role: "fifth", required: namedFifth });
   }
   if (spec.sixth) addTone(tones, { degree: "6", role: "sixth", required: true });
   if (spec.seventh) addTone(tones, { degree: spec.seventh, role: "seventh", required: true });
-  if (spec.top === "9") addTone(tones, { degree: "9", role: "tension", required: true });
-  // An altered ninth (C13b9) replaces the natural ninth an 11 or 13 implies.
-  const impliedNine = !spec.alterations.some(degree => degree.endsWith("9"));
-  if (spec.top === "11") {
-    if (impliedNine) addTone(tones, { degree: "9", role: "tension", required: false });
-    addTone(tones, { degree: "11", role: "tension", required: true });
+  if (["9", "11", "13"].includes(spec.top) && natural("9")) {
+    addTone(tones, { degree: "9", role: "tension", required: spec.top === "9" });
   }
-  if (spec.top === "13") {
-    if (impliedNine) addTone(tones, { degree: "9", role: "tension", required: false });
-    if (spec.third === "minor") addTone(tones, { degree: "11", role: "tension", required: false });
-    addTone(tones, { degree: "13", role: "tension", required: true });
+  if ((spec.top === "11" || spec.top === "13" && spec.third === "minor") && natural("11")) {
+    addTone(tones, { degree: "11", role: "tension", required: spec.top === "11" });
   }
+  if (spec.top === "13" && natural("13")) addTone(tones, { degree: "13", role: "tension", required: true });
   spec.adds.forEach(degree => addTone(tones, { degree, role: degree === "6" ? "sixth" : "tension", required: true }));
-  spec.alterations.forEach(degree => addTone(tones, { degree, role: "tension", required: true }));
+  spec.alterations.forEach(degree => addTone(tones, { degree, role: degree.endsWith("5") ? "fifth" : "tension", required: true }));
   if (spec.alt) {
     ["b9", "#9", "b5", "#5"].forEach(degree => addTone(tones, { degree, role: degree.endsWith("5") ? "fifth" : "tension", required: false, group: "alt" }));
   }
@@ -369,7 +370,7 @@ export function diagramBaseFret(frets) {
 function evaluateVoicing(chord, frets) {
   const sounding = [];
   frets.forEach((fret, index) => { if (fret >= 0) sounding.push({ fret, index, midi: TUNING_MIDI[index] + fret }); });
-  const minimumNotes = chord.spec.power ? 2 : 3;
+  const minimumNotes = chord.tones.length === 2 ? 2 : 3;
   if (sounding.length < minimumNotes) return null;
   const first = sounding[0].index;
   const last = sounding[sounding.length - 1].index;

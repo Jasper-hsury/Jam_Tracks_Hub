@@ -68,6 +68,39 @@ test("an altered ninth replaces the natural ninth of an 11 or 13 chord", async (
     assert.ok(fret < 0 || (TUNING[index] + fret) % 12 !== 2, `D in ${voicing.frets}`)));
 });
 
+// Every base chord with up to three add, sus or altered tones, in any order.
+test("keeps every note named in a combination of up to three symbols", async () => {
+  const m = await lab();
+  const bases = {
+    "": [4, 7], m: [3, 7], 5: [7], 6: [4, 7, 9], m6: [3, 7, 9], "6/9": [4, 7, 9, 2], 7: [4, 7, 10], maj7: [4, 7, 11], m7: [3, 7, 10], "m(maj7)": [3, 7, 11],
+    dim: [3, 6], dim7: [3, 6, 9], m7b5: [3, 6, 10], aug: [4, 8], 9: [4, 7, 10, 2], maj9: [4, 7, 11, 2], m9: [3, 7, 10, 2],
+    11: [4, 7, 10, 2, 5], m11: [3, 7, 10, 2, 5], 13: [4, 7, 10, 2, 9], maj13: [4, 7, 11, 2, 9], m13: [3, 7, 10, 2, 5, 9]
+  };
+  const extras = {
+    b5: 6, "#5": 8, b9: 1, "#9": 3, "#11": 6, b13: 8, add2: 2, add4: 5, add6: 9, add9: 2, add11: 5, add13: 9,
+    addb9: 1, "add#9": 3, "add#11": 6, addb13: 8, sus2: 2, sus4: 5
+  };
+  const replaced = { b9: 2, "#9": 2, "#11": 5, b13: 9 };
+  const names = Object.keys(extras);
+  const sets = names.flatMap(a => [[a], ...names.filter(b => b !== a).flatMap(b => [[a, b], ...names.filter(c => c !== a && c !== b).map(c => [a, b, c])])]);
+  const wrong = [];
+  Object.entries(bases).forEach(([base, intervals]) => sets.forEach(set => {
+    const expected = new Set([0, ...intervals]);
+    if (set.some(name => name.startsWith("sus"))) [3, 4].forEach(third => expected.delete(third));
+    if (base !== "5" && set.some(name => /^.5$/.test(name))) expected.delete(7);
+    if (/(9|11|13)$/.test(base) && base !== "6/9") set.forEach(name => expected.delete(replaced[name]));
+    set.forEach(name => expected.add(extras[name]));
+    const symbol = `C${base}(${set.join(",")})`;
+    const parsed = m.parseLabChord(symbol);
+    const found = parsed.ok ? parsed.chord.tones.map(tone => tone.semitone).sort((a, b) => a - b).join() : "unread";
+    if (found !== [...expected].sort((a, b) => a - b).join()) wrong.push(`${symbol}: ${found}`);
+  }));
+  assert.deepEqual(wrong.slice(0, 10), [], `${wrong.length} wrong`);
+  assert.equal(degrees(chordOf(m, "C5add9")), "1 5 9");
+  assert.equal(degrees(chordOf(m, "C7b5#5")), "1 3 b5 #5 b7");
+  assert.equal(degrees(chordOf(m, "C11#11")), "1 3 5? b7 9? #11");
+});
+
 test("reads the other common spellings of a chord", async () => {
   const m = await lab();
   const same = {
