@@ -122,10 +122,10 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 
 #### Chord Progressions
 
-[Open Chord Progressions](https://jamtrackshub.com/chord-progressions.html) — Select a key and compare common progressions using triads or seventh chords with guitar shapes.
+[Open Chord Progressions](https://jamtrackshub.com/chord-progressions.html) — Pick a key and hear common progressions in triads or seventh chords, with a guitar shape for every chord, an adjustable tempo and a loop.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v4-1-2/chord-progressions-light.jpg" alt="Chord Progressions explorer with the major and minor tonic picker" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/chord-progressions-light.jpg" alt="Chord Progressions in C major with the key buttons, tempo and loop controls, style tabs and the chords to play" width="100%" />
 </p>
 
 #### Fretboard Trainer
