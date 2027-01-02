@@ -6,6 +6,8 @@ import {
   generateVoicings,
   initialChordDictionaryState,
   parseChordSymbolInput,
+  preferredRootName,
+  requestedRootName,
   SHAPES_PER_PAGE,
   triadStringSetRange,
   visibleChordCategories
@@ -15,6 +17,8 @@ export function useChordDictionary({ search = globalThis.location?.search || "" 
   const initial = initialChordDictionaryState(search);
   const rootPitch = ref(initial.rootPitch);
   const chordId = ref(initial.chordId);
+  // A typed or linked root keeps its spelling; the buttons choose the simpler one.
+  const typedRootName = ref(requestedRootName(search));
   const searchText = ref("");
   const position = ref("all");
   const rootString = ref("all");
@@ -22,6 +26,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "" 
   const page = ref(0);
 
   const chord = computed(() => CHORDS.find(item => item.id === chordId.value) || CHORDS[0]);
+  const rootText = computed(() => typedRootName.value || preferredRootName(rootPitch.value, chord.value));
   const categories = computed(() => visibleChordCategories(searchText.value));
   const voicings = computed(() => generateVoicings(rootPitch.value, chord.value));
   const filteredVoicings = computed(() => filterVoicings({
@@ -45,6 +50,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "" 
   function selectRoot(value) {
     if (Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= 11) {
       rootPitch.value = Number(value);
+      typedRootName.value = null;
       resetPage();
     }
   }
@@ -52,6 +58,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "" 
   function selectChord(value) {
     if (CHORDS.some(item => item.id === value)) {
       chordId.value = value;
+      typedRootName.value = null;
       resetPage();
     }
   }
@@ -61,6 +68,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "" 
     const parsed = parseChordSymbolInput(searchText.value);
     if (parsed) {
       rootPitch.value = parsed.pitch;
+      typedRootName.value = parsed.rootText;
       chordId.value = parsed.chord.id;
       resetPage();
     }
@@ -106,6 +114,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "" 
     previousPage,
     rootPitch: readonly(rootPitch),
     rootString: readonly(rootString),
+    rootText,
     searchText: readonly(searchText),
     selectChord,
     selectRoot,

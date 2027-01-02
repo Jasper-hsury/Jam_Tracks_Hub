@@ -134,6 +134,36 @@ test("preserves root/chord query initialization and introduces no URL mutation",
   assert.doesNotMatch(composable, /history\.|pushState|replaceState|vue-router|location\.assign/);
 });
 
+test("keeps a typed or linked root spelling and picks the simpler one for root buttons", async () => {
+  const { CHORDS, chordNoteNames, chordSymbolText, preferredRootName, rootButtonLabel } = await domain();
+  const { useChordDictionary } = await import(path.join(root, "src/composables/useChordDictionary.js"));
+  const shown = state => [
+    chordSymbolText(state.rootPitch.value, state.chord.value, state.rootText.value),
+    chordNoteNames(state.rootPitch.value, state.chord.value, state.rootText.value).join(" ")
+  ];
+
+  const state = useChordDictionary({ search: "?root=Db&chord=maj7" });
+  assert.deepEqual(shown(state), ["Dbmaj7", "Db F Ab C"]);
+  state.setSearch("C#maj7");
+  assert.deepEqual(shown(state), ["C#maj7", "C# E# G# B#"]);
+  state.setSearch("G#m");
+  assert.deepEqual(shown(state), ["G#m", "G# B D#"]);
+  state.selectRoot(1);
+  assert.deepEqual(shown(state), ["C#m", "C# E G#"]);
+  state.selectChord("major7");
+  assert.deepEqual(shown(state), ["Dbmaj7", "Db F Ab C"]);
+  state.setSearch("Gb");
+  assert.deepEqual(shown(state), ["Gb", "Gb Bb Db"]);
+  assert.equal(useChordDictionary({ search: "?root=D%23&chord=minor" }).rootText.value, "D#");
+  assert.equal(useChordDictionary({ search: "?root=H" }).rootText.value, "C");
+
+  const names = (pitch, ids) => ids.map(id => preferredRootName(pitch, CHORDS.find(chord => chord.id === id)));
+  assert.deepEqual(names(8, ["major", "minor", "major7", "minor7"]), ["Ab", "G#", "Ab", "G#"]);
+  assert.deepEqual(names(10, ["major", "minor", "dominant7"]), ["Bb", "Bb", "Bb"]);
+  assert.deepEqual(names(0, ["minor"]), ["C"]);
+  assert.deepEqual([0, 1, 3, 6].map(rootButtonLabel), ["C", "C#/Db", "D#/Eb", "F#/Gb"]);
+});
+
 test("preserves chord playback pitches, timing, overlap guard, and cleanup", async () => {
   const { createChordDictionaryAudioPlayer } = await import(path.join(root, "src/services/chordDictionaryAudio.mjs"));
   const events = [];

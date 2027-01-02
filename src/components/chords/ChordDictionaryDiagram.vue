@@ -6,10 +6,11 @@ const props = defineProps({
   chord: { type: Object, required: true },
   index: { type: Number, required: true },
   rootPitch: { type: Number, required: true },
+  rootText: { type: String, required: true },
   voicing: { type: Object, required: true }
 });
 
-const model = computed(() => buildDiagramModel(props.rootPitch, props.chord, props.voicing, props.index));
+const model = computed(() => buildDiagramModel(props.rootPitch, props.chord, props.voicing, props.index, props.rootText));
 const fretText = computed(() => props.voicing.frets.map(fret => fret < 0 ? "x" : fret).join(" "));
 const ariaLabel = computed(() => `${model.value.symbol} guitar shape ${props.index + 1}: ${props.voicing.frets.join(", ")}. ${model.value.toneDescriptions}`);
 const markers = computed(() => model.value.strings.flatMap((string, stringIndex) => {

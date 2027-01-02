@@ -101,32 +101,57 @@ export function pitchFromName(noteName) {
   return pitchMap[String(noteName || "").trim().toLowerCase()] ?? null;
 }
 
-export function chordDisplayName(rootPitch, chord) {
-  if (chord.id === "major") return `${rootName(rootPitch)} major`;
-  if (chord.id === "minor") return `${rootName(rootPitch)} minor`;
-  return `${rootName(rootPitch)} ${chord.name}`;
+// Both names of a black-key root, e.g. "C#/Db".
+export function rootButtonLabel(rootPitch) {
+  const names = [NOTE_NAMES_SHARP[rootPitch], NOTE_NAMES_FLAT[rootPitch]];
+  return names[0] === names[1] ? names[0] : names.join("/");
 }
 
-export function chordSymbolText(rootPitch, chord) {
-  return `${rootName(rootPitch)}${chord.suffix}`;
+// Distance in semitones from the plain letter a chord tone is written on.
+function accidentalDistance(rootText, pitch, degree) {
+  const letter = LETTERS[(LETTERS.indexOf(rootText[0]) + Number(degree) - 1) % 7];
+  const distance = (pitch - NATURAL_PITCHES[letter] + 12) % 12;
+  return { letter, distance: distance > 6 ? distance - 12 : distance };
+}
+
+// The root name that spells this chord with the fewest accidentals: Dbmaj7 but
+// C#m. Double accidentals and E#, B#, Cb, Fb count as harder to read.
+export function preferredRootName(rootPitch, chord) {
+  const pitch = Number(rootPitch);
+  const cost = rootText => chord.formula.reduce((total, formula) => {
+    const { letter, distance } = accidentalDistance(rootText, (pitch + degreeSemitones(formula)) % 12, formula.match(/\d+/)[0]);
+    const size = Math.abs(distance);
+    const unusual = ["E#", "B#", "Cb", "Fb"].includes(`${letter}${distance > 0 ? "#" : "b"}`) && size === 1;
+    return total + (size > 1 ? 4 : size) + (unusual ? 1 : 0);
+  }, 0);
+  const usual = rootName(pitch);
+  const other = [NOTE_NAMES_SHARP[pitch], NOTE_NAMES_FLAT[pitch]].find(name => name !== usual);
+  return other && cost(other) < cost(usual) ? other : usual;
+}
+
+export function chordDisplayName(rootPitch, chord, rootText = rootName(rootPitch)) {
+  if (chord.id === "major") return `${rootText} major`;
+  if (chord.id === "minor") return `${rootText} minor`;
+  return `${rootText} ${chord.name}`;
+}
+
+export function chordSymbolText(rootPitch, chord, rootText = rootName(rootPitch)) {
+  return `${rootText}${chord.suffix}`;
 }
 
 export function chordPitchClasses(rootPitch, chord) {
   return chord.intervals.map(interval => (Number(rootPitch) + interval) % 12);
 }
 
-export function spellChordTone(rootPitch, pitch, formula, index) {
-  if (index === 0) return rootName(rootPitch);
+export function spellChordTone(rootPitch, pitch, formula, index, rootText = rootName(rootPitch)) {
+  if (index === 0) return rootText;
+  const plainNames = rootText.includes("#") ? NOTE_NAMES_SHARP : rootText.includes("b") ? NOTE_NAMES_FLAT : noteNames(rootPitch);
   const degreeMatch = String(formula || "").match(/\d+/);
-  if (!degreeMatch) return noteNames(rootPitch)[pitch];
-  const rootLetterIndex = LETTERS.indexOf(rootName(rootPitch)[0]);
-  const targetLetter = LETTERS[(rootLetterIndex + (Number(degreeMatch[0]) - 1) % 7) % 7];
-  let accidentalDistance = (pitch - NATURAL_PITCHES[targetLetter] + 12) % 12;
-  if (accidentalDistance > 6) accidentalDistance -= 12;
-  if (Math.abs(accidentalDistance) > 1) return noteNames(rootPitch)[pitch];
-  if (accidentalDistance > 0) return `${targetLetter}${"#".repeat(accidentalDistance)}`;
-  if (accidentalDistance < 0) return `${targetLetter}${"b".repeat(Math.abs(accidentalDistance))}`;
-  return targetLetter;
+  if (!degreeMatch) return plainNames[pitch];
+  const { letter, distance } = accidentalDistance(rootText, pitch, degreeMatch[0]);
+  // Double accidentals read more easily as the plain note.
+  if (Math.abs(distance) > 1) return plainNames[pitch];
+  return `${letter}${distance > 0 ? "#" : distance < 0 ? "b" : ""}`;
 }
 
 // Formulas list chord tones in stacked order (1 3 5 b7 9) while intervals are
@@ -147,11 +172,11 @@ function formulaIndexForInterval(chord, interval) {
 }
 
 // Notes follow the formula's order, so "A · C# · E · G · B" lines up with "1 · 3 · 5 · b7 · 9".
-export function chordNoteNames(rootPitch, chord) {
+export function chordNoteNames(rootPitch, chord, rootText = rootName(rootPitch)) {
   return chord.formula.map((formula, index) => {
     const semitone = degreeSemitones(formula);
     const interval = chord.intervals.find(value => value % 12 === semitone) ?? chord.intervals[index];
-    return spellChordTone(rootPitch, (Number(rootPitch) + interval) % 12, formula, chord.intervals.indexOf(interval));
+    return spellChordTone(rootPitch, (Number(rootPitch) + interval) % 12, formula, chord.intervals.indexOf(interval), rootText);
   });
 }
 
@@ -184,10 +209,11 @@ export function parseChordSymbolInput(value) {
   if (!raw || /\s/.test(raw)) return null;
   const match = raw.match(/^([A-Ga-g])([#b]?)(.*)$/);
   if (!match) return null;
-  const pitch = pitchFromName(`${match[1].toUpperCase()}${match[2] || ""}`);
+  const rootText = `${match[1].toUpperCase()}${match[2] || ""}`;
+  const pitch = pitchFromName(rootText);
   const chordId = chordIdFromSuffix(match[3]);
   const chord = CHORDS.find(item => item.id === chordId);
-  return pitch === null || !chord ? null : { pitch, chord };
+  return pitch === null || !chord ? null : { pitch, chord, rootText };
 }
 
 export function intervalLabel(formula) {
@@ -203,7 +229,7 @@ export function toneFamily(formula) {
   return "extension";
 }
 
-export function chordToneForPitch(rootPitch, pitch, chord) {
+export function chordToneForPitch(rootPitch, pitch, chord, rootText = rootName(rootPitch)) {
   const pitchClass = ((pitch % 12) + 12) % 12;
   const index = chord.intervals.findIndex(interval => (Number(rootPitch) + interval) % 12 === pitchClass);
   if (index === -1) return null;
@@ -212,7 +238,7 @@ export function chordToneForPitch(rootPitch, pitch, chord) {
   return {
     formula,
     label: intervalLabel(formula),
-    note: spellChordTone(rootPitch, pitchClass, formula, index),
+    note: spellChordTone(rootPitch, pitchClass, formula, index, rootText),
     isRoot: index === 0,
     family: toneFamily(formula),
     order: formulaIndex
@@ -350,12 +376,12 @@ export function diagramBaseFret(frets) {
   return !positive.length || Math.max(...positive) <= DIAGRAM_FRET_ROWS ? 1 : Math.min(...positive);
 }
 
-export function buildDiagramModel(rootPitch, chord, voicing, index) {
+export function buildDiagramModel(rootPitch, chord, voicing, index, rootText = rootName(rootPitch)) {
   const baseFret = diagramBaseFret(voicing.frets);
   const strings = voicing.frets.map((fret, stringIndex) => ({
     fret,
     name: STRING_NAMES[stringIndex],
-    tone: fret < 0 ? null : chordToneForPitch(rootPitch, TUNING_MIDI[stringIndex] + fret, chord)
+    tone: fret < 0 ? null : chordToneForPitch(rootPitch, TUNING_MIDI[stringIndex] + fret, chord, rootText)
   }));
   const toneDescriptions = strings.filter(string => string.fret >= 0 && string.tone).map(string =>
     `${string.name} string ${string.fret === 0 ? "open" : `fret ${string.fret}`}: ${string.tone.label} ${string.tone.note}`
@@ -364,7 +390,7 @@ export function buildDiagramModel(rootPitch, chord, voicing, index) {
     baseFret,
     index,
     strings,
-    symbol: chordSymbolText(rootPitch, chord),
+    symbol: chordSymbolText(rootPitch, chord, rootText),
     toneDescriptions
   };
 }
@@ -395,6 +421,12 @@ export function relatedToolUrls(rootPitch, chord) {
     progressions: `chord-progressions.html?key=${encodeURIComponent(`${rootName(rootPitch)} ${keyMode}`)}`,
     fretboard: "fretboard-trainer.html"
   };
+}
+
+// The root exactly as a link spells it, so a Db link does not open as C#.
+export function requestedRootName(search = "") {
+  const match = String(new URLSearchParams(search).get("root") || "").trim().match(/^([a-g])([#b]?)$/i);
+  return match ? `${match[1].toUpperCase()}${match[2].toLowerCase()}` : null;
 }
 
 export function initialChordDictionaryState(search = "") {

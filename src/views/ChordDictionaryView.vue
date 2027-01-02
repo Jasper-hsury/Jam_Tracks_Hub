@@ -10,7 +10,9 @@ import {
   chordSymbolText,
   parseChordSymbolInput,
   POSITION_TARGETS,
+  preferredRootName,
   relatedToolUrls,
+  rootButtonLabel,
   ROOTS,
   rootStringLabel,
   TUNING_MIDI
@@ -34,13 +36,18 @@ const dictionaryDetail = ref(null);
 const isPlaying = ref(false);
 const audioPlayer = createChordDictionaryAudioPlayer();
 
-const selectedName = computed(() => chordDisplayName(state.rootPitch.value, state.chord.value));
-const selectedSymbol = computed(() => chordSymbolText(state.rootPitch.value, state.chord.value));
-const selectedNotes = computed(() => chordNoteNames(state.rootPitch.value, state.chord.value).join(" · "));
+const selectedName = computed(() => chordDisplayName(state.rootPitch.value, state.chord.value, state.rootText.value));
+const selectedSymbol = computed(() => chordSymbolText(state.rootPitch.value, state.chord.value, state.rootText.value));
+const selectedNotes = computed(() => chordNoteNames(state.rootPitch.value, state.chord.value, state.rootText.value).join(" · "));
 const selectedDescription = computed(() => {
   const key = descriptionKeyById[state.chord.value.id];
   return key ? locale.value.chord.description[key] : state.chord.value.description;
 });
+// Each button shows the name its chord opens with.
+function qualityButtonSymbol(chord) {
+  const root = state.chordId.value === chord.id ? state.rootText.value : preferredRootName(state.rootPitch.value, chord);
+  return `${root}${chord.suffix || " major"}`;
+}
 const toolUrls = computed(() => relatedToolUrls(state.rootPitch.value, state.chord.value));
 const shapeStartIndex = computed(() => state.page.value * 12);
 const shapeCountText = computed(() => {
@@ -161,7 +168,7 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
               :class="{ 'is-selected': state.rootPitch.value === pitch }"
               :aria-pressed="String(state.rootPitch.value === pitch)"
               @click="selectRoot(pitch)"
-            >{{ root }}</button>
+            >{{ rootButtonLabel(pitch) }}</button>
           </div>
         </fieldset>
 
@@ -181,7 +188,7 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
                 :class="{ 'is-selected': state.chordId.value === chord.id }"
                 :aria-pressed="String(state.chordId.value === chord.id)"
                 @click="selectChord(chord.id)"
-              ><strong>{{ chord.name }}</strong><span>{{ ROOTS[state.rootPitch.value] }}{{ chord.suffix || " major" }}</span></button>
+              ><strong>{{ chord.name }}</strong><span>{{ qualityButtonSymbol(chord) }}</span></button>
             </div>
           </section>
           <div v-if="!state.categories.value.length" class="dictionary-empty">
@@ -269,6 +276,7 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
             :chord="state.chord.value"
             :index="shapeStartIndex + index"
             :root-pitch="state.rootPitch.value"
+            :root-text="state.rootText.value"
             :voicing="voicing"
           />
           <div v-if="!state.filteredVoicings.value.length" class="dictionary-empty">
