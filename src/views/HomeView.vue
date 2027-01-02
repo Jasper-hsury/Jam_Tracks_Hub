@@ -16,8 +16,7 @@ const messages = {
   en: englishMessages,
   "zh-TW": traditionalChineseMessages
 };
-// The four workflows read as a record tracklist in the same order as the
-// header: Side A to play and work out chords, Side B for the fretboard and
+// The four workflows read as a record tracklist: Side A to play and work out chords, Side B for the fretboard and
 // the key.
 const workflowGroups = [
   {
