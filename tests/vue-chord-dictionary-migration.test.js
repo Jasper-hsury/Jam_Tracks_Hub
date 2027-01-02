@@ -230,7 +230,7 @@ test("a search goes to its result, but only when the result is out of view", asy
   assert.match(read("src/views/ChordLabView.vue"), /@submit\.prevent="showChord\(inputText\)"/);
 });
 
-test("preserves chord playback pitches, timing, overlap guard, and cleanup", async () => {
+test("preserves chord playback pitches, timing, and cleanup, and lets a new chord replace the last", async () => {
   const { createChordDictionaryAudioPlayer } = await import(path.join(root, "src/services/chordDictionaryAudio.mjs"));
   const events = [];
   const timers = [];
@@ -272,12 +272,30 @@ test("preserves chord playback pitches, timing, overlap guard, and cleanup", asy
   const tuning = [40, 45, 50, 55, 59, 64];
 
   assert.equal(await player.play({ frets, tuningMidi: tuning, onStateChange: value => states.push(value) }), true);
-  assert.equal(await player.play({ frets: [8, 10, 10, 9, 8, 8], tuningMidi: tuning }), false);
   assert.deepEqual(events.filter(event => event[0] === "start").map(event => event[1]), [2.075, 2.11, 2.145, 2.18, 2.215]);
   assert.equal(events.filter(event => event[0] === "frequency").length, 5);
   assert.equal(timers[0].delay, fixture.visibleContract.audioDurationMs);
   timers[0].callback();
   assert.deepEqual(states, [true, false]);
+
+  const first = [];
+  const second = [];
+  await player.play({ frets, tuningMidi: tuning, onStateChange: value => first.push(value) });
+  const soundingFrom = oscillators.length - 5;
+  events.length = 0;
+  context.currentTime = 2.5;
+  assert.equal(await player.play({ frets: [8, 10, 10, 9, 8, 8], tuningMidi: tuning, onStateChange: value => second.push(value) }), true);
+  assert.deepEqual([first, second], [[true, false], [true]], "the first button turns off as the second turns on");
+  assert.deepEqual(events.filter(event => event[0] === "stop").slice(0, 5).map(event => event[1]), Array(5).fill(2.54), "the first chord fades out at once");
+  assert.ok(events.some(event => event[0] === "clear"));
+  assert.equal(oscillators.length - soundingFrom, 11);
+  timers.at(-1).callback();
+
+  context.state = "suspended";
+  const clicks = await Promise.all([1, 2].map(() => player.play({ frets, tuningMidi: tuning })));
+  assert.deepEqual(clicks, [false, true], "only the last of two quick clicks plays while audio starts");
+  timers.at(-1).callback();
+
   await player.play({ frets, tuningMidi: tuning, onStateChange: value => states.push(value) });
   player.dispose(value => states.push(value));
   assert.equal(player.isPlaying, false);

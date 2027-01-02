@@ -251,7 +251,7 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
               <h2 id="selectedChordName">{{ selectedName }}</h2>
               <p id="selectedChordDescription">{{ selectedDescription }}</p>
             </div>
-            <button class="dictionary-play-button" id="playChordButton" type="button" :disabled="isPlaying" @click="playChord">
+            <button class="dictionary-play-button" id="playChordButton" type="button" @click="playChord">
               <span aria-hidden="true">&#9654;</span><span>{{ isPlaying ? messages.playing : messages.playChord }}</span>
             </button>
           </div>
