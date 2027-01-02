@@ -273,7 +273,7 @@
       "rootlessNote": "leave out the root, which is common in funk and jazz where the bass or keys covers it. Every other shape on this site includes the root, so these are marked.",
       "topTitle": "The {{count}} best shapes",
       "allTitle": "All shapes",
-      "sortBest": "Ranked by stretch, finger count and how complete the chord is.",
+      "sortBest": "Ranked with common grips first, then by stretch, fingers and how complete the chord is.",
       "sortOpen": "Shapes with open strings first.",
       "sortNear": "Sorted by distance from fret {{fret}}.",
       "showAll": "View all shapes ({{count}})",
