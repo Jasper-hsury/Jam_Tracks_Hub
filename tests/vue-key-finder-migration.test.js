@@ -45,12 +45,12 @@ function storage(initial = {}) {
 function config() {
   return {
     apiBaseUrl: "https://api.jamtrackshub.com",
-    productionApiBaseUrl: "https://api.jamtrackshub.com",
-    youtubeHelperBaseUrl: "http://localhost:8765",
-    youtubeSiteApiBaseUrlCandidates: ["https://api.jamtrackshub.com"],
-    youtubeHelperBaseUrlCandidates: ["http://localhost:8765", "http://127.0.0.1:8765"]
+    productionApiBaseUrl: "https://api.jamtrackshub.com"
   };
 }
+
+const audioFile = name => new File(["tiny"], name, { type: "audio/wav" });
+const settle = () => new Promise(resolve => setImmediate(resolve));
 
 async function useFinder(options = {}) {
   const { useKeyFinder } = await import(path.join(root, "src/composables/useKeyFinder.js"));
@@ -83,11 +83,9 @@ test("freezes exact API request paths, methods, headers, bodies, and polling rou
   const origin = "https://api.jamtrackshub.com";
   const signal = new AbortController().signal;
   await api.health(origin, signal);
-  await api.createYoutubeJob(origin, fixture.requests.youtubeCreate.body.url, signal);
-  await api.getJob(origin, "youtube", "job-youtube", signal);
   const file = new File(["tiny"], "fixture.wav", { type: "audio/wav" });
   await api.createFileJob(origin, file, signal);
-  await api.getJob(origin, "file", "job-file", signal);
+  await api.getJob(origin, "job-file", signal);
   assert.deepEqual(calls.map(call => ({
     url: call.url,
     method: call.options.method,
@@ -95,13 +93,10 @@ test("freezes exact API request paths, methods, headers, bodies, and polling rou
     contentType: call.options.headers?.["Content-Type"]
   })), [
     { url: `${origin}/api/health`, method: "GET", cache: "no-store", contentType: undefined },
-    { url: `${origin}/api/analyze/jobs`, method: "POST", cache: undefined, contentType: "application/json" },
-    { url: `${origin}/api/analyze/jobs/job-youtube`, method: "GET", cache: "no-store", contentType: undefined },
     { url: `${origin}/api/analyze-file/jobs`, method: "POST", cache: undefined, contentType: undefined },
     { url: `${origin}/api/analyze-file/jobs/job-file`, method: "GET", cache: "no-store", contentType: undefined }
   ]);
-  assert.deepEqual(JSON.parse(calls[1].options.body), fixture.requests.youtubeCreate.body);
-  assert.equal(calls[3].options.body.get("file").name, "fixture.wav");
+  assert.equal(calls[1].options.body.get("file").name, "fixture.wav");
   const healthApi = createKeyFinderApi({ fetchImpl: async () => new Response("OK", { status: 200 }) });
   assert.equal((await healthApi.health(origin, signal)).status, 200, "health keeps the legacy status-only response contract");
 });
@@ -116,10 +111,8 @@ test("handles JSON, backend, protection, unavailable, empty, and malformed respo
   await assert.rejects(() => readKeyFinderApiResponse(response(fixture.responses.malformed, 200)), /instead of JSON/);
 });
 
-test("preserves file and URL validation, progress bounds, result spelling, and deep links", async () => {
+test("preserves file validation, progress bounds, result spelling, and deep links", async () => {
   const domain = await import(path.join(root, "src/music/keyFinder.mjs"));
-  assert.deepEqual(domain.validateYoutubeInput("   "), { valid: false, code: "empty-youtube", url: "" });
-  assert.deepEqual(domain.validateYoutubeInput(" not-a-url "), { valid: true, url: "not-a-url" });
   assert.equal(domain.validateFileSelection(null).code, "empty-file");
   assert.equal(domain.validateFileSelection({ name: "large.mp3", size: 60 * 1024 * 1024 + 1 }).code, "file-too-large");
   assert.equal(domain.validateFileSelection({ name: "large.webm", size: 25 * 1024 * 1024 + 1 }).code, "container-too-large");
@@ -135,12 +128,9 @@ test("preserves file and URL validation, progress bounds, result spelling, and d
   const finder = await useFinder({
     api: {
       health: async () => fixture.responses.health,
-      createYoutubeJob: async () => { requests += 1; },
       createFileJob: async () => { requests += 1; }
     }
   });
-  assert.equal(await finder.submitYoutube("   "), false);
-  assert.equal(finder.phase.value, "validation-error");
   assert.equal(await finder.submitFile(null), false);
   assert.equal(finder.phase.value, "validation-error");
   assert.equal(requests, 0);
@@ -150,13 +140,13 @@ test("runs exactly one queued-processing-completed poll loop and stores the cano
   const polls = [fixture.responses.processing, fixture.responses.completed];
   const api = {
     health: async () => fixture.responses.health,
-    createYoutubeJob: async () => fixture.responses.queued,
+    createFileJob: async () => fixture.responses.queued,
     getJob: async () => polls.shift()
   };
   const local = storage();
   const finder = await useFinder({ api, storage: local, now: () => new Date("2026-09-04T00:00:00Z"), createId: () => "history-1" });
-  finder.youtubeUrl.value = fixture.requests.youtubeCreate.body.url;
-  assert.equal(await finder.submitYoutube(), true);
+  finder.selectedFile.value = audioFile("song.wav");
+  assert.equal(await finder.submitFile(), true);
   assert.equal(finder.phase.value, "succeeded");
   assert.equal(finder.result.value.final_key, "F# Minor");
   assert.equal(finder.activeJobId.value, null);
@@ -204,9 +194,7 @@ test("surfaces backend and network failures and preserves the 8-second health re
       timers.push(timer);
       return timer;
     },
-    clearTimeoutFn: () => {},
-    setIntervalFn: () => null,
-    clearIntervalFn: () => {}
+    clearTimeoutFn: () => {}
   });
   const timedHealth = healthFinder.checkApiStatus();
   assert.equal(timers[0].milliseconds, 8000);
@@ -225,18 +213,19 @@ test("blocks duplicate submits and ignores an old response after reset and a new
   const firstCreate = new Promise(resolve => { resolveFirst = resolve; });
   const api = {
     health: async () => fixture.responses.health,
-    createYoutubeJob: async () => (++creates === 1 ? firstCreate : fixture.responses.completed),
+    createFileJob: async () => (++creates === 1 ? firstCreate : fixture.responses.completed),
     getJob: async () => fixture.responses.completed
   };
   const finder = await useFinder({ api });
-  const first = finder.submitYoutube("https://youtu.be/job-a");
-  const duplicate = await finder.submitYoutube("https://youtu.be/duplicate");
+  const first = finder.submitFile(audioFile("a.wav"));
+  const duplicate = await finder.submitFile(audioFile("duplicate.wav"));
+  await settle();
   assert.equal(duplicate, false);
   assert.equal(creates, 1);
   finder.resetAnalysis();
   assert.equal(finder.progress.value, 0);
   assert.equal(finder.activeJobId.value, null);
-  const second = finder.submitYoutube("https://youtu.be/job-b");
+  const second = finder.submitFile(audioFile("b.wav"));
   resolveFirst(fixture.responses.completed);
   assert.equal(await first, false);
   assert.equal(await second, true);
@@ -248,75 +237,57 @@ test("cleans up abortable work on cancel and unmount without stale state", async
   let observedSignal;
   const api = {
     health: async () => fixture.responses.health,
-    createYoutubeJob: async (_base, _url, signal) => {
+    createFileJob: async (_base, _file, signal) => {
       observedSignal = signal;
       return new Promise((_resolve, reject) => signal.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")), { once: true }));
     }
   };
   const finder = await useFinder({ api });
-  const pending = finder.submitYoutube("https://youtu.be/cancel");
+  const pending = finder.submitFile(audioFile("cancel.wav"));
+  await settle();
   finder.cancel();
   assert.equal(observedSignal.aborted, true);
   assert.equal(await pending, false);
   assert.equal(finder.phase.value, "cancelled");
   assert.equal(finder.activeJobId.value, null);
   const finderTwo = await useFinder({ api });
-  const pendingTwo = finderTwo.submitYoutube("https://youtu.be/unmount");
+  const pendingTwo = finderTwo.submitFile(audioFile("unmount.wav"));
+  await settle();
   finderTwo.dispose();
   assert.equal(await pendingTwo, false);
   assert.equal(finderTwo.activeJobId.value, null);
-
-  let helperSignal;
-  const lifecycleFinder = await useFinder({
-    api: {
-      health: async (baseUrl, signal) => {
-        if (baseUrl === "https://api.jamtrackshub.com") return fixture.responses.health;
-        helperSignal = signal;
-        return new Promise((_resolve, reject) => signal.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")), { once: true }));
-      }
-    },
-    setIntervalFn: () => null,
-    clearIntervalFn: () => {}
-  });
-  lifecycleFinder.initialize();
-  await Promise.resolve();
-  lifecycleFinder.dispose();
-  assert.equal(helperSignal.aborted, true);
 });
 
-test("public hosts never probe the loopback Helper on load and only try it after a user-initiated fallback", async () => {
+test("Key Finder takes uploads only and never contacts a loopback Helper", async () => {
   const healthCalls = [];
-  const createCalls = [];
-  let intervals = 0;
-  const isLoopback = url => /^http:\/\/(?:localhost|127\.0\.0\.1):8765$/.test(url);
   const finder = await useFinder({
-    config: { ...config(), autoProbeYoutubeHelper: false },
-    api: {
-      health: async baseUrl => {
-        healthCalls.push(baseUrl);
-        if (baseUrl === "https://api.jamtrackshub.com") return fixture.responses.health;
-        throw new TypeError("Failed to fetch");
-      },
-      createYoutubeJob: async baseUrl => {
-        createCalls.push(baseUrl);
-        throw new Error("Site analyzer unavailable.");
-      }
-    },
-    setIntervalFn: () => { intervals += 1; return null; },
-    clearIntervalFn: () => {}
+    api: { health: async baseUrl => { healthCalls.push(baseUrl); return fixture.responses.health; } }
   });
   finder.initialize();
-  await new Promise(resolve => setTimeout(resolve, 0));
-  assert.equal(intervals, 0);
-  assert.deepEqual(healthCalls.filter(isLoopback), []);
-  assert.equal(finder.helperStatus.state, "is-online");
-  assert.equal(finder.helperStatus.code, "siteApi");
-
-  assert.equal(await finder.submitYoutube("https://youtu.be/public-fallback"), false);
-  assert.deepEqual(createCalls, ["https://api.jamtrackshub.com"]);
-  assert.deepEqual(healthCalls.filter(isLoopback), ["http://localhost:8765", "http://127.0.0.1:8765"]);
-  assert.equal(finder.helperStatus.code, "helperOffline");
+  await settle();
+  assert.deepEqual(healthCalls, ["https://api.jamtrackshub.com"]);
   finder.dispose();
+  const page = ["src/views/KeyFinderView.vue", "src/components/key-finder/KeyFinderError.vue", "src/composables/useKeyFinder.js",
+    "src/services/keyFinderApi.mjs", "src/music/keyFinder.mjs", "scripts/site-config.js", "key-finder.html"].map(read).join("\n");
+  assert.doesNotMatch(page, /youtube|helper/i);
+  ["en", "zh-TW"].forEach(locale => {
+    assert.doesNotMatch(JSON.stringify(JSON.parse(read(`locales/${locale}/common.json`)).pages.keyFinder), /youtube|helper|輔助程式/i, locale);
+  });
+  // Cancel used to sit in the YouTube form; it now replaces Analyze File while a job runs.
+  assert.match(read("src/views/KeyFinderView.vue"), /v-if="finder\.isAnalyzing\.value" class="secondary-button analyze-file-button" type="button" @click="finder\.cancel"/);
+});
+
+test("the API installs the scikit-learn release that saved the key models", () => {
+  const requirements = read("api-server/requirements_api.txt");
+  const installed = requirements.match(/^scikit-learn==(\S+)$/m)?.[1];
+  ["family_model", "mode_model", "key_model"].forEach(model => {
+    const bytes = fs.readFileSync(path.join(root, `api-server/models/${model}.joblib`)).toString("latin1");
+    const saved = bytes.match(/_sklearn_version[\s\S]{1,4}?(\d+\.\d+\.\d+)/)?.[1];
+    assert.ok(saved, `${model} names its scikit-learn version`);
+    assert.equal(installed, saved, model);
+  });
+  const unpinned = requirements.split("\n").filter(line => line && !line.startsWith("#") && !line.includes("=="));
+  assert.deepEqual(unpinned, ["yt-dlp"]);
 });
 
 test("preserves result mode/history storage and locale/theme-independent request state", async () => {
@@ -324,12 +295,13 @@ test("preserves result mode/history storage and locale/theme-independent request
   let resolveCreate;
   const api = {
     health: async () => fixture.responses.health,
-    createYoutubeJob: async () => new Promise(resolve => { resolveCreate = resolve; }),
+    createFileJob: async () => new Promise(resolve => { resolveCreate = resolve; }),
     getJob: async () => fixture.responses.completed
   };
   const finder = await useFinder({ api, storage: local });
   assert.equal(finder.currentResultMode.value, "detailed");
-  const pending = finder.submitYoutube("https://youtu.be/locale-theme");
+  const pending = finder.submitFile(audioFile("locale-theme.wav"));
+  await settle();
   finder.applyResultMode("quick");
   globalThis.dispatchEvent?.(new Event("jasper:language-change"));
   globalThis.dispatchEvent?.(new Event("jasper:theme-change"));

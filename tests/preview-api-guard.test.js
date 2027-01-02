@@ -30,7 +30,6 @@ function recordingApi() {
     api: {
       health: record("health"),
       createFileJob: record("createFileJob"),
-      createYoutubeJob: record("createYoutubeJob"),
       getJob: record("getJob")
     }
   };
@@ -47,12 +46,8 @@ test("only Cloudflare preview hosts count as previews", async () => {
 test("Key Finder turns the analyzer off on previews and keeps it on elsewhere", async () => {
   const preview = await configurationFor(PREVIEW_HOST);
   assert.equal(preview.apiAvailable, false);
-  assert.deepEqual(preview.youtubeSiteApiBaseUrlCandidates, []);
-  assert.equal(preview.autoProbeYoutubeHelper, false);
   for (const hostname of ["jamtrackshub.com", "localhost"]) {
-    const config = await configurationFor(hostname);
-    assert.equal(config.apiAvailable, true, hostname);
-    assert.ok(config.youtubeSiteApiBaseUrlCandidates.length > 0, hostname);
+    assert.equal((await configurationFor(hostname)).apiAvailable, true, hostname);
   }
 });
 
@@ -63,9 +58,7 @@ test("a preview Key Finder never calls the analyzer, on load or on upload", asyn
     config: await configurationFor(PREVIEW_HOST),
     api,
     storage: memoryStorage(),
-    sleep: async () => {},
-    setIntervalFn: () => 0,
-    clearIntervalFn: () => {}
+    sleep: async () => {}
   });
   finder.initialize();
   await new Promise(resolve => setImmediate(resolve));

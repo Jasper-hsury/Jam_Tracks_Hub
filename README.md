@@ -81,7 +81,7 @@ Last updated: Jan 2, 2027, 10:41 AM
 
 ### Key Finder
 
-[Open Key Finder](https://jamtrackshub.com/key-finder.html) — Upload audio to estimate its likely key or tonal center, or try a YouTube link when the analysis service can access the video. Results are listening aids, not guarantees; audio upload or the optional local helper offers an alternative when YouTube access fails.
+[Open Key Finder](https://jamtrackshub.com/key-finder.html) — Upload audio to estimate its likely key or tonal center. Results are listening aids, not guarantees.
 
 <p align="center">
   <img src="assets/readme/screenshots-v4-1-2/key-finder-light.jpg" alt="Key Finder with the analyzer connected, Quick and Detailed modes, and the audio upload area" width="100%" />

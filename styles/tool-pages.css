@@ -1580,12 +1580,6 @@ html[data-theme] main.v3-tool-page .api-status.is-offline .status-dot {
     background: var(--danger);
 }
 
-html[data-theme] main.v3-tool-page .helper-start-button {
-    color: var(--ink);
-    border-bottom: 1px solid var(--accent);
-    border-radius: 0;
-}
-
 html[data-theme] main.v3-tool-page .service-wake-panel {
     padding: 16px 18px;
     color: var(--ink);
@@ -1603,22 +1597,6 @@ html[data-theme] main.v3-tool-page .service-wake-link {
     font-weight: 600;
     text-decoration: none;
     border-bottom: 1px solid var(--accent);
-}
-
-html[data-theme] main.v3-tool-page .key-finder-divider {
-    margin-top: 24px;
-    color: var(--text-muted);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-}
-
-html[data-theme] main.v3-tool-page .key-finder-divider-primary {
-    color: var(--accent);
-}
-
-html[data-theme] main.v3-tool-page .key-finder-divider::before,
-html[data-theme] main.v3-tool-page .key-finder-divider::after {
-    background: var(--line);
 }
 
 html[data-theme] main.v3-tool-page .upload-file-label {
@@ -1661,46 +1639,6 @@ html[data-theme] main.v3-tool-page .analyze-file-button {
     min-height: 46px;
     border-radius: 0;
     box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .key-finder-form input {
-    min-height: 46px;
-    color: var(--ink);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .key-finder-form input:is(:hover, :focus) {
-    border-color: var(--ink);
-}
-
-html[data-theme] main.v3-tool-page .helper-install-details {
-    margin-top: 24px;
-    padding: 0;
-    background: none;
-    border: 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
-}
-
-html[data-theme] main.v3-tool-page .helper-install-details[open] {
-    padding-bottom: 20px;
-}
-
-html[data-theme] main.v3-tool-page .helper-install-details summary {
-    min-height: 52px;
-    color: var(--ink);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-}
-
-html[data-theme] main.v3-tool-page .helper-install-details summary::after {
-    color: var(--ink);
-    font-weight: 400;
 }
 
 html[data-theme] main.v3-tool-page .key-finder-result {
@@ -1879,7 +1817,6 @@ html[data-theme] main.v3-tool-page :is(
     .api-status,
     .upload-file-label,
     .analyze-file-button,
-    .key-finder-form input,
     .progression-writer-chord-field input,
     .progression-writer-saved-picker select,
     .scale-interval-chip
@@ -2100,20 +2037,13 @@ html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-
     }
 }
 
-/* Section headings: 30px on every tool page, 24px on phones. Key Finder's
-   link row and helper downloads use the standard 46px control height. */
+/* Section headings: 30px on every tool page, 24px on phones. */
 @media (max-width: 760px) {
     html[data-theme] main.v3-tool-page :is(.dictionary-browser-heading h2, .scale-control-heading h2, .key-selector > .tool-section-heading h2, .key-mode-heading h2, .section-title, .trainer-card h2, .key-finder-panel .tool-section-heading h2) {
         font-size: 24px;
     }
 }
 
-html[data-theme] main.v3-tool-page .key-finder-link-form :is(input, .secondary-button),
-html[data-theme] main.v3-tool-page .helper-download-link {
-    box-sizing: border-box;
-    min-height: 46px;
-    height: 46px;
-}
 
 /* Key Finder: the Analyze File column grows with its label. A fixed 116px
    column pushed the text against the right edge. */

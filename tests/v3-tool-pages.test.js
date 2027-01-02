@@ -16,7 +16,7 @@ const toolPages = [
   { html: "chord-progressions.html", view: "ChordProgressionsView", aside: null },
   { html: "progression-writer.html", view: "ProgressionWriterView", aside: "standardTuning" },
   { html: "fretboard-trainer.html", view: "FretboardTrainerView", aside: "standardTuning" },
-  { html: "key-finder.html", view: "KeyFinderView", aside: "uploadFirst" }
+  { html: "key-finder.html", view: "KeyFinderView", aside: "audioFormats" }
 ];
 
 test("every tool page loads the v3 tool stylesheet right before v4.css", () => {
@@ -142,7 +142,7 @@ test("Fretboard Trainer shows the question as a dark band and marks answers with
 
 test("Key Finder keeps its flow and restyles upload, status and result surfaces", () => {
   const view = read("src/views/KeyFinderView.vue");
-  ["key-finder-status-row", "service-wake-panel", "key-finder-divider-primary", "upload-file-label", "key-finder-link-form", "helper-install-details", "key-finder-result"]
+  ["key-finder-status-row", "service-wake-panel", "upload-file-label", "key-finder-result"]
     .forEach(name => assert.match(view, new RegExp(name), name));
   assert.match(css, /main\.v3-tool-page \.upload-file-label \{[^}]*border: 1px dashed var\(--ink\);/);
   assert.match(css, /main\.v3-tool-page \.key-finder-result\.key-finder-empty \{[^}]*font-style: italic;/);

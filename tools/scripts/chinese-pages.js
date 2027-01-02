@@ -15,7 +15,7 @@ const PAGES = {
   "chord-progressions.html": { title: "chordProgressions", description: "依調性查看常用的大調與小調和弦進行，並附上適合吉他的和弦指型。" },
   "progression-writer.html": { title: "progressionWriter", description: "寫下自己的和弦進行、挑選吉他按法、儲存草稿，並匯出清楚好印的和弦圖。" },
   "fretboard-trainer.html": { title: "fretboardTrainer", description: "用隨機的弦與琴格題目練習標準調弦的吉他指板音名。" },
-  "key-finder.html": { title: "keyFinder", description: "上傳音訊檔估算歌曲調性；雲端服務可用時，也能分析 YouTube 連結。" },
+  "key-finder.html": { title: "keyFinder", description: "上傳歌曲音訊檔，估算調性與信心度，並連到對應的音階、和弦與伴奏。" },
   "song-workspace.html": { title: "songWorkspace", description: "在瀏覽器裡建立、移調、簡化、儲存並演奏和弦歌詞譜，資料只留在你的裝置。" },
   "feedback.html": { title: "feedback", description: "告訴我們你的想法與建議，協助 Jam Tracks Hub 變得更好。" },
   "legal.html": { title: "legal", description: "Jam Tracks Hub 的使用條款、著作權、本機儲存、匯出、隱私與工具使用規範。" },

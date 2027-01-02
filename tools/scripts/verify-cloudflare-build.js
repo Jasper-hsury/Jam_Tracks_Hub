@@ -602,7 +602,7 @@ const migratedKeyFinder = fs.readFileSync(path.join(dist, "key-finder.html"), "u
 if (!/<link rel="canonical" href="https:\/\/jamtrackshub\.com\/key-finder">/.test(migratedKeyFinder)) {
   fail("Key Finder canonical metadata differs");
 }
-if (!/<meta name="description" content="Upload audio files to estimate song keys, with optional YouTube link analysis when cloud access is available\.">/.test(migratedKeyFinder)) {
+if (!/<meta name="description" content="Upload a song and estimate its musical key, with confidence, alternate keys, and links to matching scales and chords\.">/.test(migratedKeyFinder)) {
   fail("Key Finder description metadata differs");
 }
 if (!/<div id="vue-key-finder-root"><\/div>/.test(migratedKeyFinder)) {

@@ -168,16 +168,6 @@ async function handleSubscribe() {
             <span class="v4-title-line" aria-hidden="true">Hub</span>
           </h1>
           <p class="v4-volume">{{ featuredVolume }}<br>{{ home.tracklist.recordSide }}</p>
-          <p class="v4-hero-summary">{{ home.hero.summary }}</p>
-          <div class="hero-actions">
-            <a href="tracks.html" class="primary-button v4-knob-button">
-              <span>{{ home.hero.exploreTracks }}</span>
-              <span class="v4-knob" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15"><path d="M7 4.5v15l13-7.5z"></path></svg>
-              </span>
-            </a>
-            <a :href="localePath('/song-workspace')" class="secondary-button">{{ home.hero.openSongWorkspace }}</a>
-          </div>
         </div>
 
         <div class="v4-stage-tray">
@@ -209,6 +199,15 @@ async function handleSubscribe() {
           <div><dt>24</dt><dd>{{ home.hero.stats.keys }}</dd></div>
           <div><dt>7</dt><dd>{{ home.hero.stats.tools }}</dd></div>
         </dl>
+        <div class="hero-actions">
+          <a href="tracks.html" class="primary-button v4-knob-button">
+            <span>{{ home.hero.exploreTracks }}</span>
+            <span class="v4-knob" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15"><path d="M7 4.5v15l13-7.5z"></path></svg>
+            </span>
+          </a>
+          <a :href="localePath('/song-workspace')" class="secondary-button">{{ home.hero.openSongWorkspace }}</a>
+        </div>
       </div>
     </section>
 

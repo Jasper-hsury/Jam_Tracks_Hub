@@ -311,13 +311,10 @@ html[data-theme] .v3-home .v4-hero-title-block {
     gap: 18px;
 }
 
-/* The title gives up height on short windows so the summary and buttons below
-   it stay on the first screen. */
 html[data-theme] .v3-home .home-hero h1.v4-hero-title {
     display: flex;
     flex-direction: column;
     gap: 0.1em;
-    --hero-jam: clamp(120px, min(18vw, (100svh - 375px) / 2.1), 260px);
     margin: 0;
     color: var(--ink);
     font-family: var(--font-display);
@@ -330,7 +327,7 @@ html[data-theme] .v3-home .home-hero h1.v4-hero-title {
 
 html[data-theme] .v3-home .v4-title-jam {
     color: var(--highlight);
-    font-size: var(--hero-jam);
+    font-size: clamp(120px, 18vw, 260px);
     line-height: 0.86;
 }
 
@@ -339,7 +336,7 @@ html[data-theme="light"] .v3-home .v4-title-jam {
 }
 
 html[data-theme] .v3-home .v4-title-line {
-    font-size: calc(var(--hero-jam) * 0.6);
+    font-size: clamp(72px, 10.8vw, 156px);
 }
 
 html[data-theme] .v3-home .v4-volume {
@@ -352,15 +349,6 @@ html[data-theme] .v3-home .v4-volume {
 
 html[data-theme]:lang(zh) .v3-home .v4-volume {
     font-style: normal;
-}
-
-html[data-theme] .v3-home .v4-hero-summary {
-    max-width: 42ch;
-    margin: 0;
-    color: var(--text-body);
-    font-family: var(--font-sans);
-    font-size: 19px;
-    line-height: 1.5;
 }
 
 /* Entrance: JAM, TRACKS, HUB and the volume line rise in once, in order.
@@ -557,10 +545,10 @@ html[data-theme] .v3-home .home-hero .home-lead {
 }
 
 html[data-theme] .v3-home .home-hero .home-metrics {
-    grid-column: span 6;
+    grid-column: span 2;
     display: flex;
-    flex-wrap: wrap;
-    gap: 18px 48px;
+    flex-direction: column;
+    gap: 18px;
     margin: 0;
     padding: 0;
     border: 0;
@@ -592,9 +580,10 @@ html[data-theme]:lang(zh) .v3-home .home-hero .home-metrics dd {
 }
 
 html[data-theme] .v3-home .home-hero .hero-actions {
+    grid-column: span 4;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: flex-start;
     gap: 12px;
     margin: 0;
@@ -622,11 +611,10 @@ html[data-theme] .v3-home .hero-actions .secondary-button {
     background: var(--glass-strong);
 }
 
-/* Desktop sets the two hero buttons side by side at the wider button's width. */
+/* Desktop stacks the two hero buttons; both take the wider button's width. */
 @media (min-width: 981px) {
     html[data-theme] .v3-home .home-hero .hero-actions {
         display: grid;
-        grid-template-columns: 1fr 1fr;
         justify-self: start;
         justify-items: stretch;
         width: max-content;
@@ -969,25 +957,24 @@ html[data-theme] .v3-home .home-subscribe-button {
     html[data-theme] .v3-home .v4-stage-tray {
         grid-column: span 7;
     }
-
-    html[data-theme] .v3-home .home-hero .hero-actions {
-        display: grid;
-        width: max-content;
-    }
-
-    html[data-theme] .v3-home .hero-actions .secondary-button {
-        justify-content: center;
-    }
 }
 
 @media (max-width: 980px) {
     html[data-theme] .v3-home .v4-hero-intro,
-    html[data-theme] .v3-home .home-hero .home-metrics {
+    html[data-theme] .v3-home .home-hero .home-metrics,
+    html[data-theme] .v3-home .home-hero .hero-actions {
         grid-column: 1 / -1;
     }
 
     html[data-theme] .v3-home .home-hero .home-metrics {
+        flex-direction: row;
+        flex-wrap: wrap;
         gap: 18px 36px;
+    }
+
+    html[data-theme] .v3-home .home-hero .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
     }
 }
 
@@ -1227,7 +1214,7 @@ html[data-theme] body[data-vue-page="song-workspace"] .workspace-entry-card::aft
     border-radius: 50%;
 }
 
-html[data-theme] main :is(.service-wake-panel, .upload-file-label, .helper-install-card, .workspace-main-disclosure, .workspace-local-note, .workspace-empty, .api-status) {
+html[data-theme] main :is(.service-wake-panel, .upload-file-label, .workspace-main-disclosure, .workspace-local-note, .workspace-empty, .api-status) {
     border-radius: 20px;
 }
 

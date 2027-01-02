@@ -36,7 +36,6 @@ test("standard buttons are 46px, 15px and weight 600 across the site", () => {
   assert.match(toolCss, /main\.v3-tool-page \.select-key-button \{[^}]*font-size: 15px;\s*font-weight: 600;/);
   assert.match(toolCss, /\.dictionary-play-button \{\s*min-height: 46px;\s*padding: 0 20px;\s*font-size: 15px;\s*font-weight: 600;/);
   assert.match(toolCss, /:is\(\.scale-play-button, \.scale-download-button\) \{\s*min-height: 46px;\s*padding: 0 20px;\s*font-size: 15px;\s*font-weight: 600;/);
-  assert.match(toolCss, /\.key-finder-link-form :is\(input, \.secondary-button\),\s*html\[data-theme\] main\.v3-tool-page \.helper-download-link \{\s*box-sizing: border-box;\s*min-height: 46px;\s*height: 46px;/);
   assert.match(workspaceCss, /\.workspace-button \{[^}]*font-size: 15px;/);
   assert.match(pagesCss, /\.v3-home \.hero-actions \.secondary-button \{\s*display: inline-flex;\s*align-items: center;\s*min-height: 46px;/);
   assert.match(pagesCss, /main\.tracks-library-page \.v3-sort-button \{\s*min-height: 44px;/);

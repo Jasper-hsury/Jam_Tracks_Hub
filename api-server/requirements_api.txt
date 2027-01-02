@@ -1,11 +1,18 @@
-fastapi
-python-multipart
-uvicorn[standard]
+# Exact versions: the host reinstalls these on every deploy. An unpinned
+# scikit-learn moved past the release that saved models/*.joblib (1.8.0), and
+# every analysis then failed while loading them. Retrain or re-export the
+# models before raising scikit-learn.
+fastapi==0.170.9
+python-multipart==0.0.37
+uvicorn[standard]==0.58.0
+librosa==1.0.1
+numba==0.68.1
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+joblib==1.6.0
+scikit-learn==1.8.0
+soundfile==0.14.0
+imageio-ffmpeg==0.8.2
+# Not pinned: YouTube changes often and only the latest yt-dlp keeps up.
 yt-dlp
-librosa
-numpy
-pandas
-joblib
-scikit-learn
-soundfile
-imageio-ffmpeg
