@@ -6,12 +6,17 @@ import { chordDictionaryUrl, rootPositionShape } from "../../music/chordProgress
 const props = defineProps({
   chordName: { type: String, required: true },
   dictionaryLabel: { type: String, required: true },
-  openLabel: { type: String, required: true },
-  rootPositionLabel: { type: String, required: true }
+  openLabel: { type: String, required: true }
 });
 
 const shape = computed(() => rootPositionShape(props.chordName));
 const dictionaryUrl = computed(() => chordDictionaryUrl(props.chordName));
+// "x32010", but "8 10 9 9 8 8" once a fret takes two digits.
+const fretsLabel = computed(() => {
+  const { frets } = shape.value.voicing;
+  const text = fretsText(frets);
+  return frets.some(fret => fret > 9) ? text : text.replace(/ /g, "");
+});
 const baseFret = computed(() => diagramBaseFret(shape.value.voicing.frets));
 const strings = computed(() => shape.value.voicing.frets.map((fret, index) => {
   const tone = toneForString(shape.value.chord, index, fret);
@@ -36,9 +41,8 @@ const strings = computed(() => shape.value.voicing.frets.map((fret, index) => {
   >
     <div class="progression-shape-card-head">
       <strong>{{ chordName }}</strong>
-      <span>{{ rootPositionLabel }}</span>
+      <span class="progression-shape-frets">{{ fretsLabel }}</span>
     </div>
-    <div class="progression-shape-frets">{{ fretsText(shape.voicing.frets) }}</div>
     <div class="progression-mini-diagram" aria-hidden="true">
       <div class="progression-open-row">
         <span

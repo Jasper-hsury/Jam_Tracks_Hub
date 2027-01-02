@@ -577,8 +577,6 @@
       "sevenths": "Sevenths",
       "notesInKey": "Notes in {{key}}",
       "progressionsFor": "Progressions in {{key}}",
-      "progressionCount_one": "{{count}} progression",
-      "progressionCount_other": "{{count}} progressions",
       "loop": "Loop",
       "playing": "Playing",
       "play": "Play",
@@ -586,13 +584,12 @@
       "saved": "Saved",
       "delete": "Delete",
       "openDictionary": "Open {{chord}} in Chord Dictionary",
-      "bars": "Bars {{start}}-{{end}}",
-      "shapeLabel": "Bars {{start}}-{{end}} chord shapes",
       "majorKey": "{{tonic}} major",
       "minorKey": "{{tonic}} minor",
-      "bar": "Bar {{start}}",
       "pickerLabel": "Choose a key and chord type",
-      "ownIdea": "Have your own idea?"
+      "ownIdea": "Have your own idea?",
+      "stylesLabel": "Styles",
+      "chordsNeeded": "Chords you need"
     },
     "progressionWriter": {
       "title": "Write Your Own Progression",

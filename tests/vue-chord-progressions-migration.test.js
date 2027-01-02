@@ -103,7 +103,9 @@ test("every fretted note of every shape fits on the diagram", async () => {
 });
 
 test("Roman numerals keep their case", () => {
-  assert.match(read("styles/tool-pages.css"), /main\.v3-tool-page \.progression-numerals \{\s*text-transform: none;/);
+  const rules = read("styles/chord-finder.css").match(/[^{}]*\.progression-bar\b[^{}]*\{[^}]*\}/g);
+  assert.ok(rules.length);
+  rules.forEach(rule => assert.doesNotMatch(rule, /text-transform/));
 });
 
 test("the 12-bar blues uses dominant seventh chords in every major key", async () => {
@@ -169,7 +171,7 @@ test("every progression text and key name follows the page language", async () =
   const library = read("src/components/chords/ProgressionLibrary.vue");
   assert.match(view, /class="progression-key-notes"/);
   assert.doesNotMatch(view, /\} progressions`/);
-  assert.equal((library.match(/translateCopy\(progression\.description\)/g) || []).length, 2);
+  assert.match(library, /translateCopy\(progression\.description\)/);
 });
 
 test("the page opens on the key and chord type in its address, or C when there is none", async () => {
@@ -208,7 +210,7 @@ test("the address rebuilds the same view after every choice", async () => {
     });
   }
   state.setExtension("triads");
-  assert.deepEqual(state.addressParams.value, { key: "B minor", chords: "" });
+  assert.deepEqual(state.addressParams.value, { key: "B minor", chords: "", style: "" });
   const view = read("src/views/ChordProgressionsView.vue");
   assert.match(view, /@click="change\(\(\) => group\.select\(option\.value\)\)"/);
   assert.match(view, /@click="change\(\(\) => state\.selectKey\(button\.definition\)\)"/);
@@ -273,15 +275,44 @@ test("does not resurrect unreachable audio, persistence, export, or transpose fe
   assert.equal(fixture.visibleContract.audioRequests, 0);
 });
 
-test("switching key, mode or chord type keeps the open category open", () => {
-  const view = read("src/views/ChordProgressionsView.vue");
-  const library = read("src/components/chords/ProgressionLibrary.vue");
+test("one style is open at a time, and switching key, mode or chord type keeps it open", async () => {
+  const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
+  const ids = ["pop", "basics", "blues", "jazz", "neo-soul"];
+  const state = useChordProgressions({ search: "" });
+  assert.deepEqual(state.categories.value.map(({ id }) => id), ids);
+  assert.equal(state.style.value, "pop");
+  state.setStyle("blues");
+  state.setStyle("unknown");
+  state.setExtension("sevenths");
+  state.setMode("minor");
+  state.selectKey(state.keyButtons.value[9].definition);
+  assert.deepEqual(state.categories.value.map(({ id }) => id), ids);
+  assert.deepEqual(state.addressParams.value, { key: "A minor", chords: "sevenths", style: "blues" });
+  assert.deepEqual(state.progressions.value.map(({ style }) => style), ["Minor 12 Bar Blues"]);
+  assert.equal(useChordProgressions({ search: "?style=jazz" }).style.value, "jazz");
+  assert.equal(useChordProgressions({ search: "?style=metal" }).style.value, "pop");
+  // A :key on the library would rebuild it on each change.
+  assert.doesNotMatch(read("src/views/ChordProgressionsView.vue"), /<ProgressionLibrary\s+:key=/);
+});
 
-  // A :key on the library would rebuild it, and close every category, on each change.
-  assert.doesNotMatch(view, /<ProgressionLibrary\s+:key=/);
-  assert.match(library, /:key="categoryIndex"/);
-  assert.match(library, /:open="categoryIndex === 0"/);
-  assert.match(library, /chunkProgressionItems\(chords, 4\)/);
+test("each chord is drawn once for the open style, however often its progressions use it", async () => {
+  const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
+  const state = useChordProgressions({ search: "?key=C+major&chords=sevenths&style=blues" });
+  assert.deepEqual(state.chords.value, ["C7", "F7", "G7"]);
+  assert.equal(state.progressions.value[0].bars.length, 12);
+  assert.deepEqual(state.progressions.value[0].bars[8], { chord: "G7", numeral: "V" });
+  state.setStyle("pop");
+  state.setExtension("triads");
+  assert.deepEqual(state.chords.value, ["C", "G", "Am", "F"], "three pop progressions share four chords");
+  state.categories.value.forEach(({ id }) => ["major", "minor"].forEach(mode => {
+    state.setMode(mode);
+    state.setStyle(id);
+    const used = state.progressions.value.flatMap(({ bars }) => bars.map(({ chord }) => chord));
+    assert.deepEqual([...state.chords.value].sort(), [...new Set(used)].sort(), `${mode} ${id}`);
+  }));
+  const library = read("src/components/chords/ProgressionLibrary.vue");
+  assert.equal((library.match(/<ChordShapeCard/g) || []).length, 1);
+  assert.match(library, /v-for="chord in chords"/);
 });
 
 test("preserves bilingual keys and uses shared language ownership", () => {

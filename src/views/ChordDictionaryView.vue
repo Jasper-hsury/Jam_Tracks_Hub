@@ -10,6 +10,7 @@ import { BEST_SHAPES, LOWEST_STRINGS, TYPE_CATEGORIES } from "../music/chordPage
 import { SCALE_TYPES } from "../music/scaleExplorer.mjs";
 import { createChordDictionaryAudioPlayer } from "../services/chordDictionaryAudio.mjs";
 import { exportChordLabImage } from "../services/chordLabExport.mjs";
+import { centerPressedButton } from "../utils/centerPressedButton.js";
 import { scrollToResult } from "../utils/scrollToResult.js";
 import englishMessages from "../../locales/en/common.json";
 import traditionalChineseMessages from "../../locales/zh-TW/common.json";
@@ -219,12 +220,7 @@ function dispatchShapesRendered() {
 watch(state.shapes, dispatchShapesRendered, { flush: "post" });
 onMounted(() => nextTick(dispatchShapesRendered));
 
-// On a phone the category row scrolls sideways, so the open category could sit out of view.
-function showOpenCategory() {
-  const row = categoryRow.value;
-  const open = row?.querySelector('[aria-pressed="true"]');
-  if (open) row.scrollLeft = open.offsetLeft - row.offsetLeft - (row.clientWidth - open.offsetWidth) / 2;
-}
+const showOpenCategory = () => centerPressedButton(categoryRow.value);
 watch(state.category, showOpenCategory, { flush: "post" });
 onMounted(() => {
   nextTick(showOpenCategory);

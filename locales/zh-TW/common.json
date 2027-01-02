@@ -577,8 +577,6 @@
       "sevenths": "七和弦",
       "notesInKey": "{{key}}的調內音",
       "progressionsFor": "{{key}}的和弦進行",
-      "progressionCount_one": "{{count}} 組和弦進行",
-      "progressionCount_other": "{{count}} 組和弦進行",
       "loop": "循環",
       "playing": "播放中",
       "play": "播放",
@@ -586,13 +584,12 @@
       "saved": "已儲存",
       "delete": "刪除",
       "openDictionary": "在和弦圖鑑中開啟 {{chord}}",
-      "bars": "第 {{start}}–{{end}} 小節",
-      "shapeLabel": "第 {{start}}–{{end}} 小節和弦指型",
       "majorKey": "{{tonic}} 大調",
       "minorKey": "{{tonic}} 小調",
-      "bar": "第 {{start}} 小節",
       "pickerLabel": "選擇調性與和弦類型",
-      "ownIdea": "有自己的想法？"
+      "ownIdea": "有自己的想法？",
+      "stylesLabel": "風格",
+      "chordsNeeded": "會用到的和弦"
     },
     "progressionWriter": {
       "title": "自訂你的和弦進行",

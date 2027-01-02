@@ -194,14 +194,12 @@ export function numeralText(numeral, chord) {
   return chord.endsWith("dim") ? numeral.replace("ø", "°") : numeral;
 }
 
-export function chunkProgressionItems(items, size = 4) {
-  const chunks = [];
-  for (let index = 0; index < items.length; index += size) chunks.push(items.slice(index, index + size));
-  return chunks;
-}
+// Major and minor have the same five styles in the same order, so one id names both.
+export const PROGRESSION_STYLE_IDS = Object.freeze(["pop", "basics", "blues", "jazz", "neo-soul"]);
 
 export function progressionCategories(progressions) {
-  return Array.from(new Set(progressions.map(progression => progression.category))).map(category => ({
+  return Array.from(new Set(progressions.map(progression => progression.category))).map((category, index) => ({
+    id: PROGRESSION_STYLE_IDS[index],
     category,
     progressions: progressions.filter(progression => progression.category === category)
   }));

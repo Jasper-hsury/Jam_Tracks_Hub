@@ -745,6 +745,147 @@ html[data-theme] main.chord-progressions-page.v3-tool-page .progression-key-note
     font-size: 17px;
 }
 
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-library {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-library h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-shapes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-shape-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-shape-card {
+    container-type: inline-size;
+    grid-template-rows: 1fr auto;
+    min-height: 0;
+    padding: 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 24px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-shape-card-head {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-shape-card-head strong {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-shape-card-head .progression-shape-frets {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+/* Narrow cards, such as seven in a row or two on a phone, leave about 21px
+   between strings. */
+@container (max-width: 210px) {
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-mini-diagram {
+        grid-template-columns: 14px minmax(0, 1fr);
+        gap: 4px 2px;
+    }
+
+    html[data-theme] main.chord-progressions-page.v3-tool-page :is(.progression-fret-marker, .progression-open-tone) {
+        width: 20px;
+        font-size: 9px;
+    }
+
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-fret-marker {
+        height: 20px;
+    }
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    min-width: 0;
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1.5px solid var(--glass-border);
+    border-radius: var(--radius-card);
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-row-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-row-heading p {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Bars: one line, or lines of four for a 12-bar form, as on a chord chart. */
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bars[data-bars="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bars[data-bars="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bars[data-bars="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bars[data-bars="8"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bar {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 68px;
+    padding: 6px 2px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bar span {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bar strong {
+    font-size: 21px;
+    line-height: 1.3;
+}
+
 html[data-theme] main.chord-progressions-page.v3-tool-page .progression-own-idea {
     display: flex;
     flex-wrap: wrap;
@@ -775,5 +916,50 @@ html[data-theme] main.chord-progressions-page.v3-tool-page .progression-own-idea
     html[data-theme] main.chord-progressions-page.v3-tool-page .progression-choices .v3-mode-buttons {
         flex: 1 1 100%;
         grid-auto-columns: minmax(0, 1fr);
+    }
+    html[data-theme] main.chord-progressions-page.v3-tool-page .key-button {
+        font-size: clamp(13px, 4vw, 16px);
+    }
+
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-key-notes strong {
+        display: block;
+    }
+
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-library h3 {
+        font-size: 22px;
+    }
+
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-shape-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-shape-card {
+        padding: 12px 10px;
+        border-radius: 20px;
+    }
+
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-row {
+        padding: 18px;
+    }
+
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bars[data-bars="6"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bars[data-bars="8"] {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bar strong {
+        font-size: clamp(13px, 4vw, 17px);
+        letter-spacing: -0.02em;
+    }
+}
+
+/* Below 360px two diagrams no longer fit side by side. */
+@media (max-width: 359px) {
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-shape-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

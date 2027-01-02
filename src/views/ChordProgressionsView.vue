@@ -17,8 +17,7 @@ const messages = computed(() => {
   const locale = localeMessages[language.value] || localeMessages.en;
   return {
     ...locale.pages.chordProgressions,
-    dictionaryLabel: locale.nav.chordDictionary,
-    rootPositionLabel: locale.pages.chordDictionary.rootPosition
+    dictionaryLabel: locale.nav.chordDictionary
   };
 });
 const copyMessages = computed(() => (localeMessages[language.value] || localeMessages.en).progression.extra);
@@ -125,11 +124,14 @@ function change(update) {
 
     <section class="progression-library" :aria-label="messages.commonProgressions">
       <ProgressionLibrary
-        :chord-map="state.chordMap.value"
+        :categories="state.categories.value"
+        :chords="state.chords.value"
         :messages="messages"
+        :open-label="chord => format(messages.openDictionary, { chord })"
         :progressions="state.progressions.value"
-        :root-position-label="messages.rootPositionLabel"
+        :selected-style="state.style.value"
         :translate-copy="translateCopy"
+        @select-style="style => change(() => state.setStyle(style))"
       />
     </section>
 
