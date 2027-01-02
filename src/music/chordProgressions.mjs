@@ -138,6 +138,11 @@ export function progressionChords(progression, chordMap) {
   });
 }
 
+// ø names a half-diminished seventh chord, so the triad on the same step is written ii°.
+export function numeralText(numeral, chord) {
+  return chord.endsWith("dim") ? numeral.replace("ø", "°") : numeral;
+}
+
 export function chunkProgressionItems(items, size = 4) {
   const chunks = [];
   for (let index = 0; index < items.length; index += size) chunks.push(items.slice(index, index + size));

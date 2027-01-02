@@ -119,6 +119,16 @@ test("the 12-bar blues uses dominant seventh chords in every major key", async (
   assert.deepEqual(pop, ["Cmaj7", "G7", "Am7", "Fmaj7"]);
 });
 
+test("the minor two chord is ii° as a triad and iiø as a seventh chord", async () => {
+  const { buildDiatonicChords, KEY_DEFINITIONS, numeralText } = await domain();
+  const shown = extension => {
+    const chord = buildDiatonicChords(KEY_DEFINITIONS[9], "minor", extension)["iiø"];
+    return `${numeralText("iiø", chord)} ${chord}`;
+  };
+  assert.deepEqual(["triads", "sevenths"].map(shown), ["ii° Bdim", "iiø Bm7b5"]);
+  assert.equal(numeralText("iv", "Dm"), "iv");
+});
+
 test("preserves URL query initialization without introducing router state", async () => {
   const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
 

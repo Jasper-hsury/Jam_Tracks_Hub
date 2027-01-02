@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from "vue";
 import ChordShapeCard from "./ChordShapeCard.vue";
-import { chunkProgressionItems, progressionCategories, progressionChords } from "../../music/chordProgressions.mjs";
+import { chunkProgressionItems, numeralText, progressionCategories, progressionChords } from "../../music/chordProgressions.mjs";
 
 const props = defineProps({
   chordMap: { type: Object, required: true },
@@ -13,8 +13,9 @@ const props = defineProps({
 
 function progressionGroups(progression) {
   const chords = progressionChords(progression, props.chordMap);
+  const numerals = progression.numerals.map((numeral, index) => numeralText(numeral, chords[index]));
   const chordGroups = chords.length > 4 ? chunkProgressionItems(chords, 4) : [chords];
-  const numeralGroups = chords.length > 4 ? chunkProgressionItems(progression.numerals, 4) : [progression.numerals];
+  const numeralGroups = chords.length > 4 ? chunkProgressionItems(numerals, 4) : [numerals];
   return chordGroups.map((group, index) => ({
     chords: group,
     numerals: numeralGroups[index],
