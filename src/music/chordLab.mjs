@@ -4,7 +4,6 @@ import { DIAGRAM_FRET_ROWS, pitchFromName, STRING_NAMES, TUNING_MIDI } from "./c
 import { MOVABLE_SHAPES, OPEN_SHAPES } from "./standardShapes.mjs";
 
 export { DIAGRAM_FRET_ROWS, STRING_NAMES, TUNING_MIDI };
-export const LAB_POSITION_TARGETS = Object.freeze([0, 3, 5, 7, 9, 12]);
 export const TOP_VOICING_COUNT = 5;
 
 const LETTERS = Object.freeze(["C", "D", "E", "F", "G", "A", "B"]);
@@ -21,20 +20,6 @@ const ROLE_ORDER = Object.freeze(["root", "third", "fifth", "sixth", "seventh", 
 // How much a shape loses when it leaves out a tone the chord names.
 const MISSING_PENALTY = Object.freeze({ root: 16, third: 12, seventh: 10, fifth: 8 });
 const voicingCache = new Map();
-
-export const LAB_EXAMPLES = Object.freeze([
-  { id: "seventh", examples: ["Cmaj7", "Dm7"] },
-  { id: "add", examples: ["Gadd9", "Gmaj7add13"] },
-  { id: "sus", examples: ["Dsus2", "A7sus4"] },
-  { id: "extended", examples: ["Am11", "F13"] },
-  { id: "altered", examples: ["Cmaj7#11", "E7b9b13"] },
-  { id: "slash", examples: ["D/F#", "C/E"] },
-  { id: "omit", examples: ["C7omit5", "G7(omit3)"] },
-  { id: "alt", examples: ["G7alt"] },
-  { id: "sixth", examples: ["Am6", "C6/9"] },
-  { id: "minorMajor", examples: ["Am(maj7)"] },
-  { id: "dimAug", examples: ["Bm7b5", "Caug"] }
-]);
 
 function semitoneForDegree(degree) {
   const match = String(degree).match(/^(bb|b|#)?(\d+)$/);
@@ -749,13 +734,4 @@ export function simplifyLabChord(chord, voicings = generateLabVoicings(chord)) {
 
 export function fretsText(frets) {
   return frets.map(fret => fret < 0 ? "x" : String(fret)).join(" ");
-}
-
-export function labToolUrl(symbol) {
-  return `chord-lab.html?chord=${encodeURIComponent(symbol)}`;
-}
-
-export function initialLabChord(search = "", fallback = "Gmaj7add13") {
-  // Unreadable text is kept, so the page can say so instead of showing another chord.
-  return String(new URLSearchParams(search).get("chord") || "").trim().slice(0, 40) || fallback;
 }

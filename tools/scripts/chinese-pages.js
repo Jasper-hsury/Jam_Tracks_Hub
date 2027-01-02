@@ -9,8 +9,7 @@ const PREFIX = "zh-TW";
 const PAGES = {
   "index.html": { title: "home", description: "原創吉他即興伴奏，加上和弦、音階、調性、指板練習與和弦進行圖的專注練習工具。" },
   "tracks.html": { title: "tracks", description: "依調性、氛圍與發布順序瀏覽原創吉他即興伴奏，並下載投影片專心練習。" },
-  "chord-dictionary.html": { title: "chordDictionary", description: "用和弦名稱、組成音或公式搜尋吉他和弦，並依指型篩選實際可彈的按法。" },
-  "chord-lab.html": { title: "chordLab", description: "輸入任何吉他和弦，例如 Gmaj7add13、D/F# 或 G7alt，立即取得推薦按法、省略根音指型與更簡單的替代和弦。" },
+  "chord-dictionary.html": { title: "chordDictionary", description: "輸入或點選任何吉他和弦，例如 Cmaj7、D/F# 或 G7alt，立即看到組成音、最好按的指型、轉位與更簡單的替代和弦。" },
   "scale.html": { title: "scaleExplorer", description: "選擇根音、音階與琴格範圍，製作可列印的吉他音階圖，可標示音名或級數。" },
   "chord-progressions.html": { title: "chordProgressions", description: "依調性查看常用的大調與小調和弦進行，並附上適合吉他的和弦指型。" },
   "progression-writer.html": { title: "progressionWriter", description: "寫下自己的和弦進行、挑選吉他按法、儲存草稿，並匯出清楚好印的和弦圖。" },

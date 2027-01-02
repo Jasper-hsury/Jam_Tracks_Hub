@@ -10,9 +10,9 @@ const skippedLargeAssets = [];
 
 const rootFiles = [
   "_headers",
+  "_redirects",
   "404.html",
   "chord-dictionary.html",
-  "chord-lab.html",
   "chord-progressions.html",
   "feedback.html",
   "fretboard-trainer.html",

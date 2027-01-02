@@ -17,7 +17,7 @@ test("the header has six entries, with chord pages and tools in two menus", () =
   assert.deepEqual(Array.from(navItems, item => item.key), [
     "nav.home", "nav.tracks", "nav.songWorkspace", "nav.chords", "nav.tools", "nav.about"
   ]);
-  assert.deepEqual(groupPages("nav.chords"), ["chord-dictionary", "chord-lab", "chord-progressions"]);
+  assert.deepEqual(groupPages("nav.chords"), ["chord-dictionary", "chord-progressions"]);
   assert.deepEqual(groupPages("nav.tools"), ["scale", "fretboard-trainer", "key-finder"]);
   ["en", "zh-TW"].forEach(locale => {
     const { nav } = JSON.parse(read(`locales/${locale}/common.json`));

@@ -159,7 +159,6 @@ test("a search goes to its result, but only when the result is out of view", asy
     globalThis.window = previous;
   }
   assert.match(read("src/views/ChordDictionaryView.vue"), /@submit\.prevent="goToChord\(state\.inputText\.value\)"/);
-  assert.match(read("src/views/ChordLabView.vue"), /@submit\.prevent="showChord\(inputText\)"/);
 });
 
 test("preserves chord playback pitches, timing, and cleanup, and lets a new chord replace the last", async () => {
@@ -256,7 +255,7 @@ test("preserves SEO, analytics, CSP, shared CSS, and animation assets", () => {
   const headers = read("_headers");
 
   assert.match(html, /<title>Chord Dictionary \| Jam Tracks Hub<\/title>/);
-  assert.match(html, /content="Search guitar chords by symbol, formula, notes, and playable voicings with shape filters\."/);
+  assert.match(html, /content="Type or pick any guitar chord, from Cmaj7 to D\/F# and G7alt, and see its notes, best shapes, inversions and simpler options\."/);
   assert.match(html, /<link rel="canonical" href="https:\/\/jamtrackshub\.com\/chord-dictionary">/);
   assert.match(html, /property="og:url" content="https:\/\/jamtrackshub\.com\/chord-dictionary"/);
   assert.match(html, /https:\/\/cloud\.umami\.is\/script\.js/);

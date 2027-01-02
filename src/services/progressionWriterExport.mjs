@@ -556,7 +556,7 @@ export async function exportProgressionImage(data, {
   }
 }
 
-// Shared with the Chord Lab image so both downloads use one v4 look.
+// Shared with the chord shapes image so both downloads use one v4 look.
 export {
   BRAND_FONT,
   DISPLAY_FONT,

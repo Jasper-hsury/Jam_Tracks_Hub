@@ -6,7 +6,7 @@ import assetVersions from "./tools/scripts/asset-versions.js";
 import { coverThumbnails } from "./tools/scripts/cover-thumbnails.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const viteOwnedHtml = new Set(["/", "/index.html", "/404.html", "/legal.html", "/privacy-policy.html", "/service-waking.html", "/feedback.html", "/tracks", "/tracks.html", "/fretboard-trainer", "/fretboard-trainer.html", "/chord-progressions", "/chord-progressions.html", "/scale", "/scale.html", "/chord-dictionary", "/chord-dictionary.html", "/chord-lab", "/chord-lab.html", "/progression-writer", "/progression-writer.html", "/key-finder", "/key-finder.html", "/song-workspace", "/song-workspace.html"]);
+const viteOwnedHtml = new Set(["/", "/index.html", "/404.html", "/legal.html", "/privacy-policy.html", "/service-waking.html", "/feedback.html", "/tracks", "/tracks.html", "/fretboard-trainer", "/fretboard-trainer.html", "/chord-progressions", "/chord-progressions.html", "/scale", "/scale.html", "/chord-dictionary", "/chord-dictionary.html", "/progression-writer", "/progression-writer.html", "/key-finder", "/key-finder.html", "/song-workspace", "/song-workspace.html"]);
 const legacyHtmlAssets = [
   "assets/images/icon.png",
   "assets/vendor/gsap/gsap.min.js",
@@ -94,7 +94,6 @@ export default defineConfig({
         "chord-progressions": resolve(root, "chord-progressions.html"),
         "scale-explorer": resolve(root, "scale.html"),
         "chord-dictionary": resolve(root, "chord-dictionary.html"),
-        "chord-lab": resolve(root, "chord-lab.html"),
         "progression-writer": resolve(root, "progression-writer.html"),
         "key-finder": resolve(root, "key-finder.html"),
         "song-workspace": resolve(root, "song-workspace.html"),

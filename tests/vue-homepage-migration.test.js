@@ -243,7 +243,6 @@ test("surfaces Song Workspace through the hero and four purpose-led workflow gro
     "key-finder.html",
     "scale.html",
     "chord-dictionary.html",
-    "chord-lab.html",
     "chord-progressions.html",
     "song-workspace.html"
   ].forEach(href => assert.ok(view.includes(`href: "${href}"`), href));
@@ -273,9 +272,8 @@ test("surfaces Song Workspace through the hero and four purpose-led workflow gro
     zh.home.workflow.fretboard,
     zh.home.workflow.key
   ], ["演奏", "和弦", "指板", "調性"]);
-  assert.equal(en.home.tools.chordLab, "Chord Lab");
-  assert.equal(zh.home.tools.chordLab, "和弦實驗室");
-  assert.ok(en.home.extra.chordLab && zh.home.extra.chordLab);
+  assert.match(en.home.extra["04"], /five best shapes/);
+  assert.match(zh.home.extra["04"], /五個指型/);
   assert.equal(en.home.workflow.songWorkspace.description, "Build chord-and-lyric sheets, transpose songs, and find a comfortable capo position. Your songs stay in this browser.");
   assert.equal(zh.home.workflow.songWorkspace.description, "建立和弦歌詞譜、移調並尋找適合的 Capo 位置。歌曲只會保存在這個瀏覽器中。");
 });

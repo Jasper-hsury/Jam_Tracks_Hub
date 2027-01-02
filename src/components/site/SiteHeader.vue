@@ -23,7 +23,6 @@ const navItems = [
     fallback: "Chords",
     items: [
       { href: "/chord-dictionary.html", page: "chord-dictionary", key: "nav.chordDictionary", fallback: "Chord Dictionary" },
-      { href: "/chord-lab.html", page: "chord-lab", key: "nav.chordLab", fallback: "Chord Lab" },
       { href: "/chord-progressions.html", page: "chord-progressions", key: "nav.chordProgressions", fallback: "Chord Progressions" }
     ]
   },

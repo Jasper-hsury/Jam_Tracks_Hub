@@ -1772,7 +1772,7 @@ html[data-theme] main.v3-tool-page .dictionary-search {
 
 /* Keep a result clear of the floating header when the page scrolls to it. The
    extra room covers sections that slide up about 30px as they appear. */
-html[data-theme] main.v3-tool-page :is(.dictionary-detail, .dictionary-shape-grid, #chordLabResultTitle) {
+html[data-theme] main.v3-tool-page :is(.dictionary-detail, .dictionary-shape-grid) {
     scroll-margin-top: 120px;
 }
 

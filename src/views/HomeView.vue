@@ -34,8 +34,7 @@ const workflowGroups = [
     side: "a",
     tools: [
       { href: "chord-dictionary.html", title: "dictionary", copy: "04", no: "A3" },
-      { href: "chord-lab.html", title: "chordLab", copy: "chordLab", no: "A4" },
-      { href: "chord-progressions.html", title: "progressions", copy: "10", no: "A5" }
+      { href: "chord-progressions.html", title: "progressions", copy: "10", no: "A4" }
     ]
   },
   {

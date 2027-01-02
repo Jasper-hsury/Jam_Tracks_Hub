@@ -68,17 +68,11 @@ Last updated: Jul 26, 2026, 10:15 AM
 ### Chord Dictionary
 
 <p align="center">
-  <img src="../assets/readme/screenshots-v4-1-2/chord-dictionary-light.jpg" alt="Chord Dictionary with C major selected" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/chord-dictionary-light.jpg" alt="Chord Dictionary with Cmaj7 selected" width="100%" />
 </p>
 
 <p align="center">
-  <img src="../assets/readme/screenshots-v4-1-2/chord-dictionary-shapes-light.jpg" alt="Chord Dictionary guitar shapes with position, root-string and string-set filters" width="100%" />
-</p>
-
-### Chord Lab
-
-<p align="center">
-  <img src="../assets/readme/screenshots-v4-1-2/chord-lab-light.jpg" alt="Chord Lab results for Gmaj7add13 with the five best guitar shapes" width="100%" />
+  <img src="../assets/readme/screenshots-v4-1-2/chord-dictionary-shapes-light.jpg" alt="The five best Cmaj7 guitar shapes with inversions, filters and simpler chords" width="100%" />
 </p>
 
 ### Scale Explorer

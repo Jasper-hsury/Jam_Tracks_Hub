@@ -8,7 +8,7 @@ const dist = path.join(root, "dist");
 const maxWorkerAssetBytes = 24 * 1024 * 1024;
 const renderAssetBaseUrl = "https://api.jamtrackshub.com";
 const copiedDirectories = ["assets", "data", "downloads", "locales", "scripts", "slides", "styles"];
-const viteOwnedRootHtml = new Set(["index.html", "404.html", "legal.html", "privacy-policy.html", "service-waking.html", "feedback.html", "tracks.html", "fretboard-trainer.html", "chord-progressions.html", "scale.html", "chord-dictionary.html", "chord-lab.html", "progression-writer.html", "key-finder.html", "song-workspace.html"]);
+const viteOwnedRootHtml = new Set(["index.html", "404.html", "legal.html", "privacy-policy.html", "service-waking.html", "feedback.html", "tracks.html", "fretboard-trainer.html", "chord-progressions.html", "scale.html", "chord-dictionary.html", "progression-writer.html", "key-finder.html", "song-workspace.html"]);
 const removedLegacyResources = [
   "scripts/home.js",
   "scripts/tracks.js",
@@ -19,7 +19,6 @@ const removedLegacyResources = [
 ];
 const PAGES_STYLESHEET = versionedAsset("styles/pages.css");
 const V4_STYLESHEET = versionedAsset("styles/v4.css");
-const CHORD_LAB_STYLESHEET = versionedAsset("styles/chord-lab.css");
 const workerConfig = JSON.parse(fs.readFileSync(path.join(root, "wrangler.jsonc"), "utf8"));
 
 function fail(message) {
@@ -492,7 +491,7 @@ const migratedChordDictionary = fs.readFileSync(path.join(dist, "chord-dictionar
 if (!/<link rel="canonical" href="https:\/\/jamtrackshub\.com\/chord-dictionary">/.test(migratedChordDictionary)) {
   fail("Chord Dictionary canonical metadata differs");
 }
-if (!/<meta name="description" content="Search guitar chords by symbol, formula, notes, and playable voicings with shape filters\.">/.test(migratedChordDictionary)) {
+if (!/<meta name="description" content="Type or pick any guitar chord, from Cmaj7 to D\/F# and G7alt, and see its notes, best shapes, inversions and simpler options\.">/.test(migratedChordDictionary)) {
   fail("Chord Dictionary description metadata differs");
 }
 if (!/<div id="vue-chord-dictionary-root"><\/div>/.test(migratedChordDictionary)) {
@@ -530,30 +529,6 @@ if (/assets\/vue\/chord-dictionary-[^"]+\.css/.test(migratedChordDictionary)) {
 if (/scripts\/(?:site|i18n|chord-dictionary)\.js/.test(migratedChordDictionary)) {
   fail("Chord Dictionary still loads a legacy page runtime");
 }
-
-const chordLabHtml = fs.readFileSync(path.join(dist, "chord-lab.html"), "utf8");
-if (!/<link rel="canonical" href="https:\/\/jamtrackshub\.com\/chord-lab">/.test(chordLabHtml)) {
-  fail("Chord Lab canonical metadata differs");
-}
-if (!/<div id="vue-chord-lab-root"><\/div>/.test(chordLabHtml)) {
-  fail("Chord Lab Vue mount target is missing");
-}
-if (!/<script type="module" crossorigin src="\/assets\/vue\/chord-lab-[^"]+\.js"><\/script>/.test(chordLabHtml)) {
-  fail("Chord Lab compiled Vue entry is missing");
-}
-if (/src\/entries\/chord-lab\.js/.test(chordLabHtml)) {
-  fail("Chord Lab source entry leaked into production HTML");
-}
-[
-  V4_STYLESHEET,
-  versionedAsset("styles/tool-pages.css"),
-  versionedAsset("styles/chord-dictionary.css"),
-  CHORD_LAB_STYLESHEET,
-  versionedAsset("scripts/site-animations.js")
-].forEach(function(asset) {
-  if (!chordLabHtml.includes(asset)) fail(`Chord Lab legacy asset path differs: ${asset}`);
-});
-if (!fs.existsSync(path.join(dist, "styles/chord-lab.css"))) fail("Chord Lab stylesheet is missing from dist");
 
 const migratedProgressionWriter = fs.readFileSync(path.join(dist, "progression-writer.html"), "utf8");
 if (!/<link rel="canonical" href="https:\/\/jamtrackshub\.com\/progression-writer">/.test(migratedProgressionWriter)) {
@@ -717,6 +692,15 @@ const distHeaders = path.join(dist, "_headers");
 if (!fs.existsSync(distHeaders)) fail("missing _headers");
 if (!read(sourceHeaders).equals(read(distHeaders))) fail("_headers differs from source");
 
+// Old Chord Lab links move to the Chord Dictionary. A page left at the old address
+// would compete with it in search results.
+const distRedirects = path.join(dist, "_redirects");
+if (!fs.existsSync(distRedirects)) fail("missing _redirects");
+if (!read(path.join(root, "_redirects")).equals(read(distRedirects))) fail("_redirects differs from source");
+["chord-lab.html", `${CHINESE_PREFIX}/chord-lab.html`].forEach(function(page) {
+  if (fs.existsSync(path.join(dist, page))) fail(`${page} was replaced by the Chord Dictionary`);
+});
+
 copiedDirectories.forEach(function(relativeDirectory) {
   const sourceDirectory = path.join(root, relativeDirectory);
   listFiles(sourceDirectory).forEach(function(source) {
@@ -860,12 +844,6 @@ if (!fs.readFileSync(migratedChordDictionaryBundle, "utf8").includes("vue-chord-
   fail("compiled Vue Chord Dictionary mount marker is missing");
 }
 
-const chordLabBundle = vueJavaScript.find(filePath => path.basename(filePath).startsWith("chord-lab-"));
-if (!chordLabBundle) fail("missing compiled Vue Chord Lab entry");
-if (!fs.readFileSync(chordLabBundle, "utf8").includes("vue-chord-lab-root")) {
-  fail("compiled Vue Chord Lab mount marker is missing");
-}
-
 const migratedProgressionWriterBundle = vueJavaScript.find(filePath => path.basename(filePath).startsWith("progression-writer-"));
 if (!migratedProgressionWriterBundle) fail("missing compiled Vue Progression Writer entry");
 if (!fs.readFileSync(migratedProgressionWriterBundle, "utf8").includes("vue-progression-writer-root")) {
@@ -939,9 +917,6 @@ rootHtml.forEach(function(relativePath) {
   }
   if (relativePath !== "chord-dictionary.html" && /assets\/vue\/chord-dictionary-|src\/entries\/chord-dictionary\.js/i.test(html)) {
     fail(`unmigrated production HTML references the Vue Chord Dictionary entry: ${relativePath}`);
-  }
-  if (relativePath !== "chord-lab.html" && /assets\/vue\/chord-lab-|src\/entries\/chord-lab\.js/i.test(html)) {
-    fail(`unmigrated production HTML references the Vue Chord Lab entry: ${relativePath}`);
   }
   if (relativePath !== "progression-writer.html" && /assets\/vue\/progression-writer-|src\/entries\/progression-writer\.js/i.test(html)) {
     fail(`unmigrated production HTML references the Vue Progression Writer entry: ${relativePath}`);

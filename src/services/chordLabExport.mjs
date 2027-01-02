@@ -23,7 +23,7 @@ import {
 } from "./progressionWriterExport.mjs";
 
 const DEFAULT_TEXT = Object.freeze({
-  tool: "Chord Lab",
+  tool: "Chord Dictionary",
   standardTuning: "Standard tuning: E A D G B E",
   shapes: "Recommended shapes",
   rootless: "Rootless",
@@ -164,7 +164,7 @@ export function chordLabFilename(symbol) {
   const readable = String(symbol || "chord")
     .replace(/#/g, "sharp")
     .replace(/\//g, "-over-");
-  return `${fileSafeName(readable)}-chord-lab`;
+  return `${fileSafeName(readable)}-chord-shapes`;
 }
 
 export async function exportChordLabImage(data, { theme = "default", imageText = {}, ...options } = {}) {

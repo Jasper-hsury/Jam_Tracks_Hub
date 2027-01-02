@@ -13,7 +13,7 @@ const en = JSON.parse(read("locales/en/common.json"));
 const zh = JSON.parse(read("locales/zh-TW/common.json"));
 
 test("every page loads the v4 stylesheet last, and the build adds its content key", () => {
-  assert.equal(pages.length, 15);
+  assert.equal(pages.length, 14);
   pages.forEach(page => {
     const links = read(page).match(/<link rel="stylesheet" href="\/?styles\/[^"]+"\s*\/?>/g);
     assert.match(links.at(-1), /href="\/?styles\/v4\.css"/, page);
@@ -23,7 +23,7 @@ test("every page loads the v4 stylesheet last, and the build adds its content ke
   assert.match(config, /plugins: \[versionHashedAssets\(\), \.\.\.preserveLegacyHtmlAssets\(\), coverThumbnails\(root\), vue\(\)\]/);
   const verifier = read("tools/scripts/verify-cloudflare-build.js");
   assert.match(verifier, /const V4_STYLESHEET = versionedAsset\("styles\/v4\.css"\);/);
-  assert.equal(verifier.split("  V4_STYLESHEET,").length - 1, 15);
+  assert.equal(verifier.split("  V4_STYLESHEET,").length - 1, 14);
   assert.match(versionedAsset("styles/v4.css"), /^styles\/v4\.css\?v=[0-9a-f]{10}$/);
 });
 

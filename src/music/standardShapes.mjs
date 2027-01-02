@@ -1,4 +1,4 @@
-// Grips guitarists learn first. Chord Lab ranks them ahead of other shapes,
+// Grips guitarists learn first. The Chord Dictionary ranks them ahead of other shapes,
 // because a score for stretch and fingers cannot know which grip is customary.
 // Strings run low E to high e; x is muted.
 

@@ -42,7 +42,7 @@ Last updated: Jan 2, 2027, 10:41 AM
 | Goal | Start here | What you can do |
 | --- | --- | --- |
 | Play | [Backing Tracks](https://jamtrackshub.com/tracks.html) · [Song Workspace](https://jamtrackshub.com/song-workspace.html) | Filter tracks by relative-key groups, sort newest/oldest, follow available YouTube links and download practice slides; arrange chord-and-lyric charts, transpose, choose capo positions, and use Read or Performance Mode. |
-| Chords | [Chord Dictionary](https://jamtrackshub.com/chord-dictionary.html) · [Chord Lab](https://jamtrackshub.com/chord-lab.html) · [Chord Progressions](https://jamtrackshub.com/chord-progressions.html) · [Progression Writer](https://jamtrackshub.com/progression-writer.html) | Compare guitar chord voicings, work out shapes for any chord symbol, explore common progressions, write your own, save/load and duplicate them locally, and export JSON or chord diagrams. |
+| Chords | [Chord Dictionary](https://jamtrackshub.com/chord-dictionary.html) · [Chord Progressions](https://jamtrackshub.com/chord-progressions.html) · [Progression Writer](https://jamtrackshub.com/progression-writer.html) | Find the best guitar shapes for any chord symbol, explore common progressions, write your own, save/load and duplicate them locally, and export JSON or chord diagrams. |
 | Fretboard & key | [Scale Explorer](https://jamtrackshub.com/scale.html) · [Fretboard Trainer](https://jamtrackshub.com/fretboard-trainer.html) · [Key Finder](https://jamtrackshub.com/key-finder.html) | Map scales on a fretboard, learn note positions, and estimate a song's tonal center. |
 
 ## Product Showcase
@@ -65,18 +65,14 @@ Last updated: Jan 2, 2027, 10:41 AM
 
 ### Chord Dictionary
 
-[Open Chord Dictionary](https://jamtrackshub.com/chord-dictionary.html) — Choose a root and chord type to compare its formula, notes, and guitar shapes, with filters for fret position and string sets. The preview shows C major.
+[Open Chord Dictionary](https://jamtrackshub.com/chord-dictionary.html) — Type any chord symbol, such as Gmaj7add13, D/F#, E7b9b13 or G7alt, or pick a root and chord type. The page shows the chord's notes and its five best guitar shapes, then every other playable shape, with buttons for inversions, filters for fret position and lowest string, playback, and a PNG download. Rootless funk and jazz grips are marked, and "Too hard to play?" suggests simpler chords. The preview shows Cmaj7.
 
 <p align="center">
-  <img src="assets/readme/screenshots-v4-1-2/chord-dictionary-light.jpg" alt="Chord Dictionary with root and chord-type controls and the selected C major formula and notes" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/chord-dictionary-light.jpg" alt="Chord Dictionary with the chord name field, root and chord-type buttons, and the notes of Cmaj7" width="100%" />
 </p>
 
-### Chord Lab
-
-[Open Chord Lab](https://jamtrackshub.com/chord-lab.html) — Type any chord symbol, such as Gmaj7add13, D/F#, E7b9b13 or G7alt, and get the five best guitar shapes with near-fret and root filters, every other playable shape, playback and a PNG download. Rootless funk and jazz grips are included and marked, and "Too hard to play?" suggests the same chord with fewer notes, a close relative, or an easier chord with a different color.
-
 <p align="center">
-  <img src="assets/readme/screenshots-v4-1-2/chord-lab-light.jpg" alt="Chord Lab results for Gmaj7add13 with near-fret and root filters and the five best guitar shapes, including a rootless funk and jazz grip" width="100%" />
+  <img src="assets/readme/screenshots-v4-1-2/chord-dictionary-shapes-light.jpg" alt="The five best guitar shapes for Cmaj7 with inversion buttons, filters, and simpler chords" width="100%" />
 </p>
 
 ### Key Finder

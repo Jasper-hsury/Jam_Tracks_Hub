@@ -158,8 +158,6 @@ test("suggests close chords for text it cannot read", async () => {
     assert.deepEqual(suggestChords(text), expected, text);
     suggestChords(text).forEach(symbol => assert.ok(m.parseLabChord(symbol).ok, symbol));
   });
-  assert.equal(m.initialLabChord("?chord=Cmja7"), "Cmja7", "a bad link is shown as typed, not swapped for another chord");
-  assert.equal(m.initialLabChord(""), "Gmaj7add13");
 });
 
 test("a chord too big for one hand gets shapes that say what they leave out", async () => {
@@ -196,7 +194,10 @@ test("text it cannot read still leads to the closest chord", async () => {
 
 test("every generated shape is playable and contains the chord's required tones", async () => {
   const m = await lab();
-  m.LAB_EXAMPLES.flatMap(group => group.examples).forEach(symbol => {
+  [
+    "Cmaj7", "Dm7", "Gadd9", "Gmaj7add13", "Dsus2", "A7sus4", "Am11", "F13", "Cmaj7#11", "E7b9b13", "D/F#", "C/E",
+    "C7omit5", "G7(omit3)", "G7alt", "Am6", "C6/9", "Am(maj7)", "Bm7b5", "Caug"
+  ].forEach(symbol => {
     const chord = chordOf(m, symbol);
     const voicings = m.generateLabVoicings(chord);
     assert.ok(voicings.length >= 5, `${symbol} has ${voicings.length} shapes`);
@@ -341,40 +342,15 @@ test("the image export draws the chord, five cards and an ASCII file name", asyn
   assert.equal((svg.match(/>#\d</g) || []).length, 5);
   assert.match(svg, />Rootless</);
   assert.match(svg, /fill="#ece7de"/);
-  assert.equal(chordLabFilename("D/F#"), "d-over-fsharp-chord-lab");
+  assert.equal(chordLabFilename("D/F#"), "d-over-fsharp-chord-shapes");
 });
 
-test("registers Chord Lab as its own Vue page in the Tools menu", () => {
-  const html = read("chord-lab.html");
-  assert.match(html, /<link rel="canonical" href="https:\/\/jamtrackshub\.com\/chord-lab">/);
-  assert.match(html, /data-i18n-title="titles\.chordLab" data-vue-page="chord-lab"/);
-  assert.match(html, /<div id="vue-chord-lab-root"><\/div>/);
-  assert.match(html, /<script type="module" src="\/src\/entries\/chord-lab\.js"><\/script>/);
-  assert.match(html, /styles\/chord-lab\.css">\s*<link rel="stylesheet" href="styles\/tool-pages\.css/);
-  assert.match(read("src/entries/chord-lab.js"), /activePage: "chord-lab"/);
-  const config = read("vite.config.mjs");
-  assert.match(config, /"chord-lab": resolve\(root, "chord-lab\.html"\)/);
-  assert.match(config, /"\/chord-lab", "\/chord-lab\.html"/);
-  assert.ok(require("../tools/scripts/asset-versions.js").HASHED_ASSETS.includes("styles/chord-lab.css"));
-  assert.match(read("tools/scripts/build-cloudflare.js"), /"chord-lab\.html",/);
-  assert.match(read("tools/scripts/verify-cloudflare-build.js"), /Chord Lab compiled Vue entry is missing/);
-  const header = read("src/components/site/SiteHeader.vue");
-  assert.match(header, /href: "\/chord-lab\.html", page: "chord-lab", key: "nav\.chordLab"/);
-  assert.match(header, /"nav\.chordDictionary"[^\n]*\n[^\n]*"nav\.chordLab"/, "Chord Lab sits right after Chord Dictionary");
-});
-
-test("Chord Lab copy exists in both languages with the same keys", () => {
-  const en = JSON.parse(read("locales/en/common.json"));
-  const zh = JSON.parse(read("locales/zh-TW/common.json"));
-  const keys = value => Object.entries(value).flatMap(([key, child]) => typeof child === "object" ? keys(child).map(sub => `${key}.${sub}`) : [key]).sort();
-  assert.deepEqual(keys(en.pages.chordLab), keys(zh.pages.chordLab));
-  assert.equal(zh.pages.chordLab.simplifyButton, "覺得太難按嗎？推薦稍微簡化的和弦。");
-  assert.match(zh.pages.chordLab.rootlessNote, /Funk 和爵士很常用/);
-  assert.match(zh.pages.chordLab.rootlessNote, /目前網站其他工具的指型都含根音/);
-  assert.equal(en.nav.chordLab, "Chord Lab");
-  assert.equal(zh.nav.chordLab, "和弦實驗室");
-  const view = read("src/views/ChordLabView.vue");
-  const used = [...view.matchAll(/messages\.value\.(\w+)/g)].map(match => match[1]);
-  used.forEach(key => assert.ok(key in en.pages.chordLab, `missing ${key}`));
-  assert.doesNotMatch(view, /v-html|innerHTML/);
+test("the old Chord Lab address opens the Chord Dictionary in both languages", () => {
+  const rules = read("_redirects").split("\n").filter(line => line && !line.startsWith("#"));
+  assert.deepEqual(rules, ["", "/zh-TW"].flatMap(prefix => ["", ".html"].map(end =>
+    `${prefix}/chord-lab${end} ${prefix}/chord-dictionary 301`)));
+  assert.match(read("tools/scripts/build-cloudflare.js"), /"_redirects",/);
+  assert.equal(fs.existsSync(path.join(root, "chord-lab.html")), false);
+  ["sitemap.xml", "README.md", "docs/README.md", "src/components/site/SiteHeader.vue", "src/views/HomeView.vue", "vite.config.mjs", "tools/scripts/chinese-pages.js"]
+    .forEach(file => assert.doesNotMatch(read(file), /chord-lab/i, file));
 });

@@ -10,9 +10,9 @@ const css = read("styles/pages.css");
 
 test("workflows read as a two-sided tracklist numbered A1 to B3 in header order", () => {
   const numbers = [...view.matchAll(/no: "([AB]\d)"/g)].map(match => match[1]);
-  assert.deepEqual(numbers, ["A1", "A2", "A3", "A4", "A5", "B1", "B2", "B3"]);
+  assert.deepEqual(numbers, ["A1", "A2", "A3", "A4", "B1", "B2", "B3"]);
   const hrefs = [...view.matchAll(/\{ href: "([^"]+)", title:/g)].map(match => match[1]);
-  assert.deepEqual(hrefs, ["tracks.html", "song-workspace.html", "chord-dictionary.html", "chord-lab.html", "chord-progressions.html", "scale.html", "fretboard-trainer.html", "key-finder.html"]);
+  assert.deepEqual(hrefs, ["tracks.html", "song-workspace.html", "chord-dictionary.html", "chord-progressions.html", "scale.html", "fretboard-trainer.html", "key-finder.html"]);
   assert.match(view, /id: "play",\s*side: "a",\s*sideStart: true/);
   assert.match(view, /id: "chords",\s*side: "a",/);
   assert.match(view, /id: "fretboard",\s*side: "b",\s*sideStart: true/);
