@@ -1067,6 +1067,32 @@ html[data-theme] main.v3-tool-page .progression-numeral-token {
     color: var(--accent);
 }
 
+html[data-theme] main.v3-tool-page .progression-description {
+    /* Phones reorder the lines above it. */
+    order: 9;
+    max-width: 62ch;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+html[data-theme] main.v3-tool-page .progression-key-notes {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    color: inherit;
+}
+
+html[data-theme] main.v3-tool-page .progression-key-notes span {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+html[data-theme] main.v3-tool-page .progression-key-notes strong {
+    font-size: 18px;
+}
+
 /* Case carries meaning in Roman numerals: vi is minor, VI is major. */
 html[data-theme] main.v3-tool-page .progression-numerals {
     text-transform: none;

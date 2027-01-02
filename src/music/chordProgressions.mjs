@@ -61,7 +61,32 @@ export const PROGRESSION_COPY_TRANSLATION_KEYS = Object.freeze({
   "A direct four-chord loop for modern songs and big choruses.": "progression.extra.14",
   "Starts on the relative minor for a more wistful version of the pop loop.": "progression.extra.15",
   "Classic circular movement for ballads, oldies, and gentle songwriting.": "progression.extra.16",
-  "Twelve-bar form with the turnaround on the last bar.": "progression.extra.17"
+  "Twelve-bar form with the turnaround on the last bar.": "progression.extra.17",
+  "12 Bar Blues": "progression.extra.18",
+  "Jazz / Pop Turnaround": "progression.extra.19",
+  "Neo Soul / Jazz": "progression.extra.20",
+  "Emotional / Pop Rock": "progression.extra.21",
+  "Rock / Dramatic": "progression.extra.22",
+  "Dark Pop / Cinematic": "progression.extra.23",
+  "Natural Minor / Traditional": "progression.extra.24",
+  "Minor 12 Bar Blues": "progression.extra.25",
+  "Minor Jazz Turnaround": "progression.extra.26",
+  "Neo Soul / Jazz Minor": "progression.extra.27",
+  "Harmonic Minor Flavor": "progression.extra.28",
+  "The plain-language foundation for folk, rock, country, and simple melodies.": "progression.extra.29",
+  "The core jazz cadence. Aim melodic lines toward the third and seventh of each chord.": "progression.extra.30",
+  "A warm loop that can sound old-school, jazz-pop, or city-pop.": "progression.extra.31",
+  "A smooth chain of diatonic movement that works well with seventh chords.": "progression.extra.32",
+  "Starts away from home, then gradually pulls the harmony back to I.": "progression.extra.33",
+  "A strong minor-key loop for emotional rock, pop, and cinematic writing.": "progression.extra.34",
+  "A descending minor color with a lift back into the loop.": "progression.extra.35",
+  "Keeps the home chord dark, then opens up through the relative major area.": "progression.extra.36",
+  "A plain natural-minor movement with no raised leading tone.": "progression.extra.37",
+  "Minor blues form with a dominant V turnaround for stronger pull.": "progression.extra.38",
+  "The minor-key version of ii - V - I, with a half-diminished ii chord.": "progression.extra.39",
+  "A compact minor loop that moves from stable minor color into dominant tension.": "progression.extra.40",
+  "A longer minor path with a clear jazz cadence at the end.": "progression.extra.41",
+  "The major V adds a raised leading tone and a stronger pull back to i.": "progression.extra.42"
 });
 
 const voicingCache = new Map();

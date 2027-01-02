@@ -37,6 +37,11 @@ function translateCopy(value) {
   return segment && copyMessages.value[segment] ? copyMessages.value[segment] : value;
 }
 
+function keyText({ key }) {
+  const [tonic, mode] = key.split(" ");
+  return format(mode === "minor" ? messages.value.minorKey : messages.value.majorKey, { tonic });
+}
+
 function setMode(mode) {
   if (state.mode.value === mode) return;
   state.setMode(mode);
@@ -113,7 +118,7 @@ watch(language, () => {
             :key="button.definition.majorKey"
             class="key-button"
             type="button"
-            :aria-label="`${button.key} progressions`"
+            :aria-label="format(messages.progressionsFor, { key: keyText(button) })"
             :aria-pressed="String(state.selectedDefinition.value === button.definition)"
             @click="chooseKey(button.definition)"
           >{{ button.label }}</button>
@@ -122,15 +127,19 @@ watch(language, () => {
 
       <div class="key-result" id="keyResult">
         <template v-if="!state.selectedKey.value">
-          <h3>{{ modePrompt ? format(messages.selectMajorKey, { mode: state.mode.value }) : messages.selectKey }}</h3>
+          <h3>{{ modePrompt ? (state.mode.value === 'minor' ? messages.selectMinorKey : messages.selectMajorKey) : messages.selectKey }}</h3>
           <p>{{ modePrompt ? messages.selectTonicCopy : messages.selectKeyCopy }}</p>
         </template>
         <template v-else>
           <div class="selected-key-heading progression-selected-heading">
             <div>
               <span class="result-kicker">{{ messages.selectedKey }}</span>
-              <h3>{{ state.selectedKey.value.key }}</h3>
+              <h3>{{ keyText(state.selectedKey.value) }}</h3>
             </div>
+            <p class="progression-key-notes">
+              <span>{{ format(messages.notesInKey, { key: keyText(state.selectedKey.value) }) }}</span>
+              <strong>{{ state.selectedKey.value.notes.join(" · ") }}</strong>
+            </p>
           </div>
           <section class="progression-section progression-library-section">
             <div class="progression-toolbar progression-toolbar-simple">

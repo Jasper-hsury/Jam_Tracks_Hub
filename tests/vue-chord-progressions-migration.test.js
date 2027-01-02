@@ -155,6 +155,23 @@ test("every name of a key opens that key", async () => {
   }));
 });
 
+test("every progression text and key name follows the page language", async () => {
+  const { MAJOR_PROGRESSIONS, MINOR_PROGRESSIONS, PROGRESSION_COPY_TRANSLATION_KEYS } = await domain();
+  const [english, chinese] = ["en", "zh-TW"].map(locale => JSON.parse(read(`locales/${locale}/common.json`)));
+  [...MAJOR_PROGRESSIONS, ...MINOR_PROGRESSIONS].forEach(({ style, category, description }) => [style, category, description].forEach(text => {
+    const key = PROGRESSION_COPY_TRANSLATION_KEYS[text]?.split(".").at(-1);
+    assert.equal(english.progression.extra[key], text);
+    assert.match(chinese.progression.extra[key], /[\u4e00-\u9fff]/, text);
+  }));
+  ["selectMajorKey", "selectMinorKey", "majorKey", "minorKey"].forEach(key =>
+    assert.match(chinese.pages.chordProgressions[key], /大調|小調/, key));
+  const view = read("src/views/ChordProgressionsView.vue");
+  const library = read("src/components/chords/ProgressionLibrary.vue");
+  assert.match(view, /class="progression-key-notes"/);
+  assert.doesNotMatch(view, /\} progressions`/);
+  assert.equal((library.match(/translateCopy\(progression\.description\)/g) || []).length, 2);
+});
+
 test("preserves URL query initialization without introducing router state", async () => {
   const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
 

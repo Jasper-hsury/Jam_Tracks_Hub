@@ -47,7 +47,7 @@ function openDictionaryLabel(chord) {
 }
 
 function barsLabel(group) {
-  return format(props.messages.bars, group);
+  return format(group.start === group.end ? props.messages.bar : props.messages.bars, group);
 }
 
 function shapeLabel(group) {
@@ -94,6 +94,7 @@ function shapeLabel(group) {
                   <span class="progression-group-label">{{ barsLabel(group) }}</span>
                   <span v-if="groupIndex === progression.groups.length - 1" class="progression-style-name">{{ translateCopy(progression.style) }}</span>
                 </p>
+                <p v-if="groupIndex === progression.groups.length - 1" class="progression-description">{{ translateCopy(progression.description) }}</p>
               </div>
             </div>
             <div class="progression-voicing-stack">
@@ -123,6 +124,7 @@ function shapeLabel(group) {
                 <span v-for="(chord, index) in progression.groups[0].chords" :key="index" class="progression-chord-token">{{ chord }}</span>
               </span>
               <p class="progression-style" :class="`progression-count-${progression.groups[0].chords.length}`">{{ translateCopy(progression.style) }}</p>
+              <p class="progression-description">{{ translateCopy(progression.description) }}</p>
             </div>
             <div class="progression-chord-voicings">
               <ChordShapeCard
