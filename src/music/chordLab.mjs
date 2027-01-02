@@ -114,12 +114,16 @@ function parseQuality(text) {
     else spec.alterations.push(degree);
   };
 
-  rest = rest.replace(/^M(?=\d)/, "maj").replace(/^M$/, "");
-  rest = rest.toLowerCase().replace(/[(),]/g, "").replace(/6\/9/g, "69")
+  // A capital M before or after a number is "maj" anywhere (CaugM7, C7M).
+  rest = rest.replace(/^M(?=\d)|(?<![A-Z])M(?=7|9|11|13)/g, "maj").replace(/7M(?![A-Za-z])/, "maj7").replace(/^M$/, "");
+  rest = rest.toLowerCase().replace(/(omit|no)([35])[,/]?([35])/g, "$1$2$1$3")
+    .replace(/[(),[\]{}]/g, "").replace(/6\/9/g, "69")
+    .replace(/half-?dim(?:inished)?7?/, "m7b5").replace(/diminished/g, "dim").replace(/augmented/g, "aug")
+    .replace(/suspended/g, "sus").replace(/added/g, "add").replace(/flat/g, "b").replace(/sharp/g, "#")
     .replace(/major/g, "maj").replace(/minor/g, "m")
     .replace(/^dom(?:inant)?(?=\d)/, "")
     // In C7/9 the slash stacks a tension; it does not name a bass note.
-    .replace(/(\d)\/(?=[b#]?(?:5|9|11|13))/g, "$1")
+    .replace(/(\d|sus)\/(?=[b#]?(?:5|9|11|13))/g, "$1")
     .replace(/sus(?:2\/?4|4\/?2|2sus4|4sus2)/, "sus24");
 
   if (take(/^(?:mmaj|minmaj|m\/maj|-maj|mma|mm(?=7|9|11|13))/)) {
@@ -164,9 +168,15 @@ function parseQuality(text) {
     if ((match = take(/^sus(24|2|4)?/))) {
       const degree = match[1] || "4";
       spec.sus = spec.sus && spec.sus !== degree ? "24" : degree;
-    } else if ((match = take(/^add(b|#)?(2|4|6|9|11|13)/))) {
+    } else if ((match = take(/^add(b|#)?(2|4|6|9|11|13)/)) || (match = take(/^add(b)?(3)/))) {
       spec.adds.push(`${match[1] || ""}${match[2]}`);
-    } else if ((match = take(/^(?:omit|no)(3|5)/))) {
+    } else if ((match = take(/^add(b|#)5/))) {
+      spec.alterations.push(`${match[1]}5`);
+    } else if (take(/^addb7/)) {
+      spec.seventh = "b7";
+    } else if (take(/^add(?=maj7)/)) {
+      // "addmaj7" adds the seventh that the next round reads.
+    } else if ((match = take(/^(?:omit|no)(3|5|7|9|11|13)/))) {
       spec.omits.push(match[1]);
     } else if (take(/^alt(?:ered)?/)) {
       spec.alt = true;
@@ -175,10 +185,15 @@ function parseQuality(text) {
       const accidental = match[1] === "+" ? "#" : match[1] === "-" ? "b" : match[1];
       if (match[2] === "5") addFifth(`${accidental}5`);
       else spec.alterations.push(`${accidental}${match[2]}`);
+    } else if ((match = take(/^(b2|#2|#4)/))) {
+      spec.alterations.push({ b2: "b9", "#2": "#9", "#4": "#11" }[match[1]]);
+    } else if (take(/^b6/)) {
+      spec.adds.push("b6");
     } else if (take(/^\+/)) {
       addFifth("#5");
-    } else if ((match = take(/^(?:maj|ma)7/))) {
+    } else if ((match = take(/^(?:maj|ma)(7|9|11|13)/))) {
       spec.seventh = "7";
+      if (match[1] !== "7") spec.top = match[1];
     } else if ((match = take(/^(13|11|9|7|6)/))) {
       if (match[1] === "7") {
         if (!spec.seventh) spec.seventh = spec.diminished ? "bb7" : "b7";
@@ -231,12 +246,13 @@ function buildTones(spec) {
     addTone(tones, { degree: "11", role: "tension", required: spec.top === "11" });
   }
   if (spec.top === "13" && natural("13")) addTone(tones, { degree: "13", role: "tension", required: true });
-  spec.adds.forEach(degree => addTone(tones, { degree, role: degree === "6" ? "sixth" : "tension", required: true }));
+  spec.adds.forEach(degree => addTone(tones, { degree, role: { 6: "sixth", 3: "third", b3: "third" }[degree] || "tension", required: true }));
   spec.alterations.forEach(degree => addTone(tones, { degree, role: degree.endsWith("5") ? "fifth" : "tension", required: true }));
   if (spec.alt) {
     ["b9", "#9", "b5", "#5"].forEach(degree => addTone(tones, { degree, role: degree.endsWith("5") ? "fifth" : "tension", required: false, group: "alt" }));
   }
-  return tones;
+  // C13no11, C9omit7: leave out the plain tone of that number.
+  return tones.filter(tone => tone.role === "seventh" ? !spec.omits.includes("7") : !(tone.role === "tension" && spec.omits.includes(tone.degree)));
 }
 
 // The quality "core" used to name simplified chords (maj7, m7b5, 7sus4 …).

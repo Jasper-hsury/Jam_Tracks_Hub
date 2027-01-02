@@ -4,8 +4,9 @@ import { parseLabChord } from "./chordLab.mjs";
 
 export const MAX_SUGGESTIONS = 3;
 
-// Qualities with two accepted readings: C2 is Csus2 in some charts, Cadd9 in others.
-const AMBIGUOUS = Object.freeze({ 2: ["sus2", "add9"], 4: ["sus4", "add11"], "/9": ["add9", "9"] });
+// Qualities with two accepted readings: C2 is Csus2 in some charts, Cadd9 in others;
+// Cadd7 may mean either seventh.
+const AMBIGUOUS = Object.freeze({ 2: ["sus2", "add9"], 4: ["sus4", "add11"], "/9": ["add9", "9"], "m/9": ["m(add9)", "m9"], add7: ["7", "maj7"] });
 // Likely targets for a typing slip, the most common chords first.
 const TARGETS = Object.freeze([
   "7", "maj7", "m7", "m", "sus4", "sus2", "add9", "9", "6", "dim", "aug", "m7b5", "dim7", "7sus4", "maj9", "m9", "m6", "13", "m11",

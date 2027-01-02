@@ -114,6 +114,20 @@ test("reads the other common spellings of a chord", async () => {
   ["C2", "C4"].forEach(symbol => assert.equal(m.parseLabChord(symbol).ok, false, `${symbol} has two readings`));
 });
 
+test("reads less common but unambiguous spellings", async () => {
+  const m = await lab();
+  const cases = {
+    CaugM7: "1 3 #5 7", CdimM7: "1 b3 b5 7", C7M: "1 3 5? 7", Cm7M: "1 b3 5? 7", Csus4maj9: "1 4 5? 7 9", Caugmaj9: "1 3 #5 7 9",
+    Cmb6: "1 b3 5? b6", "C7#4": "1 3 5? b7 #11", C7b2: "1 3 5? b7 b9", "C7#2": "1 3 5? b7 #9", Csus4add3: "1 3 4 5?", Cmadd3: "1 b3 3 5?",
+    "Cadd#5": "1 3 5? #5", Caddb7: "1 3 5? b7", Caddmaj7: "1 3 5? 7", Cm13no11: "1 b3 5? b7 9? 13", C13omit9: "1 3 5? b7 13", C9no7: "1 3 5? 9",
+    "C7omit3,5": "1 b7", C7omit35: "1 b7", "C7[b9]": "1 3 5? b7 b9", "Csus/9": "1 4 5? 9", Chalfdim: "1 b3 b5 b7", "Chalf-diminished7": "1 b3 b5 b7",
+    Cdiminished7: "1 b3 b5 bb7", Caugmented: "1 3 #5", Csuspended4: "1 4 5?", "C7 flat 9": "1 3 5? b7 b9", "C7 sharp 11": "1 3 5? b7 #11",
+    CDIM7: "1 b3 b5 bb7", CMIN7: "1 b3 5? b7", CMAJ7: "1 3 5? 7", "Cmin(maj9)": "1 b3 5? 7 9", Dsus4add13: "1 4 5? 13"
+  };
+  Object.entries(cases).forEach(([symbol, expected]) => assert.equal(degrees(chordOf(m, symbol)), expected, symbol));
+  ["Cadd7", "Cm/9", "C7#"].forEach(symbol => assert.equal(m.parseLabChord(symbol).ok, false, `${symbol} has no single reading`));
+});
+
 test("spells chord tones from the typed root and keeps slash basses", async () => {
   const m = await lab();
   assert.deepEqual(chordOf(m, "Gmaj7add13").tones.map(tone => tone.note), ["G", "B", "D", "F#", "E"]);
@@ -137,7 +151,7 @@ test("suggests close chords for text it cannot read", async () => {
   const { suggestChords } = await import(path.join(root, "src/music/chordSuggestions.mjs"));
   const m = await lab();
   const cases = {
-    C2: ["Csus2", "Cadd9"], C4: ["Csus4", "Cadd11"], "C/9": ["Cadd9", "C9"], Cmja7: ["Cmaj7"], Cmaj8: ["Cmaj7", "Cmaj9"], "Ebmja7/G": ["Ebmaj7/G"],
+    C2: ["Csus2", "Cadd9"], C4: ["Csus4", "Cadd11"], "C/9": ["Cadd9", "C9"], "Cm/9": ["Cm(add9)", "Cm9"], Cadd7: ["C7", "Cmaj7"], Cmja7: ["Cmaj7"], Cmaj8: ["Cmaj7", "Cmaj9"], "Ebmja7/G": ["Ebmaj7/G"],
     Gmaj7ad13: ["Gmaj7add13"], C7xyz: ["C7"], H7: ["B7"], Cxyz: [], hello: [], "": [], Cm7: []
   };
   Object.entries(cases).forEach(([text, expected]) => {
