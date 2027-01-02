@@ -102,6 +102,10 @@ test("every fretted note of every shape fits on the diagram", async () => {
   assert.match(card, /dot: fret > 0\s*\?/, "a note must never be left out");
 });
 
+test("Roman numerals keep their case", () => {
+  assert.match(read("styles/tool-pages.css"), /main\.v3-tool-page \.progression-numerals \{\s*text-transform: none;/);
+});
+
 test("preserves URL query initialization without introducing router state", async () => {
   const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
 

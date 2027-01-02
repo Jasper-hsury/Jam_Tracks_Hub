@@ -1067,6 +1067,11 @@ html[data-theme] main.v3-tool-page .progression-numeral-token {
     color: var(--accent);
 }
 
+/* Case carries meaning in Roman numerals: vi is minor, VI is major. */
+html[data-theme] main.v3-tool-page .progression-numerals {
+    text-transform: none;
+}
+
 html[data-theme] main.v3-tool-page .progression-chord-token {
     color: var(--ink);
     background: var(--surface);
