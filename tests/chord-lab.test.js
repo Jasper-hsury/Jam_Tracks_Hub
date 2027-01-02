@@ -108,12 +108,24 @@ test("counts a flat ring finger as one finger, so the standard ninth grip exists
   const m = await lab();
   assert.equal(findShape(m, "C9", "x32333").fingers, 3);
   assert.equal(findShape(m, "F", "133211").fingers, 4, "a run with a lower note after it still needs its own fingers");
-  ["C", "Db", "D", "Eb", "F", "F#", "G", "Ab", "B"].forEach(root => {
+  ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "B"].forEach(root => {
     const chord = chordOf(m, `${root}9`);
     const rootFret = (chord.rootPitch + 3) % 12 || 12;
     const expected = [-1, rootFret, rootFret - 1, rootFret, rootFret, rootFret].join();
     assert.ok(m.generateLabVoicings(chord).some(voicing => voicing.frets.join() === expected), `${root}9 ${expected}`);
   });
+});
+
+test("a movable grip stays in every key, even where an open string also fits", async () => {
+  const m = await lab();
+  const grips = { 13: "3x345x", maj7: "3x443x", 7: "3x343x", 6: "3x243x", 5: "355xxx" };
+  Object.entries(grips).forEach(([suffix, grip]) => {
+    ["F#", "G", "Ab", "A", "Bb", "B", "C", "Db", "D"].forEach((root, step) => {
+      const expected = shape(grip).map(fret => fret < 0 ? -1 : fret + step - 1).join();
+      assert.ok(m.generateLabVoicings(chordOf(m, `${root}${suffix}`)).some(voicing => voicing.frets.join() === expected), `${root}${suffix} ${expected}`);
+    });
+  });
+  assert.equal(findShape(m, "C", "x3201x"), undefined, "open shapes still drop near-duplicates");
 });
 
 test("ranks five varied shapes, keeps one rootless shape and filters by fret and root", async () => {

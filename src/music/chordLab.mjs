@@ -491,9 +491,12 @@ export function generateLabVoicings(chord) {
   return frozen;
 }
 
-// Drops a shape when adding one more ringing open string gives the same shape
-// with a better score, so the list is not padded with near-duplicates.
+// Drops an open-string shape when adding one more ringing open string gives the
+// same shape with a better score, so the list is not padded with near-duplicates.
+// Closed shapes always stay: players move them along the neck, so a shape must
+// not vanish in the few keys where an open string happens to fit.
 function isRedundant(voicing, results) {
+  if (!voicing.hasOpen) return false;
   return voicing.frets.some((fret, index) => {
     if (fret !== -1) return false;
     const fuller = [...voicing.frets];
