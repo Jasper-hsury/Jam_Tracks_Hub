@@ -129,6 +129,32 @@ test("the minor two chord is ii° as a triad and iiø as a seventh chord", async
   assert.equal(numeralText("iv", "Dm"), "iv");
 });
 
+test("every name of a key opens that key", async () => {
+  const { buildDiatonicChords, findKeyDefinition, KEY_DEFINITIONS, keyDefinitionForMode, rootPositionShape } = await domain();
+  const { pitchFromName, ROOTS } = await import(path.join(root, "src/music/chordDictionary.mjs"));
+  const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
+  const opened = key => useChordProgressions({ search: `?key=${encodeURIComponent(key)}` }).selectedKey.value;
+
+  assert.deepEqual(opened("F# major").notes, ["F#", "G#", "A#", "B", "C#", "D#", "E#"]);
+  assert.deepEqual(opened("G# minor").notes, ["G#", "A#", "B", "C#", "D#", "E", "F#"]);
+  assert.equal(opened("D# minor").key, "D# minor");
+  assert.deepEqual(["C# major", "G# major", "A# minor", "Db minor"].map(key => opened(key).key), ["Db major", "Ab major", "Bb minor", "C# minor"]);
+  ["H major", "F#", "C# blues"].forEach(key => assert.equal(findKeyDefinition(key), null, key));
+
+  const tonics = [...new Set([...ROOTS, ...[..."CDEFGAB"].flatMap(letter => [letter, `${letter}#`, `${letter}b`])])];
+  tonics.forEach(tonic => ["major", "minor"].forEach(mode => {
+    const key = opened(`${tonic} ${mode}`);
+    assert.ok(key, `${tonic} ${mode}`);
+    const same = KEY_DEFINITIONS.find(item => pitchFromName(item[`${mode}Notes`][0]) === pitchFromName(tonic));
+    assert.deepEqual(key.notes.map(pitchFromName), same[`${mode}Notes`].map(pitchFromName), key.key);
+    assert.equal(new Set(key.notes.map(note => note[0])).size, 7, key.key);
+    const definition = findKeyDefinition(`${tonic} ${mode}`);
+    assert.equal(keyDefinitionForMode(definition, mode).key, key.key);
+    ["triads", "sevenths"].forEach(extension => Object.values(buildDiatonicChords(definition, mode, extension))
+      .forEach(chord => assert.ok(rootPositionShape(chord), `${key.key} ${chord}`)));
+  }));
+});
+
 test("preserves URL query initialization without introducing router state", async () => {
   const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
 

@@ -45,7 +45,7 @@ export function useChordProgressions({ search = globalThis.location?.search || "
   if (requestedKey) {
     setMode(requestedKey.toLowerCase().includes("minor") ? "minor" : "major");
     const requestedDefinition = findKeyDefinition(requestedKey);
-    if (requestedDefinition) selectKey(requestedDefinition);
+    if (requestedDefinition) selectedDefinition.value = requestedDefinition;
   }
 
   return {

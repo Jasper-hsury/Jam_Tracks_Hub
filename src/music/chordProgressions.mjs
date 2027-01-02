@@ -1,3 +1,4 @@
+import { pitchFromName } from "./chordDictionary.mjs";
 import { generateLabVoicings, parseLabChord, rankLabVoicings } from "./chordLab.mjs";
 
 export const KEY_DEFINITIONS = Object.freeze([
@@ -74,13 +75,38 @@ export function keyDefinitionForMode(definition, mode) {
   };
 }
 
+const SCALE_STEPS = Object.freeze({ major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10] });
+const LETTERS = "CDEFGAB";
+
+// The key's notes on seven letters in a row, or null when that takes more than
+// six sharps or flats and the other name of the key is easier to read.
+function spellKey(tonic, mode) {
+  const rootPitch = pitchFromName(tonic);
+  let accidentals = 0;
+  const notes = SCALE_STEPS[mode].map((step, index) => {
+    const letter = LETTERS[(LETTERS.indexOf(tonic[0]) + index) % 7];
+    const distance = (rootPitch + step - pitchFromName(letter) + 18) % 12 - 6;
+    accidentals += Math.abs(distance);
+    return letter + (distance > 0 ? "#" : "b").repeat(Math.abs(distance));
+  });
+  return accidentals <= 6 ? notes : null;
+}
+
+// Other pages link with either name of a black key. F# major keeps its own
+// spelling; C# major, with seven sharps, opens as Db major.
 export function findKeyDefinition(requestedKey) {
-  const normalized = String(requestedKey || "").toLowerCase();
-  if (!normalized) return null;
-  return KEY_DEFINITIONS.find(definition =>
-    definition.majorKey.toLowerCase() === normalized
-      || definition.minorKey.toLowerCase() === normalized
-  ) || null;
+  const match = String(requestedKey || "").trim().match(/^([a-g])([#b]?)\s+(major|minor)$/i);
+  if (!match) return null;
+  const tonic = match[1].toUpperCase() + match[2].toLowerCase();
+  const mode = match[3].toLowerCase();
+  const key = `${tonic} ${mode}`;
+  const exact = KEY_DEFINITIONS.find(definition => definition[`${mode}Key`] === key);
+  if (exact) return exact;
+  const definition = KEY_DEFINITIONS.find(item => pitchFromName(item[`${mode}Notes`][0]) === pitchFromName(tonic));
+  const notes = spellKey(tonic, mode);
+  return notes
+    ? Object.freeze({ ...definition, [`${mode}Label`]: tonic + (mode === "minor" ? "m" : ""), [`${mode}Key`]: key, [`${mode}Notes`]: Object.freeze(notes) })
+    : definition;
 }
 
 export function buildMajorDiatonicChords(notes, useSevenths = false) {
