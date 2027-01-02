@@ -12,7 +12,7 @@ test("pins the minimal private Vue and Vite foundation", () => {
   assert.equal(packageJson.name, "jam-tracks-hub");
   // The one place the release version is pinned. A version bump changes this line,
   // package.json and package-lock.json together; nothing else in the tests should.
-  assert.equal(packageJson.version, "4.2.1");
+  assert.equal(packageJson.version, "4.2.2");
   const packageLock = JSON.parse(read("package-lock.json"));
   assert.equal(packageLock.version, packageJson.version);
   assert.equal(packageLock.packages[""].version, packageJson.version);

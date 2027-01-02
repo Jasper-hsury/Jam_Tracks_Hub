@@ -186,7 +186,7 @@ The screenshot shows the creation/start screen, not an active editor or Performa
 - [Development Log](https://github.com/Jasper-hsury/Jam_Tracks_Hub_Development_Log): public development history, release notes, and product evolution in the separate log repository.
 - [GitHub Workflow](docs/GITHUB_WORKFLOW.md): contribution and review process.
 
-The latest published release is [`v4.2.1`](https://github.com/Jasper-hsury/Jam_Tracks_Hub/releases/tag/v4.2.1), which brings back direct links to every tool in the header. Before it came [`v4.2.0`](https://github.com/Jasper-hsury/Jam_Tracks_Hub/releases/tag/v4.2.0), which brought Chord Lab into the Chord Dictionary, played the progressions on Chord Progressions bar by bar, and fixed Key Finder file analysis, and [`v4.1.2`](https://github.com/Jasper-hsury/Jam_Tracks_Hub/releases/tag/v4.1.2), which grouped the header and homepage tools by task. `package.json` declares `4.2.1`.
+The latest published release is [`v4.2.2`](https://github.com/Jasper-hsury/Jam_Tracks_Hub/releases/tag/v4.2.2), which gives the light theme a softer blue and moves Song Workspace after Chord Progressions in the header. Before it came [`v4.2.1`](https://github.com/Jasper-hsury/Jam_Tracks_Hub/releases/tag/v4.2.1), which brought back direct links to every tool in the header, [`v4.2.0`](https://github.com/Jasper-hsury/Jam_Tracks_Hub/releases/tag/v4.2.0), which brought Chord Lab into the Chord Dictionary, played the progressions on Chord Progressions bar by bar, and fixed Key Finder file analysis, and [`v4.1.2`](https://github.com/Jasper-hsury/Jam_Tracks_Hub/releases/tag/v4.1.2), which grouped the header and homepage tools by task. `package.json` declares `4.2.2`.
 
 ## Local Development
 
