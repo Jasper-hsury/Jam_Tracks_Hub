@@ -68,6 +68,19 @@ test("an altered ninth replaces the natural ninth of an 11 or 13 chord", async (
     assert.ok(fret < 0 || (TUNING[index] + fret) % 12 !== 2, `D in ${voicing.frets}`)));
 });
 
+test("reads the other common spellings of a chord", async () => {
+  const m = await lab();
+  const same = {
+    "C7+": "C7#5", "C9+": "C9#5", "C7/9": "C9", "C7/b9": "C7b9", "C7/13": "C7add13", Cdom7: "C7", Cdominant7: "C7",
+    Cmajor7: "Cmaj7", Cmajor: "C", Cminor: "Cm", Cminor7: "Cm7", CminorMajor7: "Cm(maj7)", "C6/9": "C69"
+  };
+  Object.entries(same).forEach(([symbol, usual]) => assert.equal(degrees(chordOf(m, symbol)), degrees(chordOf(m, usual)), symbol));
+  ["Csus2sus4", "Csus4sus2", "Csus24", "Csus2/4"].forEach(symbol => assert.equal(degrees(chordOf(m, symbol)), "1 2 4 5?", symbol));
+  assert.equal(degrees(chordOf(m, "C7sus4")), "1 4 5? b7");
+  assert.equal(chordOf(m, "C7/E").bassName, "E");
+  ["C2", "C4"].forEach(symbol => assert.equal(m.parseLabChord(symbol).ok, false, `${symbol} has two readings`));
+});
+
 test("spells chord tones from the typed root and keeps slash basses", async () => {
   const m = await lab();
   assert.deepEqual(chordOf(m, "Gmaj7add13").tones.map(tone => tone.note), ["G", "B", "D", "F#", "E"]);

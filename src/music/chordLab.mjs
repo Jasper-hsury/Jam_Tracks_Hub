@@ -109,7 +109,12 @@ function parseQuality(text) {
   };
 
   rest = rest.replace(/^M(?=\d)/, "maj").replace(/^M$/, "");
-  rest = rest.toLowerCase().replace(/[(),]/g, "").replace(/6\/9/g, "69");
+  rest = rest.toLowerCase().replace(/[(),]/g, "").replace(/6\/9/g, "69")
+    .replace(/major/g, "maj").replace(/minor/g, "m")
+    .replace(/^dom(?:inant)?(?=\d)/, "")
+    // In C7/9 the slash stacks a tension; it does not name a bass note.
+    .replace(/(\d)\/(?=[b#]?(?:5|9|11|13))/g, "$1")
+    .replace(/sus(?:2\/?4|4\/?2|2sus4|4sus2)/, "sus24");
 
   if (take(/^(?:mmaj|minmaj|m\/maj|-maj|mma|mm(?=7|9|11|13))/)) {
     spec.third = "minor";
@@ -150,7 +155,7 @@ function parseQuality(text) {
 
   while (rest.length) {
     let match;
-    if ((match = take(/^sus(2|4)?/))) {
+    if ((match = take(/^sus(24|2|4)?/))) {
       spec.sus = match[1] || "4";
     } else if ((match = take(/^add(b|#)?(2|4|6|9|11|13)/))) {
       spec.adds.push(`${match[1] || ""}${match[2]}`);
@@ -163,6 +168,8 @@ function parseQuality(text) {
       const accidental = match[1] === "+" ? "#" : match[1] === "-" ? "b" : match[1];
       if (match[2] === "5") spec.fifth = `${accidental}5`;
       else spec.alterations.push(`${accidental}${match[2]}`);
+    } else if (take(/^\+/)) {
+      spec.fifth = "#5";
     } else if ((match = take(/^(?:maj|ma)7/))) {
       spec.seventh = "7";
     } else if ((match = take(/^(13|11|9|7|6)/))) {
@@ -201,7 +208,7 @@ function buildTones(spec) {
   }
   const dominantEleven = spec.top === "11" && spec.third === "major" && !spec.sus;
   if (spec.sus) {
-    addTone(tones, { degree: spec.sus, role: "third", required: true });
+    [...spec.sus].forEach(degree => addTone(tones, { degree, role: "third", required: true }));
   } else if (!spec.omits.includes("3")) {
     addTone(tones, { degree: spec.third === "minor" ? "b3" : "3", role: "third", required: !dominantEleven });
   }
