@@ -60,6 +60,14 @@ test("reads maj6 as a major sixth chord without a seventh", async () => {
   assert.equal(degrees(chordOf(m, "Cm(add9)")), "1 b3 5? 9");
 });
 
+test("an altered ninth replaces the natural ninth of an 11 or 13 chord", async () => {
+  const m = await lab();
+  const cases = { C13b9: "1 3 5? b7 b9 13", "C13#9": "1 3 5? b7 #9 13", "C13(b9)": "1 3 5? b7 b9 13", C13: "1 3 5? b7 9? 13", "C13#11": "1 3 5? b7 9? #11 13" };
+  Object.entries(cases).forEach(([symbol, expected]) => assert.equal(degrees(chordOf(m, symbol)), expected, symbol));
+  m.generateLabVoicings(chordOf(m, "C13b9")).forEach(voicing => voicing.frets.forEach((fret, index) =>
+    assert.ok(fret < 0 || (TUNING[index] + fret) % 12 !== 2, `D in ${voicing.frets}`)));
+});
+
 test("spells chord tones from the typed root and keeps slash basses", async () => {
   const m = await lab();
   assert.deepEqual(chordOf(m, "Gmaj7add13").tones.map(tone => tone.note), ["G", "B", "D", "F#", "E"]);

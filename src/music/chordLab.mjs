@@ -212,12 +212,14 @@ function buildTones(spec) {
   if (spec.sixth) addTone(tones, { degree: "6", role: "sixth", required: true });
   if (spec.seventh) addTone(tones, { degree: spec.seventh, role: "seventh", required: true });
   if (spec.top === "9") addTone(tones, { degree: "9", role: "tension", required: true });
+  // An altered ninth (C13b9) replaces the natural ninth an 11 or 13 implies.
+  const impliedNine = !spec.alterations.some(degree => degree.endsWith("9"));
   if (spec.top === "11") {
-    addTone(tones, { degree: "9", role: "tension", required: false });
+    if (impliedNine) addTone(tones, { degree: "9", role: "tension", required: false });
     addTone(tones, { degree: "11", role: "tension", required: true });
   }
   if (spec.top === "13") {
-    addTone(tones, { degree: "9", role: "tension", required: false });
+    if (impliedNine) addTone(tones, { degree: "9", role: "tension", required: false });
     if (spec.third === "minor") addTone(tones, { degree: "11", role: "tension", required: false });
     addTone(tones, { degree: "13", role: "tension", required: true });
   }
