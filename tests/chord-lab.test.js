@@ -137,6 +137,9 @@ test("every standard grip is offered in every key, and the customary open chord 
     list.forEach(text => assert.ok(all.includes(shape(text).join()), `${symbol} ${text}`));
     assert.ok(list.map(text => shape(text).join()).includes(all[0]), `${symbol} starts with ${all[0]}`);
   });
+  Object.entries({ "E7#9": "x7678x", G13: "3x345x", C9: "x32333" }).forEach(([symbol, text]) => {
+    assert.equal(shapes(symbol)[0].frets.join(), shape(text).join(), symbol);
+  });
   const roots = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
   Object.entries(MOVABLE_SHAPES).forEach(([suffix, list]) => roots.forEach(name => {
     const standard = shapes(`${name}${suffix}`).filter(voicing => voicing.standard);
