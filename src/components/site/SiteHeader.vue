@@ -12,31 +12,26 @@ const props = defineProps({
   }
 });
 
-// The same six entries at every desktop width. Entries with `items` are menus
-// on desktop and headed sections in the phone drawer.
+// Grouped by task: play (Tracks, Song Workspace), chords (Dictionary and
+// Progressions), then fretboard and analysis (Scale Explorer, Fretboard
+// Trainer, Key Finder). That last group moves into the Tools menu on
+// mid-size desktop screens (v4.css).
 const navItems = [
   { href: "/index.html#home", page: "index", key: "nav.home", fallback: "Home" },
   { href: "/tracks.html", page: "tracks", key: "nav.tracks", fallback: "Tracks" },
   { href: "/song-workspace.html", page: "song-workspace", key: "nav.songWorkspace", fallback: "Song Workspace" },
-  {
-    key: "nav.chords",
-    fallback: "Chords",
-    items: [
-      { href: "/chord-dictionary.html", page: "chord-dictionary", key: "nav.chordDictionary", fallback: "Chord Dictionary" },
-      { href: "/chord-progressions.html", page: "chord-progressions", key: "nav.chordProgressions", fallback: "Chord Progressions" }
-    ]
-  },
-  {
-    key: "nav.tools",
-    fallback: "Tools",
-    items: [
-      { href: "/scale.html", page: "scale", key: "nav.scaleExplorer", fallback: "Scale Explorer" },
-      { href: "/fretboard-trainer.html", page: "fretboard-trainer", key: "nav.fretboardTrainer", fallback: "Fretboard Trainer" },
-      { href: "/key-finder.html", page: "key-finder", key: "nav.keyFinder", fallback: "Key Finder" }
-    ]
-  },
+  { href: "/chord-dictionary.html", page: "chord-dictionary", key: "nav.chordDictionary", fallback: "Chord Dictionary" },
+  { href: "/chord-progressions.html", page: "chord-progressions", key: "nav.chordProgressions", fallback: "Chord Progressions" },
+  { href: "/scale.html", page: "scale", key: "nav.scaleExplorer", fallback: "Scale Explorer" },
+  { href: "/fretboard-trainer.html", page: "fretboard-trainer", key: "nav.fretboardTrainer", fallback: "Fretboard Trainer" },
+  { href: "/key-finder.html", page: "key-finder", key: "nav.keyFinder", fallback: "Key Finder" },
   { href: "/index.html#about", page: "about", key: "nav.about", fallback: "About" }
 ];
+const compactToolItems = navItems.filter(item => [
+  "scale",
+  "fretboard-trainer",
+  "key-finder"
+].includes(item.page));
 
 const navbar = ref(null);
 const navLinks = ref(null);
@@ -54,6 +49,10 @@ const {
 
 function isCurrent(item) {
   return currentPage.value === item.page;
+}
+
+function isCompactCurrent(item) {
+  return routePage === item.page;
 }
 </script>
 
@@ -84,40 +83,34 @@ function isCurrent(item) {
       <span aria-hidden="true"></span>
     </button>
     <ul ref="navLinks" id="primaryNavigation" class="nav-links" @click="handleNavClick">
-      <li v-for="entry in navItems" :key="entry.key" :class="{ 'nav-group': entry.items }">
+      <li
+        v-for="item in navItems"
+        :key="item.href"
+        :class="{ 'nav-item-in-tools': compactToolItems.includes(item) }"
+      >
+        <a
+          :href="localePath(item.href)"
+          :class="{ active: isCurrent(item) }"
+          :aria-current="isCurrent(item) ? 'page' : null"
+        >{{ translate(item.key, item.fallback) }}</a>
+      </li>
+      <li class="nav-compact-tools-item">
         <details
-          v-if="entry.items"
           class="nav-compact-tools"
-          :class="{ 'is-active': entry.items.some(isCurrent) }"
+          :class="{ 'is-active': compactToolItems.some(isCompactCurrent) }"
           @toggle="holdVisible"
         >
-          <summary><span>{{ translate(entry.key, entry.fallback) }}</span></summary>
+          <summary><span>{{ translate("nav.tools", "Tools") }}</span></summary>
           <div class="nav-compact-tools-menu">
             <a
-              v-for="item in entry.items"
+              v-for="item in compactToolItems"
               :key="item.href"
               :href="localePath(item.href)"
-              :class="{ active: isCurrent(item) }"
-              :aria-current="isCurrent(item) ? 'page' : null"
+              :class="{ active: isCompactCurrent(item) }"
+              :aria-current="isCompactCurrent(item) ? 'page' : null"
             >{{ translate(item.key, item.fallback) }}</a>
           </div>
         </details>
-        <div v-if="entry.items" class="nav-drawer-group" role="group" :aria-label="translate(entry.key, entry.fallback)">
-          <p class="nav-drawer-heading" aria-hidden="true">{{ translate(entry.key, entry.fallback) }}</p>
-          <a
-            v-for="item in entry.items"
-            :key="item.href"
-            :href="localePath(item.href)"
-            :class="{ active: isCurrent(item) }"
-            :aria-current="isCurrent(item) ? 'page' : null"
-          >{{ translate(item.key, item.fallback) }}</a>
-        </div>
-        <a
-          v-else
-          :href="localePath(entry.href)"
-          :class="{ active: isCurrent(entry) }"
-          :aria-current="isCurrent(entry) ? 'page' : null"
-        >{{ translate(entry.key, entry.fallback) }}</a>
       </li>
       <li class="nav-theme-item">
         <span class="nav-appearance-label">{{ translate("nav.appearance", "Appearance") }}</span>
