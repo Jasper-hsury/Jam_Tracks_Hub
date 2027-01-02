@@ -2039,6 +2039,10 @@ html[data-theme] main.v3-tool-page.chord-progressions-page .progression-mini-nec
     width: calc(100% * 5 / 6);
 }
 
+html[data-theme] main.v3-tool-page.chord-progressions-page .progression-mini-neck.is-nut {
+    border-top: 4px solid var(--ink);
+}
+
 /* Grouped progressions (12-bar blues and friends): each group of bars sits
    directly above its own shapes instead of every group, then every shape. */
 html[data-theme] main.v3-tool-page.chord-progressions-page .progression-voicing-card.has-grouped-bars :is(.progression-summary-stack, .progression-voicing-stack) {

@@ -86,6 +86,22 @@ test("every chord shows the Chord Dictionary's first root-position shape", async
   })));
 });
 
+test("every fretted note of every shape fits on the diagram", async () => {
+  const { buildDiatonicChords, KEY_DEFINITIONS, rootPositionShape } = await domain();
+  const { diagramBaseFret, DIAGRAM_FRET_ROWS } = await import(path.join(root, "src/music/chordLab.mjs"));
+  KEY_DEFINITIONS.forEach(definition => ["major", "minor"].forEach(mode => ["triads", "sevenths"].forEach(extension => {
+    Object.values(buildDiatonicChords(definition, mode, extension)).forEach(name => {
+      const { frets } = rootPositionShape(name).voicing;
+      frets.filter(fret => fret > 0).forEach(fret => {
+        const row = fret - diagramBaseFret(frets);
+        assert.ok(row >= 0 && row < DIAGRAM_FRET_ROWS, `${name} ${frets}`);
+      });
+    });
+  })));
+  const card = read("src/components/chords/ChordShapeCard.vue");
+  assert.match(card, /dot: fret > 0\s*\?/, "a note must never be left out");
+});
+
 test("preserves URL query initialization without introducing router state", async () => {
   const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
 

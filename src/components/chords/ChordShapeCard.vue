@@ -1,5 +1,5 @@
 <script setup>
-import { fretsText, STRING_NAMES, toneForString } from "../../music/chordLab.mjs";
+import { diagramBaseFret, DIAGRAM_FRET_ROWS, fretsText, STRING_NAMES, toneForString } from "../../music/chordLab.mjs";
 import { chordDictionaryUrl, rootPositionShape } from "../../music/chordProgressions.mjs";
 
 const props = defineProps({
@@ -9,20 +9,18 @@ const props = defineProps({
   rootPositionLabel: { type: String, required: true }
 });
 
-const DIAGRAM_ROWS = 4;
 const shape = computed(() => rootPositionShape(props.chordName));
 const dictionaryUrl = computed(() => chordDictionaryUrl(props.chordName));
-const baseFret = computed(() => Math.min(...shape.value.voicing.frets.filter(fret => fret > 0)));
+const baseFret = computed(() => diagramBaseFret(shape.value.voicing.frets));
 const strings = computed(() => shape.value.voicing.frets.map((fret, index) => {
   const tone = toneForString(shape.value.chord, index, fret);
-  const row = fret - baseFret.value;
   return {
     name: STRING_NAMES[index],
     fret,
     label: tone?.label || "",
     family: tone?.family || null,
-    dot: fret > 0 && row < DIAGRAM_ROWS
-      ? { left: `${(index / 5) * 100}%`, top: `${((row + 0.5) / DIAGRAM_ROWS) * 100}%` }
+    dot: fret > 0
+      ? { left: `${(index / 5) * 100}%`, top: `${((fret - baseFret.value + 0.5) / DIAGRAM_FRET_ROWS) * 100}%` }
       : null
   };
 }));
@@ -49,8 +47,8 @@ const strings = computed(() => shape.value.voicing.frets.map((fret, index) => {
           :data-tone-family="string.fret === 0 ? string.family : null"
         >{{ string.fret < 0 ? "x" : string.fret === 0 ? string.label : "" }}</span>
       </div>
-      <span class="progression-base-fret">{{ baseFret }}</span>
-      <div class="progression-mini-neck">
+      <span class="progression-base-fret">{{ baseFret > 1 ? baseFret : "" }}</span>
+      <div class="progression-mini-neck" :class="{ 'is-nut': baseFret === 1 }">
         <template v-for="string in strings" :key="string.name">
           <span
             v-if="string.dot"
