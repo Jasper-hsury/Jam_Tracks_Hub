@@ -215,3 +215,15 @@ test("keeps the Phase 4D version and dependency boundary unchanged", () => {
     assert.equal(packageJson.dependencies[name], undefined);
   });
 });
+
+test("every component imports the Vue functions it calls", () => {
+  const files = fs.readdirSync(path.join(root, "src"), { recursive: true }).filter(file => /\.(?:vue|js)$/.test(file));
+  assert.ok(files.length > 20);
+  files.forEach(file => {
+    const source = read(`src/${file}`).replace(/<template>[\s\S]*<\/template>/, "");
+    const imported = (source.match(/import \{([^}]*)\} from "vue"/) || ["", ""])[1];
+    ["computed", "ref", "shallowRef", "reactive", "readonly", "watch", "watchEffect", "nextTick", "onMounted", "onUnmounted", "onBeforeUnmount"].forEach(name => {
+      if (new RegExp(`(?<![\\w.$])${name}\\(`).test(source)) assert.match(imported, new RegExp(`\\b${name}\\b`), `${file} ${name}`);
+    });
+  });
+});
