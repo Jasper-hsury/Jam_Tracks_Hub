@@ -57,17 +57,6 @@
         padding: 0 20px;
     }
 
-    .key-button-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    }
-
-    .key-mode-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-    }
-
     .key-mode-switch {
         width: 100%;
         justify-content: space-between;
@@ -236,8 +225,7 @@ h1 {
 .primary-button,
 .secondary-button,
 .track-link,
-.key-button,
-.select-key-button {
+.key-button {
     cursor: pointer;
 }
 
@@ -1321,29 +1309,6 @@ iframe {
 .track-sort-switch-input:focus-visible + .track-sort-switch {
     outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
-}
-
-.progression-write-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-    margin: 12px 14px 28px 0;
-    text-decoration: none;
-}
-
-.key-selector > .select-key-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 300px;
-    min-height: 56px;
-    padding: 0 26px;
-    margin: 12px 14px 28px 0;
-    box-sizing: border-box;
-    font-size: 16px;
-    line-height: 1.1;
-    white-space: nowrap;
 }
 
 .progression-writer-page,
@@ -2992,17 +2957,6 @@ html[data-theme="light"] .track-scroll-five-blade-rotor use {
         font-size: 12px;
     }
 
-    .progression-write-link {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .key-selector > .select-key-button {
-        width: 100%;
-        min-width: 0;
-        margin-right: 0;
-    }
-
     .progression-writer-panel {
         padding: 20px;
     }
@@ -3224,12 +3178,6 @@ html[data-theme="light"] .track-scroll-five-blade-rotor use {
     .progression-card {
         align-items: stretch;
         flex-direction: column;
-    }
-
-    .progression-toolbar-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 4px;
     }
 
     .progression-control-groups,
@@ -6059,8 +6007,7 @@ html[data-language="zh-TW"] .home-release-card .release-number {
         }
     }
 
-    .key-finder-status-row,
-    .selected-key-heading {
+    .key-finder-status-row {
         align-items: stretch;
         flex-direction: column;
     }

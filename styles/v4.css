@@ -1160,7 +1160,7 @@ html[data-theme]:lang(zh) #main-content :is(.hero-tagline, .signature-slogan) {
 }
 
 /* Panels become soft rounded trays. */
-html[data-theme] main.v3-tool-page :is(.dictionary-browser, .dictionary-detail, .scale-control-panel, .scale-display-toolbar, .fretboard-card, .key-options, .key-result, .progression-shape-card, .progression-writer-panel, .progression-writer-meta, .progression-writer-entry, .progression-writer-saved, .trainer-card, .key-finder-panel),
+html[data-theme] main.v3-tool-page :is(.dictionary-browser, .dictionary-detail, .scale-control-panel, .scale-display-toolbar, .fretboard-card, .key-result, .progression-shape-card, .progression-writer-panel, .progression-writer-meta, .progression-writer-entry, .progression-writer-saved, .trainer-card, .key-finder-panel),
 html[data-theme] body[data-vue-page="song-workspace"] :is(.workspace-import-card, .workspace-settings-disclosure, .workspace-chart-panel, .workspace-shapes-panel, .workspace-read-toolbar),
 html[data-theme] main.tracks-library-page .track-key-options {
     border-color: var(--glass-border);
@@ -1168,7 +1168,7 @@ html[data-theme] main.tracks-library-page .track-key-options {
     box-shadow: 0 30px 60px -44px var(--shadow-color);
 }
 
-html[data-theme="light"] main.v3-tool-page :is(.dictionary-browser, .dictionary-detail, .scale-control-panel, .scale-display-toolbar, .fretboard-card, .key-options, .key-result, .progression-shape-card, .progression-writer-panel, .progression-writer-meta, .progression-writer-entry, .progression-writer-saved, .trainer-card, .key-finder-panel),
+html[data-theme="light"] main.v3-tool-page :is(.dictionary-browser, .dictionary-detail, .scale-control-panel, .scale-display-toolbar, .fretboard-card, .key-result, .progression-shape-card, .progression-writer-panel, .progression-writer-meta, .progression-writer-entry, .progression-writer-saved, .trainer-card, .key-finder-panel),
 html[data-theme="light"] body[data-vue-page="song-workspace"] :is(.workspace-import-card, .workspace-settings-disclosure, .workspace-chart-panel, .workspace-shapes-panel, .workspace-read-toolbar) {
     box-shadow:
         0 1px 0 rgba(255, 255, 255, 0.9) inset,
@@ -1186,7 +1186,7 @@ html[data-theme] body[data-vue-page="song-workspace"] .workspace-dialog:not(.wor
 }
 
 /* Highlighted results sit on the navy stage under a warm light. */
-html[data-theme] main.v3-tool-page :is(.v3-selected-band, .scale-summary, .progression-selected-heading, .trainer-question-card),
+html[data-theme] main.v3-tool-page :is(.v3-selected-band, .scale-summary, .trainer-question-card),
 html[data-theme] body[data-vue-page="song-workspace"] :is(#chartKeySummary, .workspace-read-summary) {
     position: relative;
     isolation: isolate;
@@ -1197,7 +1197,7 @@ html[data-theme] body[data-vue-page="song-workspace"] :is(#chartKeySummary, .wor
     border-color: transparent;
 }
 
-html[data-theme] main.v3-tool-page :is(.scale-summary, .progression-selected-heading, .trainer-question-card),
+html[data-theme] main.v3-tool-page :is(.scale-summary, .trainer-question-card),
 html[data-theme] body[data-vue-page="song-workspace"] :is(#chartKeySummary, .workspace-read-summary) {
     border-radius: 24px;
 }
@@ -1209,7 +1209,7 @@ html[data-theme] main.v3-tool-page .v3-selected-band h2 {
 
 /* Controls: pills for buttons, soft corners for fields and grid keys. */
 html[data-theme] main.v3-tool-page button,
-html[data-theme] main :is(.primary-button, .secondary-button, .text-button, .select-key-button, .dictionary-play-button, .scale-play-button, .scale-download-button, .workspace-button, .workspace-segmented button) {
+html[data-theme] main :is(.primary-button, .secondary-button, .text-button, .dictionary-play-button, .scale-play-button, .scale-download-button, .workspace-button, .workspace-segmented button) {
     border-radius: 999px;
 }
 
@@ -1237,7 +1237,7 @@ html[data-theme] main:is(.legal-page, .privacy-page) :is(.result-section h2, .po
 }
 
 /* Cards and boxes inside tool panels take a smaller, matching curve. */
-html[data-theme] main.v3-tool-page :is(.chord-shape-card, .progression-shape-card, .trainer-score, .trainer-feedback, .dictionary-category button, .progression-chord-token) {
+html[data-theme] main.v3-tool-page :is(.chord-shape-card, .progression-shape-card, .trainer-score, .trainer-feedback, .dictionary-category button) {
     border-radius: 18px;
 }
 

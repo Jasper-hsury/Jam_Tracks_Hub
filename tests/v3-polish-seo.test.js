@@ -33,7 +33,6 @@ test("section headings are 30px on every inner page and 24px on phones", () => {
 
 test("standard buttons are 46px, 15px and weight 600 across the site", () => {
   assert.match(toolCss, /main\.v3-tool-page :is\(\.primary-button, \.secondary-button\) \{\s*min-height: 46px;[^}]*font-size: 15px;\s*font-weight: 600;/);
-  assert.match(toolCss, /main\.v3-tool-page \.select-key-button \{[^}]*font-size: 15px;\s*font-weight: 600;/);
   assert.match(toolCss, /\.dictionary-play-button \{\s*min-height: 46px;\s*padding: 0 20px;\s*font-size: 15px;\s*font-weight: 600;/);
   assert.match(toolCss, /:is\(\.scale-play-button, \.scale-download-button\) \{\s*min-height: 46px;\s*padding: 0 20px;\s*font-size: 15px;\s*font-weight: 600;/);
   assert.match(workspaceCss, /\.workspace-button \{[^}]*font-size: 15px;/);

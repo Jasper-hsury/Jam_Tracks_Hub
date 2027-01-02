@@ -150,7 +150,7 @@ test("Key Finder keeps its flow and restyles upload, status and result surfaces"
 test("phones get tighter panels and a full-height Analyze File button", () => {
   assert.match(css, /\.analyze-file-button \{\s*min-height: 46px;/);
   assert.match(css, /@media \(max-width: 760px\) \{[\s\S]*?\.key-finder-panel\) \{\s*padding: 20px;/);
-  assert.match(css, /@media \(max-width: 760px\) \{[\s\S]*?\.key-button-grid \{\s*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);/);
+  assert.match(read("styles/chord-finder.css"), /@media \(max-width: 1100px\) \{[^}]*\.progression-key-grid \{\s*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);/);
 });
 
 test("Chord Dictionary diagrams inset the neck so edge-string dots stay inside the card", () => {
@@ -171,7 +171,7 @@ test("tool page fields fit their text in Safari and controls get softer corners"
   assert.match(css, /main\.v3-tool-page \.dictionary-browser-heading \{\s*display: grid;/);
   assert.match(css, /:is\(\.scale-select-field select, \.progression-writer-saved-picker select\) \{\s*-webkit-appearance: none;\s*appearance: none;[^}]*min-height: 46px;/);
   assert.match(css, /--tool-control-radius: var\(--radius-control, 6px\);/);
-  assert.match(css, /:is\(\.segmented-control, \.v3-mode-buttons, \.progression-extension-toggle\) \{\s*overflow: hidden;\s*border-radius: var\(--tool-control-radius\);/);
+  assert.match(css, /:is\(\.segmented-control, \.v3-mode-buttons\) \{\s*overflow: hidden;\s*border-radius: var\(--tool-control-radius\);/);
 });
 
 test("buttons, fields and dropdowns share one rounded corner across the site", () => {
@@ -190,7 +190,7 @@ test("tool page selections use cocoa instead of ink, with a lighter cocoa in the
   assert.ok(block.length > 0);
   assert.match(block, /main\.v3-tool-page \{\s*--tool-selected-bg: var\(--band\);\s*--tool-selected-text: var\(--on-band\);/);
   assert.match(block, /html\[data-theme="default"\] main\.v3-tool-page \{\s*--tool-selected-bg: #5c4b3f;/);
-  [".key-button:is([aria-pressed=\"true\"], .is-selected)", ".note-answer-grid button.is-correct", ".v3-mode-buttons button[aria-pressed=\"true\"]", ".progression-extension-option.is-selected", ".segmented-control button:is(.is-selected, .active)"]
+  [".key-button:is([aria-pressed=\"true\"], .is-selected)", ".note-answer-grid button.is-correct", ".v3-mode-buttons button[aria-pressed=\"true\"]", ".segmented-control button:is(.is-selected, .active)"]
     .forEach(selector => assert.ok(block.includes(selector), selector));
   assert.doesNotMatch(read("styles/pages.css") + read("styles/themes.css"), /--tool-selected-bg/);
 });
@@ -238,7 +238,6 @@ test("phones get a compact, centred tool heading while desktop and tablet stay l
   assert.match(phone, /main\.v3-tool-page \.v3-tool-meta \{\s*justify-content: center;/);
 });
 
-test("phone heading intros stay centred with balanced lines, and the stacked key mode heading sits on the left", () => {
+test("phone heading intros stay centred with balanced lines", () => {
   assert.match(css, /\.v3-tool-heading \.trainer-lead \{\s*max-width: 34ch;\s*margin-inline: auto;\s*text-align: center;\s*text-wrap: balance;/);
-  assert.match(css, /@media \(max-width: 768px\) \{\s*html\[data-theme\] main\.v3-tool-page \.key-mode-heading \{\s*align-items: flex-start;/);
 });
