@@ -1,6 +1,7 @@
 // Chord Lab: parses free-form chord symbols (Gmaj7add13, D/F#, G7alt …),
 // searches the neck for playable voicings, and suggests simpler chords.
 import { DIAGRAM_FRET_ROWS, pitchFromName, STRING_NAMES, TUNING_MIDI } from "./chordDictionary.mjs";
+import { MOVABLE_SHAPES, OPEN_SHAPES } from "./standardShapes.mjs";
 
 export { DIAGRAM_FRET_ROWS, STRING_NAMES, TUNING_MIDI };
 export const LAB_POSITION_TARGETS = Object.freeze([0, 3, 5, 7, 9, 12]);
@@ -11,6 +12,8 @@ const NATURAL_PITCHES = Object.freeze({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 1
 const MAX_FRET = 15;
 const MAX_SPAN = 3;
 const MAX_FINGERS = 4;
+const OPEN_SHAPE_BONUS = 30;
+const MOVABLE_SHAPE_BONUS = 15;
 const DEGREE_STEPS = Object.freeze({ 1: 0, 2: 2, 3: 4, 4: 5, 5: 7, 6: 9, 7: 11, 9: 2, 11: 5, 13: 9 });
 // A bass note outside the chord is named by its distance from the root.
 const BASS_DEGREE_BY_SEMITONE = Object.freeze(["1", "b9", "9", "b3", "3", "11", "#11", "5", "b13", "13", "b7", "7"]);
@@ -455,10 +458,46 @@ function colorTone(chord) {
   return null;
 }
 
+function shapeFrets(text) {
+  return [...text].map(character => character === "x" ? -1 : Number(character));
+}
+
+// The part of a chord key that does not depend on the root.
+function qualityKey(chord) {
+  return chord.key.slice(chord.key.indexOf("|"));
+}
+
+let standardShapes = null;
+function standardShapeIndex() {
+  if (!standardShapes) {
+    const index = (shapes, symbolFor, keyFor) => new Map(Object.entries(shapes)
+      .map(([name, list]) => [keyFor(parseLabChord(symbolFor(name)).chord), list.map(shapeFrets)]));
+    standardShapes = {
+      open: index(OPEN_SHAPES, name => name, chord => chord.key),
+      movable: index(MOVABLE_SHAPES, suffix => `C${suffix}`, qualityKey)
+    };
+  }
+  return standardShapes;
+}
+
+// Score bonus by shape for the customary grips of this chord.
+function standardShapeBonuses(chord) {
+  const { open, movable } = standardShapeIndex();
+  const bonuses = new Map();
+  (movable.get(qualityKey(chord)) || []).forEach(frets => {
+    const bass = frets.findIndex(fret => fret >= 0);
+    const shift = (chord.rootPitch - TUNING_MIDI[bass] - frets[bass] + 120) % 12;
+    bonuses.set(frets.map(fret => fret < 0 ? -1 : fret + shift).join(","), MOVABLE_SHAPE_BONUS);
+  });
+  (open.get(chord.key) || []).forEach(frets => bonuses.set(frets.join(","), OPEN_SHAPE_BONUS));
+  return bonuses;
+}
+
 export function generateLabVoicings(chord) {
   if (voicingCache.has(chord.key)) return voicingCache.get(chord.key);
   const allowed = new Set(chord.tones.map(tone => (chord.rootPitch + tone.semitone) % 12));
   const results = new Map();
+  const bonuses = standardShapeBonuses(chord);
   for (let start = 1; start <= MAX_FRET - MAX_SPAN; start += 1) {
     const options = TUNING_MIDI.map(open => {
       const list = [-1];
@@ -474,7 +513,8 @@ export function generateLabVoicings(chord) {
         const key = current.join(",");
         if (results.has(key)) return;
         const voicing = evaluateVoicing(chord, current);
-        if (voicing) results.set(key, voicing);
+        const bonus = bonuses.get(key);
+        if (voicing) results.set(key, bonus ? Object.freeze({ ...voicing, score: voicing.score + bonus, standard: true }) : voicing);
         return;
       }
       options[stringIndex].forEach(fret => {
@@ -484,7 +524,7 @@ export function generateLabVoicings(chord) {
     })(0);
   }
   const sorted = [...results.values()]
-    .filter(voicing => !isRedundant(voicing, results))
+    .filter(voicing => voicing.standard || !isRedundant(voicing, results))
     .sort((a, b) => b.score - a.score || a.position - b.position);
   const frozen = Object.freeze(sorted);
   voicingCache.set(chord.key, frozen);

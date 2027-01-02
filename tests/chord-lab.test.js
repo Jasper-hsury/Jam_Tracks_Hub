@@ -128,6 +128,28 @@ test("a movable grip stays in every key, even where an open string also fits", a
   assert.equal(findShape(m, "C", "x3201x"), undefined, "open shapes still drop near-duplicates");
 });
 
+test("every standard grip is offered in every key, and the customary open chord comes first", async () => {
+  const m = await lab();
+  const { MOVABLE_SHAPES, OPEN_SHAPES } = await import(path.join(root, "src/music/standardShapes.mjs"));
+  const shapes = symbol => m.rankLabVoicings(m.generateLabVoicings(chordOf(m, symbol))).all;
+  Object.entries(OPEN_SHAPES).forEach(([symbol, list]) => {
+    const all = shapes(symbol).map(voicing => voicing.frets.join());
+    list.forEach(text => assert.ok(all.includes(shape(text).join()), `${symbol} ${text}`));
+    assert.ok(list.map(text => shape(text).join()).includes(all[0]), `${symbol} starts with ${all[0]}`);
+  });
+  const roots = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+  Object.entries(MOVABLE_SHAPES).forEach(([suffix, list]) => roots.forEach(name => {
+    const standard = shapes(`${name}${suffix}`).filter(voicing => voicing.standard);
+    list.forEach(text => {
+      const grip = shape(text);
+      const bass = grip.findIndex(fret => fret >= 0);
+      const found = standard.some(voicing => voicing.bassString === bass
+        && grip.every((fret, index) => fret < 0 ? voicing.frets[index] < 0 : voicing.frets[index] - voicing.frets[bass] === fret - grip[bass]));
+      assert.ok(found, `${name}${suffix} ${text}`);
+    });
+  }));
+});
+
 test("ranks five varied shapes, keeps one rootless shape and filters by fret and root", async () => {
   const m = await lab();
   const chord = chordOf(m, "Gmaj7add13");
