@@ -408,7 +408,8 @@ function evaluateVoicing(chord, frets) {
   if (rootless && (present.size < 3 || openCount || first === 0)) return null;
 
   const lowInterval = sounding.length > 1 ? sounding[1].midi - sounding[0].midi : 12;
-  if (sounding[0].midi < 50 && lowInterval < 3) return null;
+  // A whole step this low sounds muddy, unless a slash chord asks for that bass (Am/G).
+  if (sounding[0].midi < 50 && lowInterval < (chord.bassSemitone === null ? 3 : 2)) return null;
 
   const optional = chord.tones.filter(tone => !tone.required && present.has(tone.semitone));
   const doublings = sounding.length - present.size;

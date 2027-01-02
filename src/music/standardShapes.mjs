@@ -12,7 +12,7 @@ export const OPEN_SHAPES = Object.freeze({
   C6: ["x32210"], Am6: ["x02212"], Cadd9: ["x32030", "x32033"], Aadd9: ["x02420"], Eadd9: ["024100"],
   Dsus2: ["xx0230"], Dsus4: ["xx0233"], Asus2: ["x02200"], Asus4: ["x02230"], Esus4: ["022200"],
   A7sus4: ["x02030"], E7sus4: ["020200"], "Am(maj7)": ["x02110"], Bm7b5: ["x20201"], "Fmaj7#11": ["xx3200"],
-  "D/F#": ["200232"], "G/B": ["x20033"], "C/G": ["332010"], "C/E": ["032010"]
+  "D/F#": ["200232"], "G/B": ["x20033"], "C/G": ["332010"], "C/E": ["032010"], "Am/G": ["302210"]
 });
 
 // Movable shapes, written at the lowest fret they can sit on. The lowest

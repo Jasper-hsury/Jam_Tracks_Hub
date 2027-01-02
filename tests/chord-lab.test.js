@@ -153,6 +153,15 @@ test("every standard grip is offered in every key, and the customary open chord 
   }));
 });
 
+test("a slash chord may put its bass a whole step under the next note", async () => {
+  const m = await lab();
+  assert.ok(findShape(m, "Am/G", "302210"));
+  m.generateLabVoicings(chordOf(m, "Gadd9")).forEach(voicing => {
+    const notes = voicing.frets.map((fret, index) => fret < 0 ? null : TUNING[index] + fret).filter(note => note !== null);
+    assert.ok(notes[0] >= 50 || notes[1] - notes[0] >= 3, `Gadd9 ${voicing.frets}`);
+  });
+});
+
 test("ranks five varied shapes, keeps one rootless shape and filters by fret and root", async () => {
   const m = await lab();
   const chord = chordOf(m, "Gmaj7add13");
