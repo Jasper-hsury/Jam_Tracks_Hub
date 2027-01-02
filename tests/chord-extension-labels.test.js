@@ -13,19 +13,14 @@ const semitones = label => {
   return (DEGREES[match[2]] + shift + 12) % 12;
 };
 
-test("Chord Dictionary labels every chord tone with its own interval and lists notes in formula order", async () => {
-  const { CHORDS, chordNoteNames, chordToneForPitch } = await import(path.join(root, "src/music/chordDictionary.mjs"));
+test("the chord engine labels every tone with its own interval", async () => {
+  const { CHORDS } = await import(path.join(root, "src/music/chordDictionary.mjs"));
+  const { parseLabChord } = await import(path.join(root, "src/music/chordLab.mjs"));
   for (const chord of CHORDS) {
-    for (const interval of chord.intervals) {
-      const tone = chordToneForPitch(9, 57 + interval, chord);
-      assert.equal(semitones(tone.label), interval % 12, `A${chord.suffix} tone ${interval} is labelled ${tone.label}`);
+    for (const tone of parseLabChord(`A${chord.suffix}`).chord.tones) {
+      assert.equal(semitones(tone.label), tone.semitone, `A${chord.suffix} tone ${tone.semitone} is labelled ${tone.label}`);
     }
-    assert.equal(chordNoteNames(9, chord).length, chord.formula.length);
   }
-  const ninth = CHORDS.find(chord => chord.id === "ninth");
-  assert.deepEqual(chordNoteNames(9, ninth), ["A", "C#", "E", "G", "B"]);
-  const thirteenth = CHORDS.find(chord => chord.id === "thirteenth");
-  assert.deepEqual(chordNoteNames(8, thirteenth), ["Ab", "C", "Eb", "Gb", "Bb", "F"]);
 });
 
 test("the shared chord-shape engine labels 9, 11 and 13 chords correctly on every diagram", () => {

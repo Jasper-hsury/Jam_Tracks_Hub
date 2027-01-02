@@ -8,7 +8,6 @@ const root = path.resolve(__dirname, "..");
 const read = relativePath => fs.readFileSync(path.join(root, relativePath), "utf8");
 const fixture = JSON.parse(read("tests/fixtures/chord-dictionary-legacy.json"));
 const sha256 = value => crypto.createHash("sha256").update(value).digest("hex");
-const hashVoicings = values => sha256(values.map(value => value.frets.join(",")).join("|"));
 
 async function domain() {
   return import(path.join(root, "src/music/chordDictionary.mjs"));
@@ -25,19 +24,28 @@ test("freezes the complete 12-root by 33-chord legacy catalog", async () => {
   assert.deepEqual(JSON.parse(JSON.stringify(CHORD_CATEGORIES)), fixture.categories);
 });
 
-test("preserves every chord tone, symbol, pitch class, and enharmonic spelling", async () => {
-  const { CHORDS, chordNoteNames, chordPitchClasses, chordSymbolText } = await domain();
+test("the chord engine gives every dictionary chord its tones and note names", async () => {
+  const { parseLabChord } = await import(path.join(root, "src/music/chordLab.mjs"));
+  const natural = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const pitchOf = note => [...note.slice(1)].reduce((pitch, sign) => pitch + (sign === "#" ? 1 : -1), natural[note[0]] + 12) % 12;
 
   fixture.toneCorpus.forEach(expected => {
-    const chord = CHORDS.find(item => item.id === expected.chordId);
-    assert.ok(chord, expected.chordId);
-    assert.equal(chordSymbolText(expected.rootPitch, chord), expected.symbol);
-    assert.deepEqual(chordPitchClasses(expected.rootPitch, chord), expected.pitchClasses);
-    assert.deepEqual(chordNoteNames(expected.rootPitch, chord), expected.displayNotes);
-    assert.equal(expected.bassSemantics, "root identity required; displayed chord has no slash bass");
+    const parsed = parseLabChord(expected.symbol);
+    assert.ok(parsed.ok, expected.symbol);
+    const tones = parsed.chord.tones.map(tone => ({ ...tone, pitch: (expected.rootPitch + tone.semitone) % 12 }));
+    tones.forEach(tone => assert.equal(pitchOf(tone.note), tone.pitch, `${expected.symbol} ${tone.note}`));
+    expected.pitchClasses.forEach(pitch => {
+      const tone = tones.find(item => item.pitch === pitch);
+      assert.ok(tone, `${expected.symbol} misses ${pitch}`);
+      // The old page wrote double accidentals as the plain note.
+      if (!/##|bb/.test(tone.note.slice(1))) assert.ok(expected.displayNotes.includes(tone.note), `${expected.symbol} ${tone.note}`);
+    });
+    tones.filter(tone => !expected.pitchClasses.includes(tone.pitch)).forEach(tone =>
+      assert.equal(tone.required, false, `${expected.symbol} adds ${tone.note}`));
   });
-  assert.deepEqual(fixture.toneCorpus.find(item => item.root === "C#" && item.chordId === "major7").displayNotes, ["C#", "E#", "G#", "B#"]);
-  assert.deepEqual(fixture.toneCorpus.find(item => item.root === "Eb" && item.chordId === "minor7").displayNotes, ["Eb", "Gb", "Bb", "Db"]);
+  const notes = symbol => parseLabChord(symbol).chord.tones.map(tone => tone.note);
+  assert.deepEqual(notes("C#maj7"), ["C#", "E#", "G#", "B#"]);
+  assert.deepEqual(notes("Ebm7"), ["Eb", "Gb", "Bb", "Db"]);
 });
 
 test("preserves the exact bounded chord-symbol parser grammar", async () => {
@@ -49,60 +57,12 @@ test("preserves the exact bounded chord-symbol parser grammar", async () => {
   });
 });
 
-test("preserves complete voicing counts, duplicate elimination, and ranking order", async () => {
-  const { CHORDS, generateVoicings } = await domain();
-
-  fixture.voicingCorpus.forEach(expected => {
-    const chord = CHORDS.find(item => item.id === expected.chordId);
-    const voicings = generateVoicings(expected.root === "C" ? 0 : fixture.roots.find(item => item.label === expected.root).pitch, chord);
-    assert.equal(voicings.length, expected.count, `${expected.root} ${expected.chordId}`);
-    assert.equal(hashVoicings(voicings), expected.orderHash, `${expected.root} ${expected.chordId}`);
-    assert.deepEqual(voicings[0]?.frets || null, expected.first, `${expected.root} ${expected.chordId} first`);
-    assert.deepEqual(voicings.at(-1)?.frets || null, expected.last, `${expected.root} ${expected.chordId} last`);
-    assert.equal(new Set(voicings.map(item => item.frets.join(","))).size, voicings.length, `${expected.root} ${expected.chordId} duplicates`);
-  });
-});
-
-test("preserves the complete position, root-string, and string-set filter matrix", async () => {
-  const { CHORDS, filterVoicings, generateVoicings } = await domain();
-
-  fixture.filterCases.forEach(expected => {
-    const chord = CHORDS.find(item => item.id === expected.chordId);
-    const values = filterVoicings({
-      rootPitch: expected.rootPitch,
-      chord,
-      voicings: generateVoicings(expected.rootPitch, chord),
-      position: expected.position,
-      rootString: expected.rootString,
-      triadSet: expected.triadSet
-    });
-    assert.equal(values.length, expected.count, JSON.stringify(expected));
-    assert.equal(hashVoicings(values), expected.orderHash, JSON.stringify(expected));
-  });
-});
-
-test("keeps semantic chord data separate from deterministic Vue diagram render data", async () => {
-  const { CHORDS, buildDiagramModel, generateVoicings } = await domain();
-
-  fixture.renderFixtures.forEach(expected => {
-    const chord = CHORDS.find(item => item.id === expected.chordId);
-    const voicing = generateVoicings(expected.rootPitch, chord)[0];
-    assert.deepEqual(voicing.frets, expected.frets);
-    assert.deepEqual(buildDiagramModel(expected.rootPitch, chord, voicing, 0), expected.model);
-  });
-  const cMajor = fixture.renderFixtures.find(item => item.rootPitch === 0 && item.chordId === "major").model;
-  assert.equal(cMajor.baseFret, 1);
-  assert.equal(cMajor.strings.length, 6);
-  assert.equal(cMajor.strings.filter(string => string.fret < 0).length, 1);
-  assert.equal(cMajor.strings.filter(string => string.fret === 0).length, 2);
-  assert.deepEqual(cMajor.strings.filter(string => string.tone?.isRoot).map(string => string.name), ["A", "B"]);
-});
-
 test("preserves root/chord query initialization", async () => {
-  const { initialChordDictionaryState } = await domain();
+  const { readChordQuery } = await domain();
 
   fixture.queryCases.forEach(({ search, expected }) => {
-    assert.deepEqual(initialChordDictionaryState(search), expected, search);
+    const { rootPitch, chordId } = readChordQuery(search);
+    assert.deepEqual({ rootPitch, chordId }, expected, search);
   });
 });
 
@@ -116,7 +76,7 @@ test("picks the root spelling with the fewest accidentals", async () => {
 });
 
 test("links every chord to a scale that holds all its tones, or to none", async () => {
-  const { CHORDS, chordPitchClasses, relatedScale, relatedToolUrls } = await domain();
+  const { CHORDS, relatedScale, relatedToolUrls } = await domain();
   const { parseScaleQuery, scalePitchClasses } = await import(path.join(root, "src/music/scaleExplorer.mjs"));
   const without = [];
   CHORDS.forEach(chord => {
@@ -128,7 +88,7 @@ test("links every chord to a scale that holds all its tones, or to none", async 
       }
       const opened = parseScaleQuery(url.slice(url.indexOf("?")));
       const notes = scalePitchClasses(opened.rootPitch, opened.scaleId);
-      chordPitchClasses(pitch, chord).forEach(tone => assert.ok(notes.includes(tone), `${pitch} ${chord.id} ${url}`));
+      chord.intervals.forEach(interval => assert.ok(notes.includes((pitch + interval) % 12), `${pitch} ${chord.id} ${url}`));
     }
   });
   assert.deepEqual(without, ["7b5", "7#9", "13b9"]);

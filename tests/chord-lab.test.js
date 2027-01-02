@@ -165,7 +165,7 @@ test("a chord too big for one hand gets shapes that say what they leave out", as
   ["D6/9(b9,#9)", "D(add4,b9,#9)", "F#13(#9,b9,#11)", "Am7(b9,#11,b13)", "C7(b5,#5,b9)", "Eb(b5,omit3,omit5)", "D(add9,add11,#11)/F#"].forEach(symbol => {
     const chord = chordOf(m, symbol);
     const voicings = m.generateLabVoicings(chord);
-    const { top } = m.rankLabVoicings(voicings);
+    const top = m.rankLabVoicings(voicings).slice(0, 5);
     assert.ok(top.length >= 3, `${symbol} has ${top.length} shapes`);
     const size = voicings[0].missing.length;
     voicings.forEach(voicing => {
@@ -256,7 +256,7 @@ test("a movable grip stays in every key, even where an open string also fits", a
 test("every standard grip is offered in every key, and the customary open chord comes first", async () => {
   const m = await lab();
   const { MOVABLE_SHAPES, OPEN_SHAPES } = await import(path.join(root, "src/music/standardShapes.mjs"));
-  const shapes = symbol => m.rankLabVoicings(m.generateLabVoicings(chordOf(m, symbol))).all;
+  const shapes = symbol => m.rankLabVoicings(m.generateLabVoicings(chordOf(m, symbol)));
   Object.entries(OPEN_SHAPES).forEach(([symbol, list]) => {
     const all = shapes(symbol).map(voicing => voicing.frets.join());
     list.forEach(text => assert.ok(all.includes(shape(text).join()), `${symbol} ${text}`));
@@ -287,18 +287,13 @@ test("a slash chord may put its bass a whole step under the next note", async ()
   });
 });
 
-test("ranks five varied shapes, keeps one rootless shape and filters by fret and root", async () => {
+test("ranks five varied shapes, and keeps one rootless shape", async () => {
   const m = await lab();
   const chord = chordOf(m, "Gmaj7add13");
   const voicings = m.generateLabVoicings(chord);
   const best = m.rankLabVoicings(voicings);
-  assert.equal(best.top.length, 5);
-  assert.equal(best.top.filter(voicing => voicing.rootless).length, 1);
-  assert.equal(best.all.length, voicings.length);
-  const near12 = m.rankLabVoicings(voicings, { near: "12" });
-  assert.ok(near12.top.every(voicing => Math.abs(voicing.position - 12) <= 3), near12.top.map(v => v.position).join(","));
-  assert.ok(m.rankLabVoicings(voicings, { rootMode: "rootless" }).all.every(voicing => voicing.rootless));
-  assert.ok(m.rankLabVoicings(voicings, { rootMode: "root" }).all.every(voicing => !voicing.rootless));
+  assert.equal(best.slice(0, 5).filter(voicing => voicing.rootless).length, 1);
+  assert.equal(new Set(best).size, voicings.length);
   assert.equal(chordOf(m, "C").allowRootless, false);
   assert.ok(m.generateLabVoicings(chordOf(m, "C")).every(voicing => !voicing.rootless));
 });
@@ -331,13 +326,13 @@ test("the image export draws the chord, five cards and an ASCII file name", asyn
   const m = await lab();
   const { generateChordLabSvg, chordLabFilename } = await labExport();
   const chord = chordOf(m, "Gmaj7add13");
-  const { top } = m.rankLabVoicings(m.generateLabVoicings(chord));
+  const top = m.rankLabVoicings(m.generateLabVoicings(chord)).slice(0, 5);
   const svg = generateChordLabSvg({
     chord,
     tonesText: "R G · 3 B",
     items: top.map((voicing, index) => ({ voicing, rankText: `#${index + 1}`, positionText: `Fret ${voicing.position}` }))
-  }, { theme: "light", imageText: { tool: "和弦實驗室", shapes: "推薦指型" } });
-  assert.match(svg, /Jam Tracks Hub · 和弦實驗室/);
+  }, { theme: "light", imageText: { tool: "和弦圖鑑", shapes: "推薦指型" } });
+  assert.match(svg, /Jam Tracks Hub · 和弦圖鑑/);
   assert.match(svg, />Gmaj7add13</);
   assert.equal((svg.match(/>#\d</g) || []).length, 5);
   assert.match(svg, />Rootless</);

@@ -590,36 +590,14 @@ function diversify(list, count, maxRootless = count) {
   return chosen;
 }
 
-export function rankLabVoicings(voicings, { near = "best", rootMode = "all" } = {}) {
-  let list = voicings;
-  if (rootMode === "root") list = list.filter(voicing => !voicing.rootless);
-  if (rootMode === "rootless") list = list.filter(voicing => voicing.rootless);
-  const maxRootless = rootMode === "rootless" ? TOP_VOICING_COUNT : 1;
-  let top;
-  if (near !== "best") {
-    const target = Number(near);
-    const distance = voicing => target === 0
-      ? (voicing.hasOpen ? 0 : voicing.position)
-      : Math.abs((voicing.hasOpen && voicing.position <= 4 ? 0 : voicing.position) - target);
-    list = [...list].sort((a, b) => distance(a) - distance(b) || b.score - a.score);
-    // Vary the shapes near the chosen fret first; only then reach further away.
-    // Varied shapes around the chosen fret first, then the next closest ones.
-    top = diversify(list.filter(voicing => distance(voicing) <= 2), TOP_VOICING_COUNT, maxRootless);
-    const rootlessCount = () => top.filter(voicing => voicing.rootless).length;
-    [true, false].forEach(limitRootless => list.forEach(voicing => {
-      if (top.length >= TOP_VOICING_COUNT || top.includes(voicing)) return;
-      if (limitRootless && voicing.rootless && rootlessCount() >= maxRootless) return;
-      top.push(voicing);
-    }));
-  } else {
-    top = diversify(list, TOP_VOICING_COUNT, maxRootless);
-  }
-  if (near === "best" && rootMode === "all" && top.length === TOP_VOICING_COUNT && !top.some(voicing => voicing.rootless)) {
-    const rootless = list.find(voicing => voicing.rootless);
+// Best shapes first: five varied ones with room for one rootless grip, then the rest by score.
+export function rankLabVoicings(voicings) {
+  const top = diversify(voicings, TOP_VOICING_COUNT, 1);
+  if (top.length === TOP_VOICING_COUNT && !top.some(voicing => voicing.rootless)) {
+    const rootless = voicings.find(voicing => voicing.rootless);
     if (rootless) top[top.length - 1] = rootless;
   }
-  const rest = list.filter(voicing => !top.includes(voicing));
-  return { top, all: [...top, ...rest] };
+  return [...top, ...voicings.filter(voicing => !top.includes(voicing))];
 }
 
 function easiest(voicings, limit = 8) {

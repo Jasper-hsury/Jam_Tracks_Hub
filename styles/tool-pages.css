@@ -1797,7 +1797,7 @@ html[data-theme] main.v3-tool-page .chord-suggestions {
     color: var(--ink);
 }
 
-html[data-theme] main.v3-tool-page .chord-suggestions :is(button, a) {
+html[data-theme] main.v3-tool-page .chord-suggestions button {
     display: inline-flex;
     align-items: center;
     min-height: 40px;

@@ -33,7 +33,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "" 
     selected: item.id === type.value?.id,
     symbol: symbolForType(chord.value, item)
   })));
-  const ranked = computed(() => rankLabVoicings(generateLabVoicings(chord.value)).all);
+  const ranked = computed(() => rankLabVoicings(generateLabVoicings(chord.value)));
   const filtered = computed(() => position.value !== "all" || lowestString.value !== "all");
   const matching = computed(() => filterShapes(ranked.value, { position: position.value, lowestString: lowestString.value }));
   const shapes = computed(() => matching.value.slice(0, shapeLimit(extraPages.value, filtered.value)));
