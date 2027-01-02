@@ -61,9 +61,9 @@ function paletteForTheme(theme) {
   return theme === "light"
     ? {
       name: "light",
-      page: "#ece7de", glow: "rgba(242, 183, 5, 0.22)", tray: "#f8f5ef", trayEdge: "rgba(15, 43, 76, 0.08)",
-      card: "#f2ede5", cardEdge: "#e0d8cb", text: "#0f2b4c", muted: "#4e5d70",
-      grid: "#8a93a0", nut: "#0f2b4c", stage: "#0f2b4c", stageEdge: "rgba(15, 43, 76, 0)",
+      page: "#ece7de", glow: "rgba(242, 183, 5, 0.22)", tray: "#f8f5ef", trayEdge: "rgba(36, 76, 116, 0.08)",
+      card: "#f2ede5", cardEdge: "#e0d8cb", text: "#244c74", muted: "#4e5d70",
+      grid: "#8a93a0", nut: "#244c74", stage: "#244c74", stageEdge: "rgba(36, 76, 116, 0)",
       tone: {
         root: { fill: "#1d6b6b", stroke: "#f2ede5", text: "#fffaf2", ring: "#1d6b6b" },
         third: { fill: "#8a5528", stroke: "#f2ede5", text: "#fffaf2", ring: "#8a5528" },

@@ -357,7 +357,7 @@ test("keeps every shared music/backend consumer byte-identical", () => {
   const expectedHashes = {
     "scripts/chord-shapes.js": "298f4e848660115c271bed94a8ec30a8a28989ef73800f7935e9c2571c2ec8da",
     "styles/chord-dictionary.css": "0fe2af95a2598cd252e850bbb7035e02a8ca89af671a81234fe7f614f0852653",
-    "styles/themes.css": "adadbec421220f8f86f090c9112d92350dda1004c3062004280d734dd99ef901",
+    "styles/themes.css": "de292484e091c96c6d999ad835873f2b91cefc98292a83126db43c6efeeae17b",
     "scripts/song-workspace-core.js": "d792e65873c140deda2ac576370bcd940d14e1f35d9fb5da88bbd11431b28ecb",
     "scripts/song-workspace-storage.js": "b11c00dcb5cafb3ca414ccc9fec59bd6931dc39fe3658ecec33003f4d7d210ae",
     "scripts/song-workspace-import.js": "7c04c4890176ac235d93f29ed9ca2440466978b7973fbb4e07e5c3ee9d311b56",

@@ -337,7 +337,7 @@ test("keeps backend, established tools and CSS byte-identical", () => {
   });
   const frozen = {
     "styles/components.css": "e70266dfe5f851eb5a7f6ced9432ef64cbd8a3561f7293525c9b5ae0c520eb70",
-    "styles/themes.css": "adadbec421220f8f86f090c9112d92350dda1004c3062004280d734dd99ef901"
+    "styles/themes.css": "de292484e091c96c6d999ad835873f2b91cefc98292a83126db43c6efeeae17b"
   };
   Object.entries(frozen).forEach(([file, expected]) => {
     const hash = crypto.createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex");

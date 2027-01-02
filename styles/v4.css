@@ -396,7 +396,7 @@ html[data-theme="light"] .v3-home .v4-stage-tray {
     background: rgba(255, 255, 255, 0.55);
     box-shadow:
         0 1px 0 rgba(255, 255, 255, 0.9) inset,
-        0 50px 100px -40px rgba(15, 43, 76, 0.4);
+        0 50px 100px -40px rgba(var(--ink-rgb), 0.4);
 }
 
 html[data-theme] .v3-home .v4-stage {
@@ -697,6 +697,11 @@ html[data-theme]:lang(zh) .v3-home .v3-band h2 {
 
 html[data-theme] .v3-home .v3-band .home-eyebrow {
     color: var(--highlight);
+}
+
+/* Day's softer navy needs the brighter yellow for text this small. */
+html[data-theme="light"] .v3-home .v3-band .home-eyebrow {
+    color: #ffcb33;
 }
 
 html[data-theme] .v3-home .v3-side-title {
@@ -1363,12 +1368,12 @@ html[data-theme] main.v3-tool-page .scale-summary .scale-image-theme button {
 
 html[data-theme] main.v3-tool-page .scale-summary .scale-image-theme button.is-selected,
 html[data-theme] main.v3-tool-page .scale-summary .scale-image-theme button.is-selected:hover {
-    color: #0f2b4c;
+    color: var(--on-highlight);
     background: #f1e9d8;
 }
 
 html[data-theme] main.v3-tool-page .scale-summary .scale-image-theme button:not(.is-selected):hover {
-    color: #0f2b4c;
+    color: var(--on-highlight);
     background: #f2b705;
 }
 

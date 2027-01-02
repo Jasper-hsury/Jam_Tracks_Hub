@@ -29,7 +29,7 @@ test("every page loads the v4 stylesheet last, and the build adds its content ke
 
 test("day and night themes use the Jazz Stage palette and the stored theme values stay the same", () => {
   assert.match(themes, /v4 Jazz Stage tokens: night theme \(stored as "default"\)[\s\S]*--paper: #081627;[\s\S]*--ink: #f1e9d8;[\s\S]*--accent: #f2b705;/);
-  assert.match(themes, /html\[data-theme="light"\] \{[\s\S]*v4 Jazz Stage tokens: day theme[\s\S]*--paper: #ece7de;[\s\S]*--ink: #0f2b4c;[\s\S]*--accent: #1d6b6b;/);
+  assert.match(themes, /html\[data-theme="light"\] \{[\s\S]*v4 Jazz Stage tokens: day theme[\s\S]*--paper: #ece7de;[\s\S]*--ink: #244c74;[\s\S]*--accent: #1d6b6b;[\s\S]*--on-highlight: #183a5b;\s*--stage: #244c74;/);
   assert.match(themes, /--highlight: #f2b705;\s*--on-highlight: #0f2b4c;\s*--stage: #0f2b4c;/);
   const useTheme = read("src/composables/useTheme.js");
   assert.match(useTheme, /const LIGHT_THEME = "light";/);
@@ -134,7 +134,7 @@ test("Contact, Give Feedback, Subscribe, Play scale and Download PNG share the b
 });
 
 test("the PNG background toggle turns yellow with navy text on hover", () => {
-  assert.match(css, /\.scale-image-theme button:not\(\.is-selected\):hover \{\s*color: #0f2b4c;\s*background: #f2b705;/);
+  assert.match(css, /\.scale-image-theme button:not\(\.is-selected\):hover \{\s*color: var\(--on-highlight\);\s*background: #f2b705;/);
 });
 
 test("the retired v3 hero layout rules are gone from pages.css", () => {
