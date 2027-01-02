@@ -298,6 +298,33 @@ test("keeps Vue DOM ownership, accessibility, bilingual state, and existing geom
   [view, diagram].forEach(source => assert.doesNotMatch(source, /v-html|innerHTML|data-i18n/));
 });
 
+test("Chord Dictionary shows every label in the page language", async () => {
+  const { CHORD_CATEGORIES, CHORDS, visibleChordCategories } = await domain();
+  const messages = locale => JSON.parse(read(`locales/${locale}/common.json`)).pages.chordDictionary;
+  const english = messages("en");
+  const chinese = messages("zh-TW");
+  CHORDS.forEach(chord => assert.equal(english.types[chord.id].name, chord.name));
+  CHORD_CATEGORIES.forEach(category => assert.equal(english.categories[category.id].name, category.name));
+  [[CHORDS, "types"], [CHORD_CATEGORIES, "categories"]].forEach(([items, group]) => {
+    assert.deepEqual(Object.keys(chinese[group]), items.map(item => item.id));
+    Object.entries(chinese[group]).forEach(([id, text]) => {
+      assert.doesNotMatch(text.name, /[A-Za-z]/, id);
+      assert.match(text.description, /[\u4e00-\u9fff]/, id);
+    });
+  });
+  const found = visibleChordCategories("掛四", chinese.types).flatMap(category => category.chords.map(chord => chord.id));
+  assert.deepEqual(found, ["sus4", "sevenSus4", "nineSus4"]);
+
+  // Words typed straight into a template would stay English on the Chinese page.
+  ["src/views/ChordDictionaryView.vue", "src/components/chords/ChordDictionaryDiagram.vue"].forEach(file => {
+    const template = read(file).match(/<template>([\s\S]*)<\/template>/)[1];
+    const text = template.replace(/\{\{[\s\S]*?\}\}/g, "").replace(/<(?:"[^"]*"|[^">])*>/g, " ").replace(/&#\d+;/g, " ");
+    assert.doesNotMatch(text, /[A-Za-z]{2,}/, file);
+    assert.doesNotMatch(template, /[^:]aria-label="/, file);
+    [...template.matchAll(/messages\.(\w+)/g)].forEach(([, key]) => assert.ok(key in english && key in chinese, `${file} ${key}`));
+  });
+});
+
 test("removes only the zero-caller page-owned runtime and preserves every shared consumer", () => {
   const html = read("chord-dictionary.html");
   const packageJson = read("package.json");

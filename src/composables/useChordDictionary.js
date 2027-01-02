@@ -13,7 +13,7 @@ import {
   visibleChordCategories
 } from "../music/chordDictionary.mjs";
 
-export function useChordDictionary({ search = globalThis.location?.search || "" } = {}) {
+export function useChordDictionary({ search = globalThis.location?.search || "", typeTexts = () => ({}) } = {}) {
   const initial = initialChordDictionaryState(search);
   const rootPitch = ref(initial.rootPitch);
   const chordId = ref(initial.chordId);
@@ -27,7 +27,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "" 
 
   const chord = computed(() => CHORDS.find(item => item.id === chordId.value) || CHORDS[0]);
   const rootText = computed(() => typedRootName.value || preferredRootName(rootPitch.value, chord.value));
-  const categories = computed(() => visibleChordCategories(searchText.value));
+  const categories = computed(() => visibleChordCategories(searchText.value, typeTexts()));
   const voicings = computed(() => generateVoicings(rootPitch.value, chord.value));
   const filteredVoicings = computed(() => filterVoicings({
     rootPitch: rootPitch.value,

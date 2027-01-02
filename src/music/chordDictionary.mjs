@@ -320,10 +320,6 @@ export function nearestPositionTarget(frets) {
   , POSITION_TARGETS[0]);
 }
 
-export function rootStringLabel(rootString) {
-  return ({ "6": "6th string", "5": "5th string", "4": "4th string", "3": "3rd string", "2": "2nd string", "1": "1st string" })[String(rootString)] || "any root string";
-}
-
 export function voicingHasRootOnString(rootPitch, chord, frets, rootString) {
   if (rootString === "all") return true;
   const stringIndex = 6 - Number(rootString);
@@ -395,13 +391,16 @@ export function buildDiagramModel(rootPitch, chord, voicing, index, rootText = r
   };
 }
 
-export function visibleChordCategories(search) {
+// typeTexts: translated { name, description } by chord id, so a search works in
+// the page language as well as in English.
+export function visibleChordCategories(search, typeTexts = {}) {
   const parsed = parseChordSymbolInput(search);
   const query = parsed ? "" : String(search || "").trim().toLowerCase();
   return CHORD_CATEGORIES.map(category => ({
     ...category,
     chords: category.chords.filter(chord => !query || [
-      chord.name, chord.suffix, chord.formula.join(" "), chord.description
+      chord.name, chord.suffix, chord.formula.join(" "), chord.description,
+      typeTexts[chord.id]?.name || "", typeTexts[chord.id]?.description || ""
     ].join(" ").toLowerCase().includes(query))
   })).filter(category => category.chords.length);
 }

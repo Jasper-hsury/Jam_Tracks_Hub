@@ -15,7 +15,6 @@ import {
   relatedToolUrls,
   rootButtonLabel,
   ROOTS,
-  rootStringLabel,
   TUNING_MIDI
 } from "../music/chordDictionary.mjs";
 import { SCALE_TYPES } from "../music/scaleExplorer.mjs";
@@ -24,31 +23,26 @@ import englishMessages from "../../locales/en/common.json";
 import traditionalChineseMessages from "../../locales/zh-TW/common.json";
 
 const localeMessages = { en: englishMessages, "zh-TW": traditionalChineseMessages };
-const descriptionKeyById = {
-  major: "major", minor: "minor", dominant7: "7", major7: "maj7",
-  minor7: "m7", halfDiminished7: "m7b5", sus4: "sus4", sus2: "sus2"
-};
 const { language } = useSiteLocale();
 const locale = computed(() => localeMessages[language.value] || localeMessages.en);
 const messages = computed(() => locale.value.pages.chordDictionary);
 const common = computed(() => locale.value.common);
-const state = useChordDictionary();
+const state = useChordDictionary({ typeTexts: () => messages.value.types });
 const shapeGrid = ref(null);
 const dictionaryDetail = ref(null);
 const isPlaying = ref(false);
 const audioPlayer = createChordDictionaryAudioPlayer();
 
-const selectedName = computed(() => chordDisplayName(state.rootPitch.value, state.chord.value, state.rootText.value));
+const selectedName = computed(() => language.value === "zh-TW"
+  ? `${state.rootText.value} ${messages.value.types[state.chord.value.id].name}`
+  : chordDisplayName(state.rootPitch.value, state.chord.value, state.rootText.value));
 const selectedSymbol = computed(() => chordSymbolText(state.rootPitch.value, state.chord.value, state.rootText.value));
 const selectedNotes = computed(() => chordNoteNames(state.rootPitch.value, state.chord.value, state.rootText.value).join(" · "));
-const selectedDescription = computed(() => {
-  const key = descriptionKeyById[state.chord.value.id];
-  return key ? locale.value.chord.description[key] : state.chord.value.description;
-});
+const selectedDescription = computed(() => messages.value.types[state.chord.value.id].description);
 // Each button shows the name its chord opens with.
 function qualityButtonSymbol(chord) {
   const root = state.chordId.value === chord.id ? state.rootText.value : preferredRootName(state.rootPitch.value, chord);
-  return `${root}${chord.suffix || " major"}`;
+  return `${root}${chord.suffix || (language.value === "zh-TW" ? "" : " major")}`;
 }
 const toolUrls = computed(() => relatedToolUrls(state.rootPitch.value, state.chord.value));
 const scaleLinkText = computed(() => {
@@ -67,11 +61,13 @@ const shapeCountText = computed(() => {
     : (count === 1 ? "shapeCount_one" : "shapeCount_other");
   return format(messages.value[key], filtered ? { count, total } : { count });
 });
-const emptyPositionLabel = computed(() => state.position.value === "all" ? "all positions" : `near fret ${state.position.value}`);
-const emptyRootStringLabel = computed(() => state.rootString.value === "all" ? "any root string" : `root on ${rootStringLabel(state.rootString.value)}`);
 const emptyHelp = computed(() => state.triadSet.value !== "all" && !state.stringSetAllowed.value
-  ? "The 1-3 view is for triads; the 1-4 and 1-5 views support triads and four-note seventh chords."
-  : "Choose another fret area, root string, string set, or select All.");
+  ? messages.value.stringSetHelp
+  : messages.value.noShapesHelp);
+const rootStringOptions = computed(() => [
+  { value: "all", label: common.value.all },
+  ...["6", "5", "4", "3", "2", "1"].map(value => ({ value, label: messages.value[`string${value}`] }))
+]);
 
 function format(template, variables) {
   return String(template).replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (match, name) =>
@@ -183,7 +179,7 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
         <div class="dictionary-categories" id="chordCategoryList" aria-live="polite">
           <section v-for="category in state.categories.value" :key="category.id" class="dictionary-category">
             <div class="dictionary-category-heading">
-              <div><h3>{{ category.name }}</h3><p>{{ category.description }}</p></div>
+              <div><h3>{{ messages.categories[category.id].name }}</h3><p>{{ messages.categories[category.id].description }}</p></div>
               <span>{{ category.chords.length }}</span>
             </div>
             <div class="dictionary-quality-grid">
@@ -196,12 +192,12 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
                 :class="{ 'is-selected': state.chordId.value === chord.id }"
                 :aria-pressed="String(state.chordId.value === chord.id)"
                 @click="selectChord(chord.id)"
-              ><strong>{{ chord.name }}</strong><span>{{ qualityButtonSymbol(chord) }}</span></button>
+              ><strong>{{ messages.types[chord.id].name }}</strong><span>{{ qualityButtonSymbol(chord) }}</span></button>
             </div>
           </section>
           <div v-if="!state.categories.value.length" class="dictionary-empty">
-            <strong>No chord types found.</strong>
-            <span>Try a broader term such as seventh, minor, suspended, or altered.</span>
+            <strong>{{ messages.noTypes }}</strong>
+            <span>{{ messages.noTypesHelp }}</span>
           </div>
         </div>
       </div>
@@ -237,7 +233,7 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
           <span id="shapeCount">{{ shapeCountText }}</span>
         </div>
 
-        <div class="dictionary-position-filter" id="shapePositionFilter" aria-label="Filter chord shapes by fret area">
+        <div class="dictionary-position-filter" id="shapePositionFilter" :aria-label="messages.positionFilterLabel">
           <span>{{ messages.position }}</span>
           <button type="button" :class="{ 'is-selected': state.position.value === 'all' }" :aria-pressed="String(state.position.value === 'all')" data-position="all" @click="selectPosition('all')">{{ common.all }}</button>
           <button
@@ -251,10 +247,10 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
           >{{ format(messages.near, { fret }) }}</button>
         </div>
 
-        <div class="dictionary-position-filter dictionary-root-string-filter" id="shapeRootStringFilter" aria-label="Filter chord shapes by root string">
+        <div class="dictionary-position-filter dictionary-root-string-filter" id="shapeRootStringFilter" :aria-label="messages.rootStringFilterLabel">
           <span>{{ messages.rootString }}</span>
           <button
-            v-for="item in [{ value: 'all', label: common.all }, { value: '6', label: '6th E' }, { value: '5', label: '5th A' }, { value: '4', label: '4th D' }, { value: '3', label: '3rd G' }, { value: '2', label: '2nd B' }, { value: '1', label: '1st e' }]"
+            v-for="item in rootStringOptions"
             :key="item.value"
             type="button"
             :data-root-string="item.value"
@@ -264,7 +260,7 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
           >{{ item.label }}</button>
         </div>
 
-        <div class="dictionary-position-filter dictionary-triad-filter" id="shapeTriadFilter" aria-label="Filter chord shapes by string set">
+        <div class="dictionary-position-filter dictionary-triad-filter" id="shapeTriadFilter" :aria-label="messages.stringSetFilterLabel">
           <span>{{ messages.stringSet }}</span>
           <button
             v-for="item in [{ value: 'all', label: messages.allShapes }, { value: 'top-three', label: messages.topThree }, { value: 'top-four', label: messages.topFour }, { value: 'top-five', label: messages.topFive }]"
@@ -283,16 +279,17 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
             :key="`${shapeStartIndex + index}-${voicing.frets.join(',')}`"
             :chord="state.chord.value"
             :index="shapeStartIndex + index"
+            :messages="messages"
             :root-pitch="state.rootPitch.value"
             :root-text="state.rootText.value"
             :voicing="voicing"
           />
           <div v-if="!state.filteredVoicings.value.length" class="dictionary-empty">
-            <strong>No shapes found for {{ emptyPositionLabel }} with {{ emptyRootStringLabel }}.</strong>
+            <strong>{{ messages.noShapesTitle }}</strong>
             <span>{{ emptyHelp }}</span>
           </div>
         </div>
-        <nav class="dictionary-pagination" id="shapePagination" aria-label="Chord shape pages" :hidden="state.pageCount.value <= 1">
+        <nav class="dictionary-pagination" id="shapePagination" :aria-label="messages.pagesLabel" :hidden="state.pageCount.value <= 1">
           <button id="previousShapesButton" type="button" :disabled="state.page.value === 0" @click="previousPage">{{ common.previous }}</button>
           <span id="shapePageStatus" aria-live="polite">{{ format(messages.pageStatus, { page: state.page.value + 1, total: state.pageCount.value }) }}</span>
           <button id="nextShapesButton" type="button" :disabled="state.page.value >= state.pageCount.value - 1" @click="nextPage">{{ common.next }}</button>

@@ -327,7 +327,7 @@
       "step": "第 1 步",
       "browseTitle": "選擇根音與和弦類型",
       "searchLabel": "和弦符號或類型",
-      "searchPlaceholder": "例如 Cm7、CM7、C7、suspended……",
+      "searchPlaceholder": "例如 Cm7、CM7、C7、掛四……",
       "rootNote": "根音",
       "selectedChord": "已選和弦",
       "playChord": "播放和弦",
@@ -358,7 +358,188 @@
       "practiceNotes": "練習指板音名",
       "rootPosition": "根音位置",
       "muted": "悶音",
-      "open": "空弦"
+      "open": "空弦",
+      "shapeNumber": "指型 {{number}}",
+      "lowPosition": "開放／低把位",
+      "startsAtFret": "從第 {{fret}} 格開始",
+      "diagramLabel": "{{symbol}} 吉他指型 {{number}}：{{frets}}。{{tones}}",
+      "diagramTone": "{{string}} 弦{{position}}：{{label}} {{note}}",
+      "diagramFret": "第 {{fret}} 格",
+      "string6": "6 弦 E",
+      "string5": "5 弦 A",
+      "string4": "4 弦 D",
+      "string3": "3 弦 G",
+      "string2": "2 弦 B",
+      "string1": "1 弦 e",
+      "positionFilterLabel": "依把位篩選指型",
+      "rootStringFilterLabel": "依根音弦篩選指型",
+      "stringSetFilterLabel": "依弦組篩選指型",
+      "pagesLabel": "指型分頁",
+      "noTypes": "找不到和弦類型。",
+      "noTypesHelp": "試試較廣的關鍵字，例如七和弦、小、掛四或 sus。",
+      "noShapesTitle": "沒有符合這些條件的指型。",
+      "noShapesHelp": "換一個把位、根音弦或弦組，或選「全部」。",
+      "stringSetHelp": "1–3 弦只適用三和弦；1–4 弦與 1–5 弦適用三和弦和四個音的七和弦。",
+      "categories": {
+        "triads": {
+          "name": "三和弦",
+          "description": "由三個音組成的基礎和弦"
+        },
+        "seventh": {
+          "name": "七和弦",
+          "description": "三和弦再加上七度音"
+        },
+        "sixth-added": {
+          "name": "六和弦與加音和弦",
+          "description": "不含七度，增添色彩的和弦"
+        },
+        "extended": {
+          "name": "延伸和弦",
+          "description": "九、十一與十三和弦"
+        },
+        "suspended-power": {
+          "name": "懸掛和弦與強力和弦",
+          "description": "開放的聲響，不分大小調"
+        },
+        "altered": {
+          "name": "變化屬和弦",
+          "description": "改變組成音、增加張力的屬和弦"
+        }
+      },
+      "types": {
+        "major": {
+          "name": "大三和弦",
+          "description": "基本大三和弦：穩定、開闊且具有解決感。"
+        },
+        "minor": {
+          "name": "小三和弦",
+          "description": "基本小三和弦：較陰暗、內斂而富有情緒。"
+        },
+        "diminished": {
+          "name": "減三和弦",
+          "description": "緊張而對稱的三和弦，由兩個小三度疊成。"
+        },
+        "augmented": {
+          "name": "增三和弦",
+          "description": "明亮但不安定的三和弦，五度升高半音。"
+        },
+        "dominant7": {
+          "name": "屬七和弦",
+          "description": "帶藍調感的屬七色彩，具有強烈解決傾向。"
+        },
+        "major7": {
+          "name": "大七和弦",
+          "description": "明亮的大和弦色彩，搭配柔和、漂浮感的七度音。"
+        },
+        "minor7": {
+          "name": "小七和弦",
+          "description": "小和弦色彩搭配流暢、帶爵士感的七度音。"
+        },
+        "minorMajor7": {
+          "name": "小大七和弦",
+          "description": "小三和弦加上大七度，聲音充滿戲劇感。"
+        },
+        "diminished7": {
+          "name": "減七和弦",
+          "description": "完全對稱的減和弦，帶有強烈的推進感。"
+        },
+        "halfDiminished7": {
+          "name": "半減七和弦",
+          "description": "緊張的小七降五色彩，適合爵士和聲與導向式進行。"
+        },
+        "sixth": {
+          "name": "大六和弦",
+          "description": "大三和弦加上甜美、協和的六度。"
+        },
+        "minor6": {
+          "name": "小六和弦",
+          "description": "小三和弦加上大六度，色彩細膩成熟。"
+        },
+        "add9": {
+          "name": "加九和弦",
+          "description": "大三和弦加上九度，不含七度。"
+        },
+        "minorAdd9": {
+          "name": "小加九和弦",
+          "description": "小三和弦加上九度，聲音寬廣。"
+        },
+        "sixNine": {
+          "name": "六九和弦",
+          "description": "同時有六度和九度，圓潤精緻的大和弦色彩。"
+        },
+        "ninth": {
+          "name": "屬九和弦",
+          "description": "屬七和弦再加上色彩豐富的九度。"
+        },
+        "major9": {
+          "name": "大九和弦",
+          "description": "大七和弦加上九度，聲音飽滿華麗。"
+        },
+        "minor9": {
+          "name": "小九和弦",
+          "description": "小七和弦加上九度，寬廣而柔和。"
+        },
+        "eleventh": {
+          "name": "屬十一和弦",
+          "description": "一路疊到十一度，聲音厚實的屬和弦。"
+        },
+        "minor11": {
+          "name": "小十一和弦",
+          "description": "開闊的小和弦色彩，實際彈奏時常省略部分組成音。"
+        },
+        "thirteenth": {
+          "name": "屬十三和弦",
+          "description": "豐富的屬和弦，特色音是十三度。"
+        },
+        "major13": {
+          "name": "大十三和弦",
+          "description": "結合大七度、九度和十三度的寬廣大和弦色彩。"
+        },
+        "minor13": {
+          "name": "小十三和弦",
+          "description": "加上大十三度、充滿靈魂樂味道的小和弦。"
+        },
+        "sus2": {
+          "name": "掛二和弦",
+          "description": "以二度取代三度的懸掛和弦聲響。"
+        },
+        "sus4": {
+          "name": "掛四和弦",
+          "description": "以四度取代三度的懸掛和弦聲響。"
+        },
+        "sevenSus4": {
+          "name": "屬七掛四和弦",
+          "description": "屬七和弦的三度換成四度。"
+        },
+        "power": {
+          "name": "強力和弦",
+          "description": "只有根音和五度：直接、中性，很適合破音吉他。"
+        },
+        "sevenFlat5": {
+          "name": "屬七降五和弦",
+          "description": "五度降低半音的屬七和弦。"
+        },
+        "sevenSharp5": {
+          "name": "屬七升五和弦",
+          "description": "五度升高半音的屬七和弦。"
+        },
+        "sevenFlat9": {
+          "name": "屬七降九和弦",
+          "description": "加上降九度、張力強烈的屬七和弦。"
+        },
+        "sevenSharp9": {
+          "name": "屬七升九和弦",
+          "description": "同時帶有大三度和小三度色彩的屬七和弦。"
+        },
+        "nineSus4": {
+          "name": "屬九掛四和弦",
+          "description": "屬九和弦的三度換成四度。"
+        },
+        "thirteenFlat9": {
+          "name": "屬十三降九和弦",
+          "description": "結合降九度和十三度，聲音厚重的變化屬和弦。"
+        }
+      }
     },
     "scaleExplorer": {
       "title": "音階",
@@ -932,18 +1113,6 @@
       "21": "心動",
       "22": "驚艷",
       "23": "流行"
-    }
-  },
-  "chord": {
-    "description": {
-      "major": "基本大三和弦：穩定、開闊且具有解決感。",
-      "minor": "基本小三和弦：較陰暗、內斂而富有情緒。",
-      "maj7": "明亮的大和弦色彩，搭配柔和、漂浮感的七度音。",
-      "m7": "小和弦色彩搭配流暢、帶爵士感的七度音。",
-      "7": "帶藍調感的屬七色彩，具有強烈解決傾向。",
-      "m7b5": "緊張的小七降五色彩，適合爵士和聲與導向式進行。",
-      "sus4": "以四度取代三度的懸掛和弦聲響。",
-      "sus2": "以二度取代三度的懸掛和弦聲響。"
     }
   },
   "scale": {

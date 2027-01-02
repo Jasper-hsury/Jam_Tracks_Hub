@@ -358,7 +358,188 @@
       "practiceNotes": "Practice fretboard notes",
       "rootPosition": "Root pos.",
       "muted": "muted",
-      "open": "open"
+      "open": "open",
+      "shapeNumber": "Shape {{number}}",
+      "lowPosition": "Open / low position",
+      "startsAtFret": "Starts at fret {{fret}}",
+      "diagramLabel": "{{symbol}} guitar shape {{number}}: {{frets}}. {{tones}}",
+      "diagramTone": "{{string}} string {{position}}: {{label}} {{note}}",
+      "diagramFret": "fret {{fret}}",
+      "string6": "6th E",
+      "string5": "5th A",
+      "string4": "4th D",
+      "string3": "3rd G",
+      "string2": "2nd B",
+      "string1": "1st e",
+      "positionFilterLabel": "Filter chord shapes by fret area",
+      "rootStringFilterLabel": "Filter chord shapes by root string",
+      "stringSetFilterLabel": "Filter chord shapes by string set",
+      "pagesLabel": "Chord shape pages",
+      "noTypes": "No chord types found.",
+      "noTypesHelp": "Try a broader term such as seventh, minor, suspended, or altered.",
+      "noShapesTitle": "No shapes match these filters.",
+      "noShapesHelp": "Choose another fret area, root string, string set, or select All.",
+      "stringSetHelp": "The 1-3 view is for triads; the 1-4 and 1-5 views support triads and four-note seventh chords.",
+      "categories": {
+        "triads": {
+          "name": "Triads",
+          "description": "Three-note foundations"
+        },
+        "seventh": {
+          "name": "Seventh Chords",
+          "description": "Triads with an added seventh"
+        },
+        "sixth-added": {
+          "name": "Sixth & Added Tone",
+          "description": "Color without a dominant seventh"
+        },
+        "extended": {
+          "name": "Extended Chords",
+          "description": "Ninths, elevenths, and thirteenths"
+        },
+        "suspended-power": {
+          "name": "Suspended & Power",
+          "description": "Open harmony and neutral thirds"
+        },
+        "altered": {
+          "name": "Altered Dominant",
+          "description": "Dominant tension with changed chord tones"
+        }
+      },
+      "types": {
+        "major": {
+          "name": "Major",
+          "description": "The basic major triad: stable, open, and resolved."
+        },
+        "minor": {
+          "name": "Minor",
+          "description": "The basic minor triad: darker, inward, and emotional."
+        },
+        "diminished": {
+          "name": "Diminished",
+          "description": "A tense, symmetrical triad built from two minor thirds."
+        },
+        "augmented": {
+          "name": "Augmented",
+          "description": "A bright, unsettled triad with a raised fifth."
+        },
+        "dominant7": {
+          "name": "Dominant 7",
+          "description": "A bluesy dominant color that wants to resolve."
+        },
+        "major7": {
+          "name": "Major 7",
+          "description": "A bright major sound with a soft, floating seventh."
+        },
+        "minor7": {
+          "name": "Minor 7",
+          "description": "A minor sound with a smooth, jazzy seventh."
+        },
+        "minorMajor7": {
+          "name": "Minor Major 7",
+          "description": "A minor triad with a dramatic natural seventh."
+        },
+        "diminished7": {
+          "name": "Diminished 7",
+          "description": "A fully symmetrical diminished chord with intense movement."
+        },
+        "halfDiminished7": {
+          "name": "Half-Diminished 7",
+          "description": "A tense minor seventh flat five color for jazz and leading motion."
+        },
+        "sixth": {
+          "name": "Major 6",
+          "description": "A major triad colored by a sweet, consonant sixth."
+        },
+        "minor6": {
+          "name": "Minor 6",
+          "description": "A minor chord with a sophisticated natural sixth."
+        },
+        "add9": {
+          "name": "Add 9",
+          "description": "A major triad with an added ninth and no seventh."
+        },
+        "minorAdd9": {
+          "name": "Minor Add 9",
+          "description": "A minor triad with a spacious added ninth."
+        },
+        "sixNine": {
+          "name": "6 / 9",
+          "description": "A polished major sound combining the sixth and ninth."
+        },
+        "ninth": {
+          "name": "Dominant 9",
+          "description": "A dominant seventh expanded with a colorful ninth."
+        },
+        "major9": {
+          "name": "Major 9",
+          "description": "A lush major seventh with an added ninth."
+        },
+        "minor9": {
+          "name": "Minor 9",
+          "description": "A broad, mellow minor seventh with an added ninth."
+        },
+        "eleventh": {
+          "name": "Dominant 11",
+          "description": "A dense dominant sound extending through the eleventh."
+        },
+        "minor11": {
+          "name": "Minor 11",
+          "description": "An expansive minor sound often voiced without every chord tone."
+        },
+        "thirteenth": {
+          "name": "Dominant 13",
+          "description": "A rich dominant chord whose characteristic color is the thirteenth."
+        },
+        "major13": {
+          "name": "Major 13",
+          "description": "A wide major color combining the natural seventh, ninth, and thirteenth."
+        },
+        "minor13": {
+          "name": "Minor 13",
+          "description": "A soulful minor extension with a natural thirteenth."
+        },
+        "sus2": {
+          "name": "Suspended 2",
+          "description": "A suspended sound that replaces the third with the second."
+        },
+        "sus4": {
+          "name": "Suspended 4",
+          "description": "A suspended sound that replaces the third with the fourth."
+        },
+        "sevenSus4": {
+          "name": "7 Sus 4",
+          "description": "A dominant seventh chord with the third suspended to the fourth."
+        },
+        "power": {
+          "name": "Power Chord",
+          "description": "Root and fifth only: direct, neutral, and ideal for distorted guitar."
+        },
+        "sevenFlat5": {
+          "name": "7 Flat 5",
+          "description": "A dominant seventh with a lowered fifth."
+        },
+        "sevenSharp5": {
+          "name": "7 Sharp 5",
+          "description": "A dominant seventh with a raised fifth."
+        },
+        "sevenFlat9": {
+          "name": "7 Flat 9",
+          "description": "A dominant seventh with a tense flat ninth."
+        },
+        "sevenSharp9": {
+          "name": "7 Sharp 9",
+          "description": "A dominant sound combining major and minor-third colors."
+        },
+        "nineSus4": {
+          "name": "9 Sus 4",
+          "description": "A dominant ninth with the third replaced by the fourth."
+        },
+        "thirteenFlat9": {
+          "name": "13 Flat 9",
+          "description": "A dense altered dominant combining a flat ninth and natural thirteenth."
+        }
+      }
     },
     "scaleExplorer": {
       "title": "Scale Explorer",
@@ -932,18 +1113,6 @@
       "21": "Crush",
       "22": "Amazing",
       "23": "Pop"
-    }
-  },
-  "chord": {
-    "description": {
-      "major": "The basic major triad: stable, open, and resolved.",
-      "minor": "The basic minor triad: darker, inward, and emotional.",
-      "maj7": "A bright major sound with a soft, floating seventh.",
-      "m7": "A minor sound with a smooth, jazzy seventh.",
-      "7": "A bluesy dominant color that wants to resolve.",
-      "m7b5": "A tense minor seventh flat five color for jazz and leading motion.",
-      "sus4": "A suspended sound that replaces the third with the fourth.",
-      "sus2": "A suspended sound that replaces the third with the second."
     }
   },
   "scale": {

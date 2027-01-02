@@ -5,6 +5,7 @@ import { buildDiagramModel, DIAGRAM_FRET_ROWS } from "../../music/chordDictionar
 const props = defineProps({
   chord: { type: Object, required: true },
   index: { type: Number, required: true },
+  messages: { type: Object, required: true },
   rootPitch: { type: Number, required: true },
   rootText: { type: String, required: true },
   voicing: { type: Object, required: true }
@@ -12,7 +13,23 @@ const props = defineProps({
 
 const model = computed(() => buildDiagramModel(props.rootPitch, props.chord, props.voicing, props.index, props.rootText));
 const fretText = computed(() => props.voicing.frets.map(fret => fret < 0 ? "x" : fret).join(" "));
-const ariaLabel = computed(() => `${model.value.symbol} guitar shape ${props.index + 1}: ${props.voicing.frets.join(", ")}. ${model.value.toneDescriptions}`);
+const toneDescriptions = computed(() => model.value.strings.filter(string => string.fret >= 0 && string.tone).map(string => format(props.messages.diagramTone, {
+  string: string.name,
+  position: string.fret === 0 ? props.messages.open : format(props.messages.diagramFret, { fret: string.fret }),
+  label: string.tone.label,
+  note: string.tone.note
+})).join("; "));
+const ariaLabel = computed(() => format(props.messages.diagramLabel, {
+  symbol: model.value.symbol, number: props.index + 1, frets: props.voicing.frets.join(", "), tones: toneDescriptions.value
+}));
+const positionText = computed(() => model.value.baseFret === 1
+  ? props.messages.lowPosition
+  : format(props.messages.startsAtFret, { fret: model.value.baseFret }));
+
+function format(template, variables) {
+  return String(template).replace(/\{\{\s*(\w+)\s*\}\}/g, (match, name) => name in variables ? String(variables[name]) : match);
+}
+
 const markers = computed(() => model.value.strings.flatMap((string, stringIndex) => {
   if (string.fret <= 0) return [];
   const row = string.fret - model.value.baseFret;
@@ -32,10 +49,10 @@ const markers = computed(() => model.value.strings.flatMap((string, stringIndex)
   <article class="chord-shape-card" :data-flip-id="`shape-card-${index}`">
     <div class="chord-shape-card-heading">
       <div>
-        <span>Shape {{ index + 1 }}</span>
+        <span>{{ format(messages.shapeNumber, { number: index + 1 }) }}</span>
         <strong>{{ fretText }}</strong>
       </div>
-      <small>{{ model.baseFret === 1 ? "Open / low position" : `Starts at fret ${model.baseFret}` }}</small>
+      <small>{{ positionText }}</small>
     </div>
     <div class="chord-diagram" :aria-label="ariaLabel">
       <div class="diagram-status-row">
