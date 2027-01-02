@@ -163,7 +163,7 @@ test("every progression text and key name follows the page language", async () =
     assert.equal(english.progression.extra[key], text);
     assert.match(chinese.progression.extra[key], /[\u4e00-\u9fff]/, text);
   }));
-  ["selectMajorKey", "selectMinorKey", "majorKey", "minorKey"].forEach(key =>
+  ["majorKey", "minorKey"].forEach(key =>
     assert.match(chinese.pages.chordProgressions[key], /大調|小調/, key));
   const view = read("src/views/ChordProgressionsView.vue");
   const library = read("src/components/chords/ProgressionLibrary.vue");
@@ -172,16 +172,48 @@ test("every progression text and key name follows the page language", async () =
   assert.equal((library.match(/translateCopy\(progression\.description\)/g) || []).length, 2);
 });
 
-test("preserves URL query initialization without introducing router state", async () => {
+test("the page opens on the key and chord type in its address, or C when there is none", async () => {
   const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
 
   fixture.queryCases.forEach(({ query, expectedKey, expectedMode }) => {
     const state = useChordProgressions({ search: `?key=${encodeURIComponent(query)}` });
     assert.equal(state.mode.value, expectedMode, query);
-    assert.equal(state.selectedKey.value?.key || null, expectedKey, query);
+    assert.equal(state.selectedKey.value.key, expectedKey || `C ${expectedMode}`, query);
   });
-  const source = read("src/composables/useChordProgressions.js");
-  assert.doesNotMatch(source, /history\.|pushState|replaceState|vue-router|location\.assign/);
+  const empty = useChordProgressions({ search: "" });
+  assert.deepEqual([empty.selectedKey.value.key, empty.extension.value], ["C major", "triads"]);
+  assert.equal(useChordProgressions({ search: "?chords=sevenths" }).extension.value, "sevenths");
+  assert.equal(useChordProgressions({ search: "?chords=other" }).extension.value, "triads");
+});
+
+test("the address rebuilds the same view after every choice", async () => {
+  const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
+  const reopen = state => useChordProgressions({ search: `?${new URLSearchParams(state.addressParams.value)}` });
+  const shown = state => [state.selectedKey.value, state.mode.value, state.extension.value, state.chordMap.value];
+
+  const state = useChordProgressions({ search: "?key=F%23+major" });
+  const selected = () => state.keyButtons.value.filter(button => button.selected).map(button => button.label);
+  assert.deepEqual(selected(), ["F#"], "a key opened by its other name is still one of the twelve buttons");
+  state.selectKey(state.keyButtons.value[6].definition);
+  assert.equal(state.selectedKey.value.key, "F# major", "pressing the selected key keeps its name");
+  state.setExtension("sevenths");
+  state.setMode("minor");
+  assert.deepEqual(shown(reopen(state)), shown(state));
+  for (let index = 0; index < 12; index += 1) {
+    ["major", "minor"].forEach(mode => {
+      state.selectKey(state.keyButtons.value[index].definition);
+      state.setMode(mode);
+      assert.equal(selected().length, 1);
+      assert.deepEqual(shown(reopen(state)), shown(state));
+    });
+  }
+  state.setExtension("triads");
+  assert.deepEqual(state.addressParams.value, { key: "B minor", chords: "" });
+  const view = read("src/views/ChordProgressionsView.vue");
+  assert.match(view, /@click="change\(\(\) => group\.select\(option\.value\)\)"/);
+  assert.match(view, /@click="change\(\(\) => state\.selectKey\(button\.definition\)\)"/);
+  assert.match(view, /history\.replaceState\(globalThis\.history\.state, "", url\)/);
+  assert.doesNotMatch(read("src/composables/useChordProgressions.js"), /history\.|pushState|location\.assign/);
 });
 
 test("mounts Chord Progressions as the ninth Vue-owned Vite MPA page", () => {
@@ -207,7 +239,7 @@ test("preserves SEO, analytics, theme, locale, shared styles, and animation asse
   assert.match(html, /<link rel="canonical" href="https:\/\/jamtrackshub\.com\/chord-progressions">/);
   assert.match(html, /property="og:url" content="https:\/\/jamtrackshub\.com\/chord-progressions"/);
   assert.match(html, /https:\/\/cloud\.umami\.is\/script\.js/);
-  ["theme-init.js", "i18n-init.js", "styles/base.css", "styles/components.css", "styles/pages.css", "styles/themes.css", "gsap.min.js", "ScrollTrigger.min.js", "site-animations.js"].forEach(asset => {
+  ["theme-init.js", "i18n-init.js", "styles/base.css", "styles/components.css", "styles/pages.css", "styles/themes.css", "styles/chord-finder.css", "gsap.min.js", "ScrollTrigger.min.js", "site-animations.js"].forEach(asset => {
     assert.match(html, new RegExp(asset.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), asset);
   });
 });
@@ -220,9 +252,6 @@ test("keeps Vue rendering safe and owns page state without duplicate DOM mutatio
   assert.match(view, /useSiteLocale/);
   assert.match(view, /useChordProgressions/);
   assert.match(view, /id="main-content"/);
-  assert.match(view, /id="keyModeToggle"/);
-  assert.match(view, /data-chord-extension="triads"/);
-  assert.match(view, /data-chord-extension="sevenths"/);
   [view, library, shape].forEach(source => assert.doesNotMatch(source, /v-html|innerHTML|data-i18n/));
 });
 
@@ -244,15 +273,13 @@ test("does not resurrect unreachable audio, persistence, export, or transpose fe
   assert.equal(fixture.visibleContract.audioRequests, 0);
 });
 
-test("preserves state transitions, selected styling, and accordion defaults", () => {
+test("switching key, mode or chord type keeps the open category open", () => {
   const view = read("src/views/ChordProgressionsView.vue");
   const library = read("src/components/chords/ProgressionLibrary.vue");
 
-  assert.match(view, /state\.selectAnotherKey\(\)/);
-  assert.match(view, /modePrompt\.value = false/);
-  assert.match(view, /state\.setExtension\('triads'\)/);
-  assert.match(view, /state\.setExtension\('sevenths'\)/);
-  assert.match(view, /:aria-pressed="String\(state\.extension\.value === 'triads'\)"/);
+  // A :key on the library would rebuild it, and close every category, on each change.
+  assert.doesNotMatch(view, /<ProgressionLibrary\s+:key=/);
+  assert.match(library, /:key="categoryIndex"/);
   assert.match(library, /:open="categoryIndex === 0"/);
   assert.match(library, /chunkProgressionItems\(chords, 4\)/);
 });
@@ -264,7 +291,7 @@ test("preserves bilingual keys and uses shared language ownership", () => {
 
   assert.deepEqual(Object.keys(english.pages.chordProgressions).sort(), Object.keys(traditionalChinese.pages.chordProgressions).sort());
   assert.deepEqual(Object.keys(english.progression.extra).sort(), Object.keys(traditionalChinese.progression.extra).sort());
-  assert.match(view, /watch\(language/);
+  assert.match(view, /useSiteLocale\(\)/);
   assert.doesNotMatch(view, /jasperMusicLanguage|addEventListener\("jasper:language-change"/);
 });
 

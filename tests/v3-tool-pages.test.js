@@ -106,14 +106,14 @@ test("Scale Explorer keeps interval colors while the current scale becomes a dar
   assert.doesNotMatch(css, /\.fret-note[^{]*\{[^}]*background/);
 });
 
-test("Chord Progressions picks major or minor with two buttons and keeps the mode prompt", () => {
+test("Chord Progressions keeps its key, mode and chord type buttons on the page at all times", () => {
   const view = read("src/views/ChordProgressionsView.vue");
-  assert.match(view, /<div class="v3-mode-buttons" id="keyModeToggle" role="group" :aria-label="messages\.switchMode">/);
-  assert.match(view, /:aria-pressed="String\(state\.mode\.value === 'major'\)"\s*@click="setMode\('major'\)"/);
-  assert.match(view, /:aria-pressed="String\(state\.mode\.value === 'minor'\)"\s*@click="setMode\('minor'\)"/);
-  assert.match(view, /function setMode\(mode\) \{\s*if \(state\.mode\.value === mode\) return;\s*state\.setMode\(mode\);\s*modePrompt\.value = true;/);
-  assert.doesNotMatch(view, /key-mode-toggle|type="checkbox"/);
-  assert.match(css, /\.progression-selected-heading \{[^}]*background: var\(--band\);/);
+  const template = view.slice(view.indexOf("<template>"));
+  assert.match(template, /class="chord-finder-panel"[\s\S]*class="v3-mode-buttons"[\s\S]*class="key-button"[\s\S]*class="chord-finder-band"[\s\S]*<ProgressionLibrary/);
+  assert.match(view, /id: "keyModeToggle",\s*label: messages\.value\.switchMode,/);
+  assert.match(view, /id: "chordTypeToggle",\s*label: messages\.value\.chordType,/);
+  assert.match(template, /:aria-pressed="String\(group\.selected === option\.value\)"/);
+  assert.doesNotMatch(template, /:hidden|v-if|v-show|selectAnother|type="checkbox"/);
   assert.match(css, /\.progression-mini-neck \{\s*--neck-line: rgba\(var\(--ink-rgb\), 0\.34\);/);
 });
 

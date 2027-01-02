@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref, watch } from "vue";
+import { computed } from "vue";
 import ProgressionLibrary from "../components/chords/ProgressionLibrary.vue";
 import ToolPageHeading from "../components/site/ToolPageHeading.vue";
 import { useChordProgressions } from "../composables/useChordProgressions.js";
@@ -23,7 +23,29 @@ const messages = computed(() => {
 });
 const copyMessages = computed(() => (localeMessages[language.value] || localeMessages.en).progression.extra);
 const state = useChordProgressions();
-const modePrompt = ref(false);
+const keyName = computed(() => keyText(state.selectedKey.value));
+const choices = computed(() => [
+  {
+    id: "keyModeToggle",
+    label: messages.value.switchMode,
+    selected: state.mode.value,
+    select: state.setMode,
+    options: [
+      { value: "major", label: messages.value.major },
+      { value: "minor", label: messages.value.minor }
+    ]
+  },
+  {
+    id: "chordTypeToggle",
+    label: messages.value.chordType,
+    selected: state.extension.value,
+    select: state.setExtension,
+    options: [
+      { value: "triads", label: messages.value.triads },
+      { value: "sevenths", label: messages.value.sevenths }
+    ]
+  }
+]);
 
 function format(template, variables) {
   return String(template).replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (match, name) =>
@@ -42,31 +64,21 @@ function keyText({ key }) {
   return format(mode === "minor" ? messages.value.minorKey : messages.value.majorKey, { tonic });
 }
 
-function setMode(mode) {
-  if (state.mode.value === mode) return;
-  state.setMode(mode);
-  modePrompt.value = true;
+// The address bar always describes the page on screen, so a reload or a shared link opens it again.
+function change(update) {
+  update();
+  if (!globalThis.history?.replaceState) return;
+  const url = new URL(globalThis.location.href);
+  Object.entries(state.addressParams.value).forEach(([name, value]) => {
+    if (value) url.searchParams.set(name, value);
+    else url.searchParams.delete(name);
+  });
+  globalThis.history.replaceState(globalThis.history.state, "", url);
 }
-
-async function chooseKey(definition) {
-  state.selectKey(definition);
-  modePrompt.value = false;
-  await nextTick();
-  document.getElementById("keyResult")?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function selectAnother() {
-  state.selectAnotherKey();
-  modePrompt.value = false;
-}
-
-watch(language, () => {
-  if (!state.selectedKey.value) modePrompt.value = false;
-});
 </script>
 
 <template>
-  <main class="tracks-page chord-progressions-page v3-tool-page" id="main-content">
+  <main class="tracks-page chord-progressions-page chord-finder-page v3-tool-page" id="main-content">
     <ToolPageHeading
       heading-class="page-heading-row"
       :eyebrow="messages.eyebrow"
@@ -75,112 +87,55 @@ watch(language, () => {
       <p class="hero-tagline signature-slogan">{{ messages.tagline }}</p>
     </ToolPageHeading>
 
-    <section class="key-selector" aria-labelledby="progressionExplorerTitle">
-      <div class="tool-section-heading">
-        <h2 id="progressionExplorerTitle" class="section-title">{{ messages.explorerTitle }}</h2>
-        <p>{{ messages.intro }}</p>
-      </div>
-
-      <a class="select-key-button progression-write-link" href="progression-writer.html">{{ messages.writeOwn }}</a>
-
-      <button
-        class="select-key-button"
-        id="selectKeyButton"
-        type="button"
-        :hidden="!state.selectedKey.value"
-        @click="selectAnother"
-      >{{ messages.selectAnother }}</button>
-
-      <div class="key-options" id="keyOptions" :hidden="Boolean(state.selectedKey.value)" :data-key-mode="state.mode.value">
-        <div class="key-mode-heading">
-          <div>
-            <span class="result-kicker">{{ messages.keyMode }}</span>
-            <h2 class="section-title">{{ messages.chooseTonic }}</h2>
-          </div>
-          <div class="v3-mode-buttons" id="keyModeToggle" role="group" :aria-label="messages.switchMode">
-            <button
-              type="button"
-              data-key-mode="major"
-              :aria-pressed="String(state.mode.value === 'major')"
-              @click="setMode('major')"
-            >{{ messages.major }}</button>
-            <button
-              type="button"
-              data-key-mode="minor"
-              :aria-pressed="String(state.mode.value === 'minor')"
-              @click="setMode('minor')"
-            >{{ messages.minor }}</button>
-          </div>
-        </div>
-        <div class="key-button-grid">
+    <section class="chord-finder-panel" :aria-label="messages.pickerLabel">
+      <div class="progression-choices">
+        <div v-for="group in choices" :id="group.id" :key="group.id" class="v3-mode-buttons" role="group" :aria-label="group.label">
           <button
-            v-for="button in state.keyButtons.value"
-            :key="button.definition.majorKey"
-            class="key-button"
+            v-for="option in group.options"
+            :key="option.value"
             type="button"
-            :aria-label="format(messages.progressionsFor, { key: keyText(button) })"
-            :aria-pressed="String(state.selectedDefinition.value === button.definition)"
-            @click="chooseKey(button.definition)"
-          >{{ button.label }}</button>
+            :data-choice="option.value"
+            :aria-pressed="String(group.selected === option.value)"
+            @click="change(() => group.select(option.value))"
+          >{{ option.label }}</button>
         </div>
       </div>
-
-      <div class="key-result" id="keyResult">
-        <template v-if="!state.selectedKey.value">
-          <h3>{{ modePrompt ? (state.mode.value === 'minor' ? messages.selectMinorKey : messages.selectMajorKey) : messages.selectKey }}</h3>
-          <p>{{ modePrompt ? messages.selectTonicCopy : messages.selectKeyCopy }}</p>
-        </template>
-        <template v-else>
-          <div class="selected-key-heading progression-selected-heading">
-            <div>
-              <span class="result-kicker">{{ messages.selectedKey }}</span>
-              <h3>{{ keyText(state.selectedKey.value) }}</h3>
-            </div>
-            <p class="progression-key-notes">
-              <span>{{ format(messages.notesInKey, { key: keyText(state.selectedKey.value) }) }}</span>
-              <strong>{{ state.selectedKey.value.notes.join(" · ") }}</strong>
-            </p>
-          </div>
-          <section class="progression-section progression-library-section">
-            <div class="progression-toolbar progression-toolbar-simple">
-              <div class="progression-toolbar-heading">
-                <span class="result-kicker">{{ messages.chordLibrary }}</span>
-                <h4>{{ messages.commonProgressions }}</h4>
-                <p>{{ messages.libraryIntro }}</p>
-              </div>
-              <div class="progression-chord-mode-control">
-                <span>{{ messages.chords }}</span>
-                <div class="progression-extension-toggle" role="group" :aria-label="messages.chordType">
-                  <button
-                    class="progression-extension-option"
-                    :class="{ 'is-selected': state.extension.value === 'triads' }"
-                    type="button"
-                    data-chord-extension="triads"
-                    :aria-pressed="String(state.extension.value === 'triads')"
-                    @click="state.setExtension('triads')"
-                  >{{ messages.triads }}</button>
-                  <button
-                    class="progression-extension-option"
-                    :class="{ 'is-selected': state.extension.value === 'sevenths' }"
-                    type="button"
-                    data-chord-extension="sevenths"
-                    :aria-pressed="String(state.extension.value === 'sevenths')"
-                    @click="state.setExtension('sevenths')"
-                  >{{ messages.sevenths }}</button>
-                </div>
-              </div>
-            </div>
-            <ProgressionLibrary
-              :key="`${language}-${state.selectedKey.value.key}-${state.extension.value}`"
-              :chord-map="state.chordMap.value"
-              :messages="messages"
-              :progressions="state.progressions.value"
-              :root-position-label="messages.rootPositionLabel"
-              :translate-copy="translateCopy"
-            />
-          </section>
-        </template>
+      <div class="progression-key-grid" role="group" :aria-label="messages.selectKey">
+        <button
+          v-for="button in state.keyButtons.value"
+          :key="button.definition.majorKey"
+          class="key-button"
+          type="button"
+          :aria-label="format(messages.progressionsFor, { key: keyText(button) })"
+          :aria-pressed="String(button.selected)"
+          @click="change(() => state.selectKey(button.definition))"
+        >{{ button.label }}</button>
       </div>
     </section>
+
+    <section class="chord-finder-band" aria-labelledby="selectedKeyName">
+      <div>
+        <h2 id="selectedKeyName" aria-live="polite">{{ keyName }}</h2>
+        <p class="progression-key-notes">
+          <span>{{ format(messages.notesInKey, { key: keyName }) }}</span>
+          <strong>{{ state.selectedKey.value.notes.join(" · ") }}</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="progression-library" :aria-label="messages.commonProgressions">
+      <ProgressionLibrary
+        :chord-map="state.chordMap.value"
+        :messages="messages"
+        :progressions="state.progressions.value"
+        :root-position-label="messages.rootPositionLabel"
+        :translate-copy="translateCopy"
+      />
+    </section>
+
+    <p class="progression-own-idea">
+      {{ messages.ownIdea }}
+      <a href="progression-writer.html">{{ messages.writeOwn }}</a>
+    </p>
   </main>
 </template>

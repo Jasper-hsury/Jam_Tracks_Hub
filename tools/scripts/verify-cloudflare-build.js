@@ -431,6 +431,7 @@ if (/src\/entries\/chord-progressions\.js/.test(migratedChordProgressions)) {
   PAGES_STYLESHEET,
   versionedAsset("styles/themes.css"),
   V4_STYLESHEET,
+  versionedAsset("styles/chord-finder.css"),
   versionedAsset("styles/tool-pages.css"),
   "assets/vendor/gsap/gsap.min.js",
   "assets/vendor/gsap/ScrollTrigger.min.js",

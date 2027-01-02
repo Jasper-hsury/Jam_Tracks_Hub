@@ -59,7 +59,7 @@ function shapeLabel(group) {
   <div class="progression-category-list">
     <details
       v-for="(category, categoryIndex) in categories"
-      :key="category.category"
+      :key="categoryIndex"
       class="progression-voicing-category"
       :open="categoryIndex === 0"
     >

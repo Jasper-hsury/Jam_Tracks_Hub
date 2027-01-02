@@ -3,6 +3,8 @@
    One column: choose a chord, see its notes, then its shapes. The diagrams keep
    the shared styles in chord-dictionary.css and v4.css. Both page classes are in
    every selector so these rules win over the shared tool-page ones.
+   Chord Progressions uses the same panel, band and category row; its own rules
+   are at the end of this file.
    ==================== */
 
 html[data-theme] main.chord-finder-page.v3-tool-page {
@@ -684,5 +686,94 @@ html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-simpler butto
 @media (max-width: 359px) {
     html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-shape-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ====================
+   Chord Progressions page
+   ==================== */
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-choices button {
+    min-width: 100px;
+    min-height: 46px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-key-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .key-button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 2px;
+    border-radius: var(--radius-control);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .chord-finder-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-key-notes {
+    display: block;
+    margin: 8px 0 0;
+    text-align: left;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-key-notes span {
+    margin-right: 8px;
+    color: inherit;
+    font-size: 15px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-key-notes strong {
+    font-size: 17px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-own-idea {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-own-idea a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 1100px) {
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-key-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    html[data-theme] main.chord-progressions-page.v3-tool-page .progression-choices .v3-mode-buttons {
+        flex: 1 1 100%;
+        grid-auto-columns: minmax(0, 1fr);
     }
 }
