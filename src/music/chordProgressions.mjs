@@ -1,3 +1,5 @@
+import { generateLabVoicings, parseLabChord, rankLabVoicings } from "./chordLab.mjs";
+
 export const KEY_DEFINITIONS = Object.freeze([
   { majorLabel: "C", majorKey: "C major", majorNotes: ["C", "D", "E", "F", "G", "A", "B"], minorLabel: "Cm", minorKey: "C minor", minorNotes: ["C", "D", "Eb", "F", "G", "Ab", "Bb"] },
   { majorLabel: "Db", majorKey: "Db major", majorNotes: ["Db", "Eb", "F", "Gb", "Ab", "Bb", "C"], minorLabel: "C#m", minorKey: "C# minor", minorNotes: ["C#", "D#", "E", "F#", "G#", "A", "B"] },
@@ -61,14 +63,6 @@ export const PROGRESSION_COPY_TRANSLATION_KEYS = Object.freeze({
   "Twelve-bar form with the turnaround on the last bar.": "progression.extra.17"
 });
 
-export const PROGRESSION_STRING_NAMES = Object.freeze(["E", "A", "D", "G", "B", "e"]);
-
-const PITCH_CLASSES = Object.freeze({
-  C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, Fb: 4,
-  "E#": 5, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8,
-  A: 9, "A#": 10, Bb: 10, B: 11, Cb: 11
-});
-const GUITAR_TUNING = Object.freeze([40, 45, 50, 55, 59, 64]);
 const voicingCache = new Map();
 
 export function keyDefinitionForMode(definition, mode) {
@@ -123,103 +117,16 @@ export function chordDictionaryUrl(chordName) {
   return `chord-dictionary.html?root=${encodeURIComponent(parsed.root)}&chord=${encodeURIComponent(parsed.chord)}`;
 }
 
-export function parseChordForVoicing(chordName) {
-  const match = String(chordName || "").match(/^([A-G](?:#|b)?)(m7b5|maj7|m7|dim|m|7)?$/);
-  if (!match || PITCH_CLASSES[match[1]] === undefined) return null;
-  const qualityMap = {
-    "": { label: "major", intervals: [0, 4, 7] },
-    m: { label: "minor", intervals: [0, 3, 7] },
-    dim: { label: "diminished", intervals: [0, 3, 6] },
-    7: { label: "dominant 7", intervals: [0, 4, 7, 10] },
-    maj7: { label: "major 7", intervals: [0, 4, 7, 11] },
-    m7: { label: "minor 7", intervals: [0, 3, 7, 10] },
-    m7b5: { label: "half-diminished 7", intervals: [0, 3, 6, 10] }
-  };
-  const quality = qualityMap[match[2] || ""] || qualityMap[""];
-  return { root: match[1], rootPc: PITCH_CLASSES[match[1]], quality: quality.label, intervals: quality.intervals };
-}
-
-function positiveModulo(value, modulo) {
-  return ((value % modulo) + modulo) % modulo;
-}
-
-function chordToneForPitch(pitchClass, parsed) {
-  const interval = positiveModulo(pitchClass - parsed.rootPc, 12);
-  if (!parsed.intervals.includes(interval)) return null;
-  const labels = { 0: "R", 3: "b3", 4: "3", 6: "b5", 7: "5", 8: "#5", 10: "b7", 11: "7" };
-  const family = interval === 0 ? "root"
-    : (interval === 3 || interval === 4) ? "third"
-      : (interval === 6 || interval === 7 || interval === 8) ? "fifth"
-        : (interval === 10 || interval === 11) ? "seventh" : "extension";
-  return { label: labels[interval] || String(interval), family, interval };
-}
-
-function buildStringOptions(parsed, stringIndex) {
-  const options = [];
-  for (let fret = 0; fret <= 12; fret += 1) {
-    const pitch = positiveModulo(GUITAR_TUNING[stringIndex] + fret, 12);
-    const tone = chordToneForPitch(pitch, parsed);
-    if (tone) options.push({ fret, tone, pitch });
+// The Chord Dictionary's first shape with the root in the bass, so both pages teach the same grip.
+export function rootPositionShape(chordName) {
+  if (!voicingCache.has(chordName)) {
+    const parsed = parseChordForDictionary(chordName) ? parseLabChord(chordName) : null;
+    const voicing = parsed?.ok
+      ? rankLabVoicings(generateLabVoicings(parsed.chord)).find(item => item.labels[0] === "R")
+      : null;
+    voicingCache.set(chordName, voicing ? { chord: parsed.chord, voicing } : null);
   }
-  return options;
-}
-
-function getVoicingSpan(values) {
-  const fretted = values.filter(value => value && typeof value.fret === "number" && value.fret > 0).map(value => value.fret);
-  return fretted.length ? Math.max(...fretted) - Math.min(...fretted) : 0;
-}
-
-export function buildRootPositionVoicing(chordName) {
-  const cacheKey = String(chordName || "");
-  if (voicingCache.has(cacheKey)) return voicingCache.get(cacheKey);
-  const parsed = parseChordForVoicing(chordName);
-  if (!parsed) {
-    voicingCache.set(cacheKey, null);
-    return null;
-  }
-
-  let best = null;
-  GUITAR_TUNING.forEach((_openPitch, rootString) => {
-    const rootChoices = buildStringOptions(parsed, rootString).filter(option => option.tone?.label === "R");
-    rootChoices.forEach(rootChoice => {
-      const voicing = Array.from({ length: 6 }, () => ({ fret: "x", tone: null, pitch: null }));
-      voicing[rootString] = rootChoice;
-      for (let stringIndex = rootString + 1; stringIndex < 6; stringIndex += 1) {
-        const currentIntervals = new Set(voicing.filter(value => value?.tone).map(value => value.tone.interval));
-        const choices = buildStringOptions(parsed, stringIndex);
-        let bestOption = { fret: "x", tone: null, pitch: null };
-        let bestOptionScore = -Infinity;
-        choices.forEach(option => {
-          const candidate = voicing.slice();
-          candidate[stringIndex] = option;
-          if (getVoicingSpan(candidate) > 4) return;
-          const distance = option.fret === 0 ? 0 : Math.abs(option.fret - rootChoice.fret);
-          const coverageBonus = currentIntervals.has(option.tone.interval) ? 0 : 28;
-          const openBonus = option.fret === 0 ? 6 : 0;
-          const rootBonus = option.tone.label === "R" ? 3 : 0;
-          const score = coverageBonus + openBonus + rootBonus + stringIndex * 0.4 - distance;
-          if (score > bestOptionScore) {
-            bestOptionScore = score;
-            bestOption = option;
-          }
-        });
-        voicing[stringIndex] = bestOption;
-      }
-
-      const sounding = voicing.filter(value => value?.tone);
-      const intervals = new Set(sounding.map(value => value.tone.interval));
-      const lowest = sounding[0];
-      if (!parsed.intervals.every(interval => intervals.has(interval)) || !lowest || lowest.tone.label !== "R" || sounding.length < Math.min(parsed.intervals.length, 4)) return;
-      const span = getVoicingSpan(voicing);
-      const mutedCount = voicing.filter(value => !value || value.fret === "x").length;
-      const fretted = voicing.filter(value => value && typeof value.fret === "number" && value.fret > 0).map(value => value.fret);
-      const baseFret = fretted.length ? Math.min(...fretted) : 1;
-      const score = sounding.length * 12 - span * 6 - baseFret * 1.4 - mutedCount * 4 - rootString * 1.2 + (rootChoice.fret === 0 ? 8 : 0);
-      if (!best || score > best.score) best = { chordName: cacheKey, parsed, frets: voicing, baseFret, score };
-    });
-  });
-  voicingCache.set(cacheKey, best);
-  return best;
+  return voicingCache.get(chordName);
 }
 
 export function chunkProgressionItems(items, size = 4) {

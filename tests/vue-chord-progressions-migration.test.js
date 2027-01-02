@@ -21,7 +21,7 @@ test("captures the complete legacy key corpus before domain migration", async ()
 });
 
 test("preserves canonical major and minor diatonic chord maps", async () => {
-  const { buildDiatonicChords, findKeyDefinition, KEY_DEFINITIONS, parseChordForVoicing } = await domain();
+  const { buildDiatonicChords, findKeyDefinition, KEY_DEFINITIONS, rootPositionShape } = await domain();
 
   fixture.chordMaps.forEach(({ key, extension, expected }) => {
     const definition = findKeyDefinition(key);
@@ -35,7 +35,7 @@ test("preserves canonical major and minor diatonic chord maps", async () => {
       ["triads", "sevenths"].forEach(extension => {
         const map = buildDiatonicChords(definition, mode, extension);
         assert.equal(Object.keys(map).length, mode === "minor" ? 9 : 7, `${definition[`${mode}Key`]} ${extension}`);
-        Object.values(map).forEach(chord => assert.ok(parseChordForVoicing(chord), chord));
+        Object.values(map).forEach(chord => assert.ok(rootPositionShape(chord), chord));
       });
     });
   });
@@ -57,26 +57,33 @@ test("preserves the exact fixed progression catalog and category order", async (
 });
 
 test("keeps the supported chord grammar bounded and dictionary URLs equivalent", async () => {
-  const { chordDictionaryUrl, parseChordForDictionary, parseChordForVoicing } = await domain();
+  const { chordDictionaryUrl, parseChordForDictionary, rootPositionShape } = await domain();
 
   Object.entries(fixture.dictionaryUrls).forEach(([input, expected]) => {
     assert.equal(chordDictionaryUrl(input), expected, input);
   });
   fixture.parserRejected.forEach(input => {
     assert.equal(parseChordForDictionary(input), null, input);
-    assert.equal(parseChordForVoicing(input), null, input);
+    assert.equal(rootPositionShape(input), null, input);
   });
 });
 
-test("preserves deterministic root-position guitar voicings", async () => {
-  const { buildRootPositionVoicing } = await domain();
-
-  Object.entries(fixture.voicings).forEach(([chord, expected]) => {
-    const voicing = buildRootPositionVoicing(chord);
-    assert.ok(voicing, chord);
-    assert.deepEqual(voicing.frets.map(value => value?.fret ?? "x"), expected, chord);
-    assert.equal(voicing.frets.find(value => value?.tone)?.tone.label, "R", chord);
-  });
+test("every chord shows the Chord Dictionary's first root-position shape", async () => {
+  const { buildDiatonicChords, KEY_DEFINITIONS, rootPositionShape } = await domain();
+  const { fretsText, generateLabVoicings, rankLabVoicings } = await import(path.join(root, "src/music/chordLab.mjs"));
+  const customary = {
+    C: "x32010", Dm: "xx0231", F: "133211", G: "320003", Am: "x02210", G7: "320001", Bm: "x24432", Cm: "x35543",
+    Bb: "x13331", Eb: "x68886", "F#m": "244222", Bm7b5: "x20201", "F#m7b5": "2x221x"
+  };
+  Object.entries(customary).forEach(([chord, frets]) =>
+    assert.equal(fretsText(rootPositionShape(chord).voicing.frets).replace(/ /g, ""), frets, chord));
+  KEY_DEFINITIONS.forEach(definition => ["major", "minor"].forEach(mode => ["triads", "sevenths"].forEach(extension => {
+    Object.values(buildDiatonicChords(definition, mode, extension)).forEach(name => {
+      const { chord, voicing } = rootPositionShape(name);
+      assert.equal(voicing.labels[0], "R", name);
+      assert.equal(voicing.frets.join(), rankLabVoicings(generateLabVoicings(chord))[0].frets.join(), name);
+    });
+  })));
 });
 
 test("preserves URL query initialization without introducing router state", async () => {
