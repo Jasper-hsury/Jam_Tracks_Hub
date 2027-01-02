@@ -64,6 +64,6 @@ test("navigation and catalog files work from the Chinese folder", async () => {
   assert.equal(fromSiteRoot("https://example.com/a.zip"), "https://example.com/a.zip");
   assert.equal(fromSiteRoot(""), "#");
   const header = read("src/components/site/SiteHeader.vue");
-  assert.equal(header.match(/:href="localePath\(/g).length, 3);
+  assert.equal(header.match(/:href="localePath\(/g).length, 4);
   assert.doesNotMatch(header, /\shref="\//);
 });
