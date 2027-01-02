@@ -51,6 +51,15 @@ test("parses add, sus, extensions, alterations, slash, omit, alt, 6/9, m(maj7), 
   assert.equal(chordOf(m, "F♯m7").rootName, "F#");
 });
 
+test("reads maj6 as a major sixth chord without a seventh", async () => {
+  const m = await lab();
+  ["C6", "Cmaj6", "CM6", "Cma6"].forEach(symbol => assert.equal(degrees(chordOf(m, symbol)), "1 3 5? 6", symbol));
+  ["C6/9", "Cmaj6/9", "CM69"].forEach(symbol => assert.equal(degrees(chordOf(m, symbol)), "1 3 5? 6 9", symbol));
+  ["Cmaj7", "CM7", "Cma7"].forEach(symbol => assert.equal(degrees(chordOf(m, symbol)), "1 3 5? 7", symbol));
+  assert.equal(degrees(chordOf(m, "Cmaj13")), "1 3 5? 7 9? 13");
+  assert.equal(degrees(chordOf(m, "Cm(add9)")), "1 b3 5? 9");
+});
+
 test("spells chord tones from the typed root and keeps slash basses", async () => {
   const m = await lab();
   assert.deepEqual(chordOf(m, "Gmaj7add13").tones.map(tone => tone.note), ["G", "B", "D", "F#", "E"]);

@@ -114,9 +114,10 @@ function parseQuality(text) {
   if (take(/^(?:mmaj|minmaj|m\/maj|-maj|mma|mm(?=7|9|11|13))/)) {
     spec.third = "minor";
     spec.seventh = "7";
-  } else if (take(/^(?:maj|ma)(?=\d)/)) {
+  } else if (take(/^(?:maj|ma)(?=\d)(?!6)/)) {
     spec.seventh = "7";
-  } else if (take(/^(?:major|maj)(?!\d)/)) {
+  } else if (take(/^(?:major|maj)(?!\d)|^(?:maj|ma)(?=6)/)) {
+    // Cmaj6 is C6: "maj" names the triad there, not a major seventh.
     spec.seventh = null;
   } else if (take(/^(?:min|mi|m|-)/)) {
     spec.third = "minor";
