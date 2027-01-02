@@ -33,7 +33,6 @@ const shapeGrid = ref(null);
 const dictionaryDetail = ref(null);
 const isPlaying = ref(false);
 const audioPlayer = createChordDictionaryAudioPlayer();
-const reduceMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
 const selectedName = computed(() => chordDisplayName(state.rootPitch.value, state.chord.value));
 const selectedSymbol = computed(() => chordSymbolText(state.rootPitch.value, state.chord.value));
@@ -69,46 +68,12 @@ function dispatchShapesRendered() {
   window.dispatchEvent(new CustomEvent("dictionary:shapes-rendered", { detail: { root: shapeGrid.value } }));
 }
 
-function flipState() {
-  if (reduceMotion || !window.gsap || !window.Flip || !shapeGrid.value?.querySelector(".chord-shape-card")) return null;
-  return window.Flip.getState(".chord-dictionary-page .chord-shape-card", { props: "opacity" });
-}
-
+// New cards start their draw-in before the first paint, so a shape never shows
+// finished and then replays.
 async function transitionShapes(update, scrollTarget = null) {
-  const previous = flipState();
-  if (previous) shapeGrid.value.classList.add("is-flipping-shapes");
   update();
   await nextTick();
-  const cards = Array.from(shapeGrid.value?.querySelectorAll(".chord-shape-card") || []);
-  if (!previous || !cards.length) {
-    shapeGrid.value?.classList.remove("is-flipping-shapes", "is-preparing-shapes");
-    dispatchShapesRendered();
-  } else {
-    window.gsap.registerPlugin(window.Flip);
-    window.Flip.from(previous, {
-      targets: cards,
-      duration: 0.58,
-      ease: "power3.inOut",
-      absolute: true,
-      absoluteOnLeave: true,
-      nested: true,
-      prune: true,
-      fade: true,
-      scale: true,
-      stagger: { each: 0.018, from: "start" },
-      onEnter: elements => window.gsap.fromTo(elements, { opacity: 0, y: 18, scale: 0.98 }, {
-        opacity: 1, y: 0, scale: 1, duration: 0.36, stagger: 0.026,
-        ease: "power3.out", clearProps: "transform,opacity"
-      }),
-      onLeave: elements => window.gsap.to(elements, {
-        opacity: 0, y: -12, scale: 0.985, duration: 0.24, stagger: 0.012, ease: "power2.in"
-      }),
-      onComplete: () => {
-        shapeGrid.value?.classList.remove("is-flipping-shapes");
-        dispatchShapesRendered();
-      }
-    });
-  }
+  dispatchShapesRendered();
   if (scrollTarget) scrollTarget.value?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 

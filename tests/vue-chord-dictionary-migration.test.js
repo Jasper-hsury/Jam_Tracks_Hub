@@ -214,7 +214,7 @@ test("preserves SEO, analytics, CSP, shared CSS, and animation assets", () => {
   assert.match(html, /<link rel="canonical" href="https:\/\/jamtrackshub\.com\/chord-dictionary">/);
   assert.match(html, /property="og:url" content="https:\/\/jamtrackshub\.com\/chord-dictionary"/);
   assert.match(html, /https:\/\/cloud\.umami\.is\/script\.js/);
-  ["theme-init.js", "i18n-init.js", "styles/base.css", "styles/components.css", "styles/pages.css", "styles/themes.css", "styles/chord-dictionary.css", "gsap.min.js", "Flip.min.js", "ScrollTrigger.min.js", "site-animations.js"].forEach(asset => {
+  ["theme-init.js", "i18n-init.js", "styles/base.css", "styles/components.css", "styles/pages.css", "styles/themes.css", "styles/chord-dictionary.css", "gsap.min.js", "ScrollTrigger.min.js", "site-animations.js"].forEach(asset => {
     assert.match(html, new RegExp(asset.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), asset);
   });
   assert.match(headers, /script-src 'self' https:\/\/cloud\.umami\.is/);
@@ -274,4 +274,15 @@ test("extends deterministic Cloudflare ownership without changing backend or ver
     assert.equal(packageJson.dependencies?.[name], undefined);
     assert.equal(packageJson.devDependencies?.[name], undefined);
   });
+});
+
+test("a chord change draws each new shape once, before it can show finished", () => {
+  const view = read("src/views/ChordDictionaryView.vue");
+  const body = view.match(/async function transitionShapes\([^)]*\) \{([\s\S]*?)\n\}/)[1];
+  assert.match(body, /^\s*update\(\);\s*await nextTick\(\);\s*dispatchShapesRendered\(\);/);
+  assert.doesNotMatch(view, /Flip/);
+  const animations = read("scripts/site-animations.js");
+  assert.match(animations, /filter\(card => !drawnShapeCards\.has\(card\)\)/);
+  const observe = animations.match(/function observeChordShapes\(\) \{([\s\S]*?)\n    \}/)[1];
+  assert.doesNotMatch(observe, /MutationObserver/, "one trigger only, or the drawing plays twice");
 });

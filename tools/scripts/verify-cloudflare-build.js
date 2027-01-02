@@ -518,7 +518,6 @@ if (/src\/entries\/chord-dictionary\.js/.test(migratedChordDictionary)) {
   versionedAsset("styles/tool-pages.css"),
   versionedAsset("styles/chord-dictionary.css"),
   "assets/vendor/gsap/gsap.min.js",
-  "assets/vendor/gsap/Flip.min.js",
   "assets/vendor/gsap/ScrollTrigger.min.js",
   versionedAsset("scripts/site-animations.js")
 ].forEach(function(asset) {
