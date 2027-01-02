@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onUnmounted, ref } from "vue";
 import ChordLabShapeCard from "../components/chords/ChordLabShapeCard.vue";
+import ChordSuggestions from "../components/chords/ChordSuggestions.vue";
 import ToolPageHeading from "../components/site/ToolPageHeading.vue";
 import { useSiteLocale } from "../i18n/useSiteLocale.js";
 import {
@@ -15,6 +16,7 @@ import {
   TOP_VOICING_COUNT,
   TUNING_MIDI
 } from "../music/chordLab.mjs";
+import { suggestChords } from "../music/chordSuggestions.mjs";
 import { createChordDictionaryAudioPlayer } from "../services/chordDictionaryAudio.mjs";
 import { exportChordLabImage } from "../services/chordLabExport.mjs";
 import englishMessages from "../../locales/en/common.json";
@@ -47,8 +49,10 @@ const ranked = computed(() => rankLabVoicings(voicings.value, { near: near.value
 const cards = computed(() => showAll.value ? ranked.value.all.slice(0, visibleCount.value) : ranked.value.top);
 const tiers = computed(() => chord.value && simplifyOpen.value ? simplifyLabChord(chord.value, voicings.value) : []);
 
+const suggestions = computed(() => suggestChords(currentSymbol.value).map(symbol => ({ symbol })));
 const errorText = computed(() => {
   if (parsed.value.ok) return "";
+  if (suggestions.value.length) return format(messages.value.errorUnread, { text: currentSymbol.value });
   const { code, detail } = parsed.value.error;
   if (code === "empty") return messages.value.errorEmpty;
   if (code === "root") return messages.value.errorRoot;
@@ -253,7 +257,10 @@ onUnmounted(() => audioPlayer.dispose(value => { if (!value) playingKey.value = 
         <button class="chord-lab-submit" type="submit">{{ messages.submit }}</button>
       </form>
       <p id="chordLabHint" class="chord-lab-hint">{{ messages.inputHint }}</p>
-      <p v-if="errorText" id="chordLabError" class="chord-lab-error" role="alert">{{ errorText }}</p>
+      <p v-if="errorText" id="chordLabError" class="chord-lab-error" role="alert">
+        {{ errorText }}
+        <ChordSuggestions v-if="suggestions.length" :items="suggestions" :label="messages.didYouMean" @pick="applySymbol" />
+      </p>
       <div class="chord-lab-examples">
         <p class="dictionary-kicker">{{ messages.examplesTitle }}</p>
         <div class="chord-lab-example-groups">

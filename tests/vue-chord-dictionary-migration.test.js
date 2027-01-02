@@ -190,6 +190,25 @@ test("links every chord to a scale that holds all its tones, or to none", async 
   assert.match(relatedToolUrls(0, CHORDS.find(chord => chord.id === "minorMajor7")).progressions, /C%20minor/);
 });
 
+test("links accept the same chord spellings as the search box and report what they cannot read", async () => {
+  const { readChordQuery } = await domain();
+  const { useChordDictionary } = await import(path.join(root, "src/composables/useChordDictionary.js"));
+  const cases = {
+    "?root=C&chord=min7": [0, "minor7", null], "?root=C&chord=M7": [0, "major7", null], "?root=C&chord=minor-7": [0, "minor7", null],
+    "?chord=Cm7": [0, "minor7", null], "?chord=Dbmaj7": [1, "major7", null], "?root=C&chord=sevenFlat9": [0, "sevenFlat9", null],
+    "?root=C&chord=7alt": [0, "major", "C7alt"], "?chord=Cmja7": [0, "major", "Cmja7"], "?root=H&chord=7": [0, "dominant7", "H7"], "?root=F%23": [6, "major", null]
+  };
+  Object.entries(cases).forEach(([search, [rootPitch, chordId, unread]]) => {
+    const actual = readChordQuery(search);
+    assert.deepEqual([actual.rootPitch, actual.chordId, actual.unread], [rootPitch, chordId, unread], search);
+  });
+  assert.equal(readChordQuery("?chord=Dbmaj7").rootText, "Db");
+  const state = useChordDictionary({ search: "?chord=Cmja7" });
+  assert.equal(state.unreadQuery.value, "Cmja7");
+  state.setSearch("Cmaj7");
+  assert.equal(state.unreadQuery.value, null);
+});
+
 test("preserves chord playback pitches, timing, overlap guard, and cleanup", async () => {
   const { createChordDictionaryAudioPlayer } = await import(path.join(root, "src/services/chordDictionaryAudio.mjs"));
   const events = [];

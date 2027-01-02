@@ -725,7 +725,6 @@ export function labToolUrl(symbol) {
 }
 
 export function initialLabChord(search = "", fallback = "Gmaj7add13") {
-  const params = new URLSearchParams(search);
-  const requested = params.get("chord");
-  return requested && parseLabChord(requested).ok ? requested : fallback;
+  // Unreadable text is kept, so the page can say so instead of showing another chord.
+  return String(new URLSearchParams(search).get("chord") || "").trim().slice(0, 40) || fallback;
 }

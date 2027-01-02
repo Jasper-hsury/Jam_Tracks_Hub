@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import ChordDictionaryDiagram from "../components/chords/ChordDictionaryDiagram.vue";
+import ChordSuggestions from "../components/chords/ChordSuggestions.vue";
 import ToolPageHeading from "../components/site/ToolPageHeading.vue";
 import { useChordDictionary } from "../composables/useChordDictionary.js";
 import { useSiteLocale } from "../i18n/useSiteLocale.js";
@@ -17,6 +18,8 @@ import {
   ROOTS,
   TUNING_MIDI
 } from "../music/chordDictionary.mjs";
+import { labToolUrl, parseLabChord } from "../music/chordLab.mjs";
+import { suggestChords } from "../music/chordSuggestions.mjs";
 import { SCALE_TYPES } from "../music/scaleExplorer.mjs";
 import { createChordDictionaryAudioPlayer } from "../services/chordDictionaryAudio.mjs";
 import englishMessages from "../../locales/en/common.json";
@@ -61,6 +64,24 @@ const shapeCountText = computed(() => {
     : (count === 1 ? "shapeCount_one" : "shapeCount_other");
   return format(messages.value[key], filtered ? { count, total } : { count });
 });
+// Text from the link or the search box that names no chord in this dictionary:
+// offer Chord Lab when it can read the chord, otherwise close matches.
+const notice = computed(() => {
+  const typed = state.searchText.value.trim();
+  const fromLink = !typed && state.unreadQuery.value;
+  const text = fromLink || (state.categories.value.length || parseChordSymbolInput(typed) ? "" : typed);
+  if (!text) return null;
+  if (parseLabChord(text).ok) {
+    return { text: format(messages.value.onlyInLab, { chord: text }), label: messages.value.openInLab, items: [{ symbol: text, href: labToolUrl(text) }] };
+  }
+  const items = suggestChords(text).map(symbol => parseChordSymbolInput(symbol) ? { symbol } : { symbol, href: labToolUrl(symbol) });
+  if (!fromLink && !items.length) return null;
+  return {
+    text: format(fromLink ? messages.value.unreadLink : messages.value.unread, { text, chord: selectedSymbol.value }),
+    label: messages.value.didYouMean,
+    items
+  };
+});
 const emptyHelp = computed(() => state.triadSet.value !== "all" && !state.stringSetAllowed.value
   ? messages.value.stringSetHelp
   : messages.value.noShapesHelp);
@@ -100,6 +121,10 @@ function search(event) {
   const value = event.target.value;
   if (parseChordSymbolInput(value)) transitionShapes(() => state.setSearch(value));
   else state.setSearch(value);
+}
+
+function pickSuggestion(symbol) {
+  transitionShapes(() => state.setSearch(symbol));
 }
 
 function selectPosition(value) {
@@ -161,6 +186,13 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
           </label>
         </div>
 
+        <p class="dictionary-notice" role="status">
+          <template v-if="notice">
+            {{ notice.text }}
+            <ChordSuggestions v-if="notice.items.length" :items="notice.items" :label="notice.label" @pick="pickSuggestion" />
+          </template>
+        </p>
+
         <fieldset class="dictionary-root-field">
           <legend>{{ messages.rootNote }}</legend>
           <div class="dictionary-root-grid" id="dictionaryRootGrid">
@@ -195,7 +227,7 @@ onUnmounted(() => audioPlayer.dispose(value => { isPlaying.value = value; }));
               ><strong>{{ messages.types[chord.id].name }}</strong><span>{{ qualityButtonSymbol(chord) }}</span></button>
             </div>
           </section>
-          <div v-if="!state.categories.value.length" class="dictionary-empty">
+          <div v-if="!state.categories.value.length && !notice" class="dictionary-empty">
             <strong>{{ messages.noTypes }}</strong>
             <span>{{ messages.noTypesHelp }}</span>
           </div>

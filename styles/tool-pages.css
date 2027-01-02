@@ -1770,6 +1770,42 @@ html[data-theme] main.v3-tool-page .dictionary-search {
     width: 100%;
 }
 
+/* "Did you mean" lines for chord names the page cannot read. */
+html[data-theme] main.v3-tool-page .dictionary-notice {
+    margin: 14px 0 0;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+html[data-theme] main.v3-tool-page .dictionary-notice:empty {
+    display: none;
+}
+
+html[data-theme] main.v3-tool-page .chord-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--ink);
+}
+
+html[data-theme] main.v3-tool-page .chord-suggestions :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
 /* Safari ignores min-height on native selects, so draw them ourselves. */
 html[data-theme] main.v3-tool-page :is(.scale-select-field select, .progression-writer-saved-picker select) {
     -webkit-appearance: none;

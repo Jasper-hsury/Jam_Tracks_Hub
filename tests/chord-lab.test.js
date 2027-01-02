@@ -100,6 +100,21 @@ test("rejects symbols it cannot read with a reason", async () => {
   assert.deepEqual(m.parseLabChord("Cxyz").error, { code: "quality", detail: "xyz" });
 });
 
+test("suggests close chords for text it cannot read", async () => {
+  const { suggestChords } = await import(path.join(root, "src/music/chordSuggestions.mjs"));
+  const m = await lab();
+  const cases = {
+    C2: ["Csus2", "Cadd9"], C4: ["Csus4", "Cadd11"], "C/9": ["Cadd9", "C9"], Cmja7: ["Cmaj7"], Cmaj8: ["Cmaj7", "Cmaj9"], "Ebmja7/G": ["Ebmaj7/G"],
+    Gmaj7ad13: ["Gmaj7add13"], C7xyz: ["C7"], H7: ["B7"], Cxyz: [], hello: [], "": [], Cm7: []
+  };
+  Object.entries(cases).forEach(([text, expected]) => {
+    assert.deepEqual(suggestChords(text), expected, text);
+    suggestChords(text).forEach(symbol => assert.ok(m.parseLabChord(symbol).ok, symbol));
+  });
+  assert.equal(m.initialLabChord("?chord=Cmja7"), "Cmja7", "a bad link is shown as typed, not swapped for another chord");
+  assert.equal(m.initialLabChord(""), "Gmaj7add13");
+});
+
 test("every generated shape is playable and contains the chord's required tones", async () => {
   const m = await lab();
   m.LAB_EXAMPLES.flatMap(group => group.examples).forEach(symbol => {

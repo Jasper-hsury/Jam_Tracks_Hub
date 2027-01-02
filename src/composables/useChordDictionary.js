@@ -4,21 +4,21 @@ import {
   chordAllowedForStringSet,
   filterVoicings,
   generateVoicings,
-  initialChordDictionaryState,
   parseChordSymbolInput,
   preferredRootName,
-  requestedRootName,
+  readChordQuery,
   SHAPES_PER_PAGE,
   triadStringSetRange,
   visibleChordCategories
 } from "../music/chordDictionary.mjs";
 
 export function useChordDictionary({ search = globalThis.location?.search || "", typeTexts = () => ({}) } = {}) {
-  const initial = initialChordDictionaryState(search);
+  const initial = readChordQuery(search);
   const rootPitch = ref(initial.rootPitch);
   const chordId = ref(initial.chordId);
   // A typed or linked root keeps its spelling; the buttons choose the simpler one.
-  const typedRootName = ref(requestedRootName(search));
+  const typedRootName = ref(initial.rootText);
+  const unreadQuery = ref(initial.unread);
   const searchText = ref("");
   const position = ref("all");
   const rootString = ref("all");
@@ -51,6 +51,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "",
     if (Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= 11) {
       rootPitch.value = Number(value);
       typedRootName.value = null;
+      unreadQuery.value = null;
       resetPage();
     }
   }
@@ -59,6 +60,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "",
     if (CHORDS.some(item => item.id === value)) {
       chordId.value = value;
       typedRootName.value = null;
+      unreadQuery.value = null;
       resetPage();
     }
   }
@@ -69,6 +71,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "",
     if (parsed) {
       rootPitch.value = parsed.pitch;
       typedRootName.value = parsed.rootText;
+      unreadQuery.value = null;
       chordId.value = parsed.chord.id;
       resetPage();
     }
@@ -124,6 +127,7 @@ export function useChordDictionary({ search = globalThis.location?.search || "",
     setTriadSet,
     stringSetAllowed: computed(() => chordAllowedForStringSet(chord.value, triadSet.value)),
     triadSet: readonly(triadSet),
+    unreadQuery: readonly(unreadQuery),
     visibleVoicings,
     voicings
   };

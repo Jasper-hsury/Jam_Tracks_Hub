@@ -440,27 +440,40 @@ export function relatedToolUrls(rootPitch, chord) {
   };
 }
 
-// The root exactly as a link spells it, so a Db link does not open as C#.
-export function requestedRootName(search = "") {
-  const match = String(new URLSearchParams(search).get("root") || "").trim().match(/^([a-g])([#b]?)$/i);
-  return match ? `${match[1].toUpperCase()}${match[2].toLowerCase()}` : null;
+// The chord type a link asks for: m7, min7, minor7 and minor-7 all work.
+function chordFromQuery(value) {
+  const normalized = value.toLowerCase();
+  const aliasId = chordIdFromSuffix(value);
+  return CHORDS.find(item => item.id === aliasId)
+    || CHORDS.find(item => item.id.toLowerCase() === normalized
+      || item.suffix.toLowerCase() === normalized
+      || item.name.toLowerCase().replace(/\s+/g, "-") === normalized);
+}
+
+// Reads ?root=Db&chord=maj7 or ?chord=Dbmaj7. rootText keeps the link's spelling,
+// so Db does not open as C#. unread holds text that could not be understood.
+export function readChordQuery(search = "") {
+  const params = new URLSearchParams(search);
+  const root = String(params.get("root") || "").trim().slice(0, 12);
+  const chordText = String(params.get("chord") || "").trim().slice(0, 24);
+  const state = { rootPitch: 0, chordId: CHORDS[0].id, rootText: null, unread: null };
+  const pitch = root ? pitchFromName(root) : null;
+  if (pitch !== null) {
+    state.rootPitch = pitch;
+    state.rootText = `${root[0].toUpperCase()}${root.slice(1).toLowerCase()}`;
+  }
+  const chord = chordText ? chordFromQuery(chordText) : null;
+  const whole = chordText && !chord && !root ? parseChordSymbolInput(chordText) : null;
+  if (chord) {
+    state.chordId = chord.id;
+  } else if (whole) {
+    Object.assign(state, { rootPitch: whole.pitch, chordId: whole.chord.id, rootText: whole.rootText });
+  }
+  if ((root && pitch === null) || (chordText && !chord && !whole)) state.unread = `${state.rootText || root}${chordText}`;
+  return state;
 }
 
 export function initialChordDictionaryState(search = "") {
-  const params = new URLSearchParams(search);
-  let rootPitch = 0;
-  let chord = CHORDS[0];
-  const requestedRoot = params.get("root");
-  const requestedChord = params.get("chord");
-  if (requestedRoot) {
-    const pitch = pitchFromName(requestedRoot);
-    if (pitch !== null) rootPitch = pitch;
-  }
-  if (requestedChord) {
-    const normalized = requestedChord.trim().toLowerCase();
-    chord = CHORDS.find(item => item.id.toLowerCase() === normalized
-      || item.suffix.toLowerCase() === normalized
-      || item.name.toLowerCase().replace(/\s+/g, "-") === normalized) || chord;
-  }
-  return { rootPitch, chordId: chord.id };
+  const { rootPitch, chordId } = readChordQuery(search);
+  return { rootPitch, chordId };
 }
