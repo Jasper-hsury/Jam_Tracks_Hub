@@ -98,65 +98,16 @@ test("keeps semantic chord data separate from deterministic Vue diagram render d
   assert.deepEqual(cMajor.strings.filter(string => string.tone?.isRoot).map(string => string.name), ["A", "B"]);
 });
 
-test("preserves default, root, chord, filter, pagination, search, and rapid state transitions", async () => {
-  const { useChordDictionary } = await import(path.join(root, "src/composables/useChordDictionary.js"));
-  const state = useChordDictionary({ search: "" });
-
-  assert.deepEqual([state.rootPitch.value, state.chordId.value, state.position.value, state.rootString.value, state.triadSet.value, state.page.value], [0, "major", "all", "all", "all", 0]);
-  assert.equal(state.filteredVoicings.value.length, fixture.visibleContract.defaultShapeCount);
-  assert.deepEqual(state.visibleVoicings.value[0].frets, fixture.visibleContract.defaultFirstShape);
-  assert.equal(state.pageCount.value, fixture.visibleContract.defaultPageCount);
-  state.nextPage();
-  assert.equal(state.page.value, 1);
-  state.setSearch("suspended");
-  assert.equal(state.page.value, 1, "category-only search does not reset the shape page");
-  assert.deepEqual(state.categories.value.flatMap(category => category.chords.map(chord => chord.id)), ["sus2", "sus4", "sevenSus4"]);
-  state.setSearch("F#13b9");
-  assert.deepEqual([state.rootPitch.value, state.chordId.value, state.page.value], [6, "thirteenFlat9", 0]);
-  state.setPosition("3");
-  state.setRootString("5");
-  state.setTriadSet("top-four");
-  assert.equal(state.rootString.value, "all", "unsupported root string resets exactly as legacy");
-  state.selectRoot(3);
-  state.selectChord("minor7");
-  assert.deepEqual([state.rootPitch.value, state.chordId.value, state.position.value, state.triadSet.value, state.page.value], [3, "minor7", "3", "top-four", 0]);
-  assert.equal(state.filteredVoicings.value.length, 1);
-  assert.deepEqual(state.filteredVoicings.value[0].frets, [-1, -1, 4, 6, 4, 6]);
-});
-
-test("preserves root/chord query initialization and introduces no URL mutation", async () => {
+test("preserves root/chord query initialization", async () => {
   const { initialChordDictionaryState } = await domain();
 
   fixture.queryCases.forEach(({ search, expected }) => {
     assert.deepEqual(initialChordDictionaryState(search), expected, search);
   });
-  const composable = read("src/composables/useChordDictionary.js");
-  assert.doesNotMatch(composable, /history\.|pushState|replaceState|vue-router|location\.assign/);
 });
 
-test("keeps a typed or linked root spelling and picks the simpler one for root buttons", async () => {
-  const { CHORDS, chordNoteNames, chordSymbolText, preferredRootName, rootButtonLabel } = await domain();
-  const { useChordDictionary } = await import(path.join(root, "src/composables/useChordDictionary.js"));
-  const shown = state => [
-    chordSymbolText(state.rootPitch.value, state.chord.value, state.rootText.value),
-    chordNoteNames(state.rootPitch.value, state.chord.value, state.rootText.value).join(" ")
-  ];
-
-  const state = useChordDictionary({ search: "?root=Db&chord=maj7" });
-  assert.deepEqual(shown(state), ["Dbmaj7", "Db F Ab C"]);
-  state.setSearch("C#maj7");
-  assert.deepEqual(shown(state), ["C#maj7", "C# E# G# B#"]);
-  state.setSearch("G#m");
-  assert.deepEqual(shown(state), ["G#m", "G# B D#"]);
-  state.selectRoot(1);
-  assert.deepEqual(shown(state), ["C#m", "C# E G#"]);
-  state.selectChord("major7");
-  assert.deepEqual(shown(state), ["Dbmaj7", "Db F Ab C"]);
-  state.setSearch("Gb");
-  assert.deepEqual(shown(state), ["Gb", "Gb Bb Db"]);
-  assert.equal(useChordDictionary({ search: "?root=D%23&chord=minor" }).rootText.value, "D#");
-  assert.equal(useChordDictionary({ search: "?root=H" }).rootText.value, "C");
-
+test("picks the root spelling with the fewest accidentals", async () => {
+  const { CHORDS, preferredRootName, rootButtonLabel } = await domain();
   const names = (pitch, ids) => ids.map(id => preferredRootName(pitch, CHORDS.find(chord => chord.id === id)));
   assert.deepEqual(names(8, ["major", "minor", "major7", "minor7"]), ["Ab", "G#", "Ab", "G#"]);
   assert.deepEqual(names(10, ["major", "minor", "dominant7"]), ["Bb", "Bb", "Bb"]);
@@ -190,25 +141,6 @@ test("links every chord to a scale that holds all its tones, or to none", async 
   assert.match(relatedToolUrls(0, CHORDS.find(chord => chord.id === "minorMajor7")).progressions, /C%20minor/);
 });
 
-test("links accept the same chord spellings as the search box and report what they cannot read", async () => {
-  const { readChordQuery } = await domain();
-  const { useChordDictionary } = await import(path.join(root, "src/composables/useChordDictionary.js"));
-  const cases = {
-    "?root=C&chord=min7": [0, "minor7", null], "?root=C&chord=M7": [0, "major7", null], "?root=C&chord=minor-7": [0, "minor7", null],
-    "?chord=Cm7": [0, "minor7", null], "?chord=Dbmaj7": [1, "major7", null], "?root=C&chord=sevenFlat9": [0, "sevenFlat9", null],
-    "?root=C&chord=7alt": [0, "major", "C7alt"], "?chord=Cmja7": [0, "major", "Cmja7"], "?root=H&chord=7": [0, "dominant7", "H7"], "?root=F%23": [6, "major", null]
-  };
-  Object.entries(cases).forEach(([search, [rootPitch, chordId, unread]]) => {
-    const actual = readChordQuery(search);
-    assert.deepEqual([actual.rootPitch, actual.chordId, actual.unread], [rootPitch, chordId, unread], search);
-  });
-  assert.equal(readChordQuery("?chord=Dbmaj7").rootText, "Db");
-  const state = useChordDictionary({ search: "?chord=Cmja7" });
-  assert.equal(state.unreadQuery.value, "Cmja7");
-  state.setSearch("Cmaj7");
-  assert.equal(state.unreadQuery.value, null);
-});
-
 test("a search goes to its result, but only when the result is out of view", async () => {
   const { scrollToResult } = await import(path.join(root, "src/utils/scrollToResult.js"));
   const previous = globalThis.window;
@@ -226,7 +158,7 @@ test("a search goes to its result, but only when the result is out of view", asy
   } finally {
     globalThis.window = previous;
   }
-  assert.match(read("src/views/ChordDictionaryView.vue"), /@keydown\.enter="goToResult"/);
+  assert.match(read("src/views/ChordDictionaryView.vue"), /@submit\.prevent="goToChord\(state\.inputText\.value\)"/);
   assert.match(read("src/views/ChordLabView.vue"), /@submit\.prevent="showChord\(inputText\)"/);
 });
 
@@ -328,7 +260,7 @@ test("preserves SEO, analytics, CSP, shared CSS, and animation assets", () => {
   assert.match(html, /<link rel="canonical" href="https:\/\/jamtrackshub\.com\/chord-dictionary">/);
   assert.match(html, /property="og:url" content="https:\/\/jamtrackshub\.com\/chord-dictionary"/);
   assert.match(html, /https:\/\/cloud\.umami\.is\/script\.js/);
-  ["theme-init.js", "i18n-init.js", "styles/base.css", "styles/components.css", "styles/pages.css", "styles/themes.css", "styles/chord-dictionary.css", "gsap.min.js", "ScrollTrigger.min.js", "site-animations.js"].forEach(asset => {
+  ["theme-init.js", "i18n-init.js", "styles/base.css", "styles/components.css", "styles/pages.css", "styles/themes.css", "styles/chord-dictionary.css", "styles/chord-finder.css", "gsap.min.js", "ScrollTrigger.min.js", "site-animations.js"].forEach(asset => {
     assert.match(html, new RegExp(asset.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), asset);
   });
   assert.match(headers, /script-src 'self' https:\/\/cloud\.umami\.is/);
@@ -338,15 +270,15 @@ test("preserves SEO, analytics, CSP, shared CSS, and animation assets", () => {
 
 test("keeps Vue DOM ownership, accessibility, bilingual state, and existing geometry classes", () => {
   const view = read("src/views/ChordDictionaryView.vue");
-  const diagram = read("src/components/chords/ChordDictionaryDiagram.vue");
+  const diagram = read("src/components/chords/ChordVoicingCard.vue");
   const english = JSON.parse(read("locales/en/common.json"));
   const traditionalChinese = JSON.parse(read("locales/zh-TW/common.json"));
 
   assert.deepEqual(Object.keys(english.pages.chordDictionary).sort(), Object.keys(traditionalChinese.pages.chordDictionary).sort());
   assert.match(view, /useSiteLocale/);
   assert.match(view, /id="main-content"/);
-  assert.match(view, /aria-labelledby="dictionaryBrowseTitle"/);
-  assert.match(view, /aria-live="polite"/);
+  assert.match(view, /<label for="chordSearch">/);
+  assert.match(view, /role="status"/);
   assert.match(view, /:aria-pressed/);
   assert.match(diagram, /class="chord-diagram"/);
   assert.match(diagram, /class="diagram-neck"/);
@@ -357,24 +289,21 @@ test("keeps Vue DOM ownership, accessibility, bilingual state, and existing geom
 });
 
 test("Chord Dictionary shows every label in the page language", async () => {
-  const { CHORD_CATEGORIES, CHORDS, visibleChordCategories } = await domain();
+  const { CHORDS } = await domain();
   const messages = locale => JSON.parse(read(`locales/${locale}/common.json`)).pages.chordDictionary;
   const english = messages("en");
   const chinese = messages("zh-TW");
   CHORDS.forEach(chord => assert.equal(english.types[chord.id].name, chord.name));
-  CHORD_CATEGORIES.forEach(category => assert.equal(english.categories[category.id].name, category.name));
-  [[CHORDS, "types"], [CHORD_CATEGORIES, "categories"]].forEach(([items, group]) => {
-    assert.deepEqual(Object.keys(chinese[group]), items.map(item => item.id));
+  ["types", "categories"].forEach(group => {
+    assert.deepEqual(Object.keys(chinese[group]), Object.keys(english[group]));
     Object.entries(chinese[group]).forEach(([id, text]) => {
       assert.doesNotMatch(text.name, /[A-Za-z]/, id);
-      assert.match(text.description, /[\u4e00-\u9fff]/, id);
+      if (group === "types") assert.match(text.description, /[\u4e00-\u9fff]/, id);
     });
   });
-  const found = visibleChordCategories("掛四", chinese.types).flatMap(category => category.chords.map(chord => chord.id));
-  assert.deepEqual(found, ["sus4", "sevenSus4", "nineSus4"]);
 
   // Words typed straight into a template would stay English on the Chinese page.
-  ["src/views/ChordDictionaryView.vue", "src/components/chords/ChordDictionaryDiagram.vue"].forEach(file => {
+  ["src/views/ChordDictionaryView.vue", "src/components/chords/ChordVoicingCard.vue"].forEach(file => {
     const template = read(file).match(/<template>([\s\S]*)<\/template>/)[1];
     const text = template.replace(/\{\{[\s\S]*?\}\}/g, "").replace(/<(?:"[^"]*"|[^">])*>/g, " ").replace(/&#\d+;/g, " ");
     assert.doesNotMatch(text, /[A-Za-z]{2,}/, file);
@@ -419,8 +348,7 @@ test("extends deterministic Cloudflare ownership without changing backend or ver
 
 test("a chord change draws each new shape once, before it can show finished", () => {
   const view = read("src/views/ChordDictionaryView.vue");
-  const body = view.match(/async function transitionShapes\([^)]*\) \{([\s\S]*?)\n\}/)[1];
-  assert.match(body, /^\s*update\(\);\s*await nextTick\(\);\s*dispatchShapesRendered\(\);/);
+  assert.match(view, /watch\(state\.shapes, dispatchShapesRendered, \{ flush: "post" \}\)/);
   assert.doesNotMatch(view, /Flip/);
   const animations = read("scripts/site-animations.js");
   assert.match(animations, /filter\(card => !drawnShapeCards\.has\(card\)\)/);

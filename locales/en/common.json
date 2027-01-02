@@ -68,8 +68,14 @@
       "title": "Jam Tracks Hub",
       "tagline": "Capture the Feeling. Compose the Meaning.",
       "stageTaglines": {
-        "day": ["House lights up.", "Let's rehearse."],
-        "night": ["Lights down.", "You're on."]
+        "day": [
+          "House lights up.",
+          "Let's rehearse."
+        ],
+        "night": [
+          "Lights down.",
+          "You're on."
+        ]
       },
       "volume": "Volume {{number}}",
       "description": "Original practice tracks and focused tools for musicians who want to listen, understand harmony, map the fretboard, and create with purpose.",
@@ -327,93 +333,85 @@
     },
     "chordDictionary": {
       "title": "Chord Dictionary",
-      "tagline": "Name the harmony. See the notes. Find a shape.",
+      "tagline": "Type or pick any chord. Get the best ways to play it.",
       "eyebrow": "Chord tones • formulas • guitar shapes",
-      "step": "Step 1",
-      "browseTitle": "Choose a root and chord type",
-      "searchLabel": "Chord symbol or type",
-      "searchPlaceholder": "Try Cm7, CM7, C7, suspended...",
+      "pickerLabel": "Choose a chord",
+      "inputLabel": "Chord name",
+      "inputPlaceholder": "e.g. Gmaj7add13, D/F#, G7alt",
+      "submit": "Find shapes",
       "unread": "Couldn't read “{{text}}”.",
-      "unreadLink": "Couldn't read “{{text}}” from the link, so this shows {{chord}}.",
+      "unreadEmpty": "Type a chord name to start.",
+      "tryName": "Try a name like Cmaj7 or G7alt.",
       "didYouMean": "Did you mean",
-      "onlyInLab": "{{chord}} isn't in this dictionary.",
-      "openInLab": "Find its shapes in Chord Lab:",
+      "closestShown": "The shapes below are for {{chord}}, the closest chord.",
       "rootNote": "Root note",
-      "selectedChord": "Selected chord",
-      "playChord": "Play chord",
-      "playing": "Playing",
-      "symbol": "Symbol",
-      "formula": "Formula",
-      "notes": "Notes",
+      "categoriesLabel": "Chord categories",
+      "typesLabel": "Chord types",
+      "customType": "Combined chord",
+      "customDescription": "Built from the symbols you typed, with every note listed here.",
+      "partialNoteOne": "One hand can't hold every note of {{name}}. Each shape below leaves out one note, marked on its card.",
+      "partialNote": "One hand can't hold every note of {{name}}. Each shape below leaves out {{count}} notes, marked on its card.",
+      "tonesLabel": "Chord tones",
       "relatedTools": "Related music tools",
-      "availableShapes": "Available guitar shapes",
-      "shapeHelp": "Standard tuning E A D G B E. Shapes use at most four adjacent frets. X means mute; O means open.",
-      "findingShapes": "Finding shapes",
-      "noShapes": "No shapes found",
-      "shapeCount_one": "{{count}} shape found",
-      "shapeCount_other": "{{count}} shapes found",
-      "shapeCountFiltered_one": "{{count}} of {{total}} shape shown",
-      "shapeCountFiltered_other": "{{count}} of {{total}} shapes shown",
-      "position": "Position",
-      "near": "Near {{fret}}",
-      "rootString": "Root string",
-      "stringSet": "String set",
-      "allShapes": "All shapes",
-      "topThree": "1-3 triads",
-      "topFour": "1-4 triads / 7ths",
-      "topFive": "1-5 triads / 7ths",
-      "pageStatus": "Page {{page}} of {{total}}",
       "viewScale": "View scale: {{scale}}",
       "buildProgressions": "Build progressions from this root",
-      "practiceNotes": "Practice fretboard notes",
-      "rootPosition": "Root pos.",
-      "muted": "muted",
-      "open": "open",
-      "shapeNumber": "Shape {{number}}",
-      "lowPosition": "Open / low position",
-      "startsAtFret": "Starts at fret {{fret}}",
-      "diagramLabel": "{{symbol}} guitar shape {{number}}: {{frets}}. {{tones}}",
-      "diagramTone": "{{string}} string {{position}}: {{label}} {{note}}",
-      "diagramFret": "fret {{fret}}",
-      "string6": "6th E",
-      "string5": "5th A",
-      "string4": "4th D",
-      "string3": "3rd G",
-      "string2": "2nd B",
-      "string1": "1st e",
-      "positionFilterLabel": "Filter chord shapes by fret area",
-      "rootStringFilterLabel": "Filter chord shapes by root string",
-      "stringSetFilterLabel": "Filter chord shapes by string set",
-      "pagesLabel": "Chord shape pages",
-      "noTypes": "No chord types found.",
-      "noTypesHelp": "Try a broader term such as seventh, minor, suspended, or altered.",
-      "noShapesTitle": "No shapes match these filters.",
-      "noShapesHelp": "Choose another fret area, root string, string set, or select All.",
-      "stringSetHelp": "The 1-3 view is for triads; the 1-4 and 1-5 views support triads and four-note seventh chords.",
+      "inversions": "Inversions",
+      "rootPosition": "Root position",
+      "bestTitle": "The {{count}} best shapes",
+      "matchTitle": "Shapes matching your filters",
+      "allTitle": "All shapes",
+      "filters": "Filters",
+      "filtersOn": "Filters (on)",
+      "position": "Position",
+      "lowestString": "Lowest note on",
+      "open": "Open",
+      "fretPosition": "Fret {{fret}}",
+      "string6": "6th string",
+      "string5": "5th string",
+      "string4": "4th string",
+      "noShapes": "No shapes match these filters. Try another position or string.",
+      "mostCommon": "Most common",
+      "rootless": "Rootless",
+      "leavesOut": "Leaves out {{tones}}",
+      "toneWithNote": "{{label}} ({{note}})",
+      "listSeparator": ", ",
+      "diagramLabel": "{{name}} shape: {{frets}}. Tones: {{tones}}.",
+      "playShape": "Play {{name}} {{frets}}",
+      "showAll": "View all {{count}} shapes",
+      "showMore": "Show more",
+      "showLess": "Back to the top 5",
+      "download": "Download PNG",
+      "downloading": "Preparing…",
+      "downloaded": "Chord shapes image downloaded.",
+      "downloadedSvg": "Chord shapes image downloaded as SVG.",
+      "imageShapes": "Recommended shapes",
+      "simplifyTitle": "Too hard to play?",
+      "simplifyLead": "Try one of these simpler chords. Tap to see its shapes.",
+      "changeRemove": "Drop {{tones}}",
+      "changeAdd": "Add {{tones}}",
+      "changeDropBass": "Bass note goes to the bass player",
+      "changeSame": "Same notes",
       "categories": {
         "triads": {
-          "name": "Triads",
-          "description": "Three-note foundations"
+          "name": "Triads"
         },
         "seventh": {
-          "name": "Seventh Chords",
-          "description": "Triads with an added seventh"
+          "name": "Sevenths"
         },
         "sixth-added": {
-          "name": "Sixth & Added Tone",
-          "description": "Color without a dominant seventh"
+          "name": "Sixth & added"
         },
         "extended": {
-          "name": "Extended Chords",
-          "description": "Ninths, elevenths, and thirteenths"
+          "name": "Extended"
         },
         "suspended-power": {
-          "name": "Suspended & Power",
-          "description": "Open harmony and neutral thirds"
+          "name": "Sus & power"
         },
         "altered": {
-          "name": "Altered Dominant",
-          "description": "Dominant tension with changed chord tones"
+          "name": "Altered"
+        },
+        "more": {
+          "name": "More examples"
         }
       },
       "types": {
@@ -548,6 +546,26 @@
         "thirteenFlat9": {
           "name": "13 Flat 9",
           "description": "A dense altered dominant combining a flat ninth and natural thirteenth."
+        },
+        "altered7": {
+          "name": "Altered Dominant",
+          "description": "Fifths and ninths both altered: the tensest dominant color."
+        },
+        "major7Sharp11": {
+          "name": "Major 7 Sharp 11",
+          "description": "A major seventh with a bright, floating raised eleventh."
+        },
+        "major7Add13": {
+          "name": "Major 7 Add 13",
+          "description": "A major seventh colored by an added thirteenth."
+        },
+        "sevenFlat9Flat13": {
+          "name": "7 Flat 9 Flat 13",
+          "description": "A dark dominant that often resolves to a minor chord."
+        },
+        "add11": {
+          "name": "Add 11",
+          "description": "A major triad with an added eleventh and no seventh."
         }
       }
     },

@@ -517,6 +517,7 @@ if (/src\/entries\/chord-dictionary\.js/.test(migratedChordDictionary)) {
   V4_STYLESHEET,
   versionedAsset("styles/tool-pages.css"),
   versionedAsset("styles/chord-dictionary.css"),
+  versionedAsset("styles/chord-finder.css"),
   "assets/vendor/gsap/gsap.min.js",
   "assets/vendor/gsap/ScrollTrigger.min.js",
   versionedAsset("scripts/site-animations.js")

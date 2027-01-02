@@ -94,11 +94,10 @@ test("tool page rules are scoped so Feedback and other pages keep their look", (
   }));
 });
 
-test("Chord Dictionary groups the selected chord into a dark band without changing its controls", () => {
+test("Chord Dictionary shows the chosen chord on a dark band between the picker and its shapes", () => {
   const view = read("src/views/ChordDictionaryView.vue");
-  assert.match(view, /<div class="v3-selected-band">\s*<div class="dictionary-detail-heading">[\s\S]*?id="playChordButton"[\s\S]*?<dl class="dictionary-facts">[\s\S]*?id="dictionaryRelatedActions"[\s\S]*?<\/div>\s*<\/div>\s*<div class="dictionary-shape-heading">/);
-  assert.match(css, /main\.v3-tool-page \.v3-selected-band \{[^}]*background: var\(--band\);/);
-  assert.match(css, /\.dictionary-position-filter button\)\.is-selected/);
+  assert.match(view, /class="chord-finder-panel"[\s\S]*class="chord-finder-band"[\s\S]*id="selectedChordName"[\s\S]*id="dictionaryRelatedActions"[\s\S]*class="chord-finder-shapes"[\s\S]*id="chordShapeGrid"[\s\S]*class="chord-finder-simpler"/);
+  assert.match(read("styles/chord-finder.css"), /\.chord-finder-band \{[^}]*color: var\(--on-band\);[^}]*var\(--stage\);/);
 });
 
 test("Scale Explorer keeps interval colors while the current scale becomes a dark band", () => {

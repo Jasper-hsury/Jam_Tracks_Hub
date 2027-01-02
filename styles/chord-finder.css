@@ -1,0 +1,688 @@
+/* ====================
+   Chord Dictionary page (v4 Jazz Stage)
+   One column: choose a chord, see its notes, then its shapes. The diagrams keep
+   the shared styles in chord-dictionary.css and v4.css. Both page classes are in
+   every selector so these rules win over the shared tool-page ones.
+   ==================== */
+
+html[data-theme] main.chord-finder-page.v3-tool-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 1240px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .v3-tool-heading {
+    margin-bottom: 0;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-finder-panel, .chord-finder-band, .chord-finder-simpler) {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 24px 28px;
+    border-radius: var(--radius-card);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page button {
+    font-family: var(--font-sans);
+    cursor: pointer;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Choose a chord */
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 30px 60px -44px var(--shadow-color);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-form label {
+    display: grid;
+    flex: 1 1 auto;
+    gap: 6px;
+    min-width: 0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-form input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 54px;
+    padding: 0 18px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
+    font-family: var(--font-serif);
+    font-size: 24px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-form input[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-form input::placeholder {
+    color: var(--text-muted);
+    font-size: 18px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-submit {
+    flex: none;
+    height: 54px;
+    padding: 0 26px;
+    color: var(--paper);
+    background: var(--ink);
+    border: 0;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+html[data-theme]:not([data-theme="light"]) main.chord-finder-page.v3-tool-page .chord-finder-submit,
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-submit:hover {
+    color: var(--on-highlight);
+    background: var(--highlight);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    color: var(--ink);
+    font-size: 15px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-notice:not(:has(*)) {
+    display: none;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-notice > strong {
+    color: var(--danger);
+    overflow-wrap: anywhere;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-notice .chord-suggestions {
+    margin: 0;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-notice .chord-suggestions button {
+    min-height: 44px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .dictionary-root-field {
+    min-width: 0;
+    margin: 0;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .dictionary-root-field legend {
+    margin-bottom: 6px;
+    padding: 0;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .dictionary-root-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .dictionary-root-grid button {
+    min-height: 46px;
+    padding: 0 2px;
+    border-radius: var(--radius-control);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-types {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-categories {
+    display: flex;
+    gap: 4px 20px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-categories button,
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-categories button[aria-pressed="true"] {
+    flex: none;
+    min-height: 44px;
+    padding: 0 2px;
+    color: var(--text-muted);
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-categories button:hover {
+    color: var(--ink);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-categories button[aria-pressed="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--highlight);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-categories button:focus-visible {
+    outline-offset: -3px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .dictionary-quality-button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    min-width: 0;
+    min-height: 58px;
+    padding: 8px 14px;
+    border-radius: var(--radius-control);
+    text-align: left;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .dictionary-quality-button strong {
+    max-width: 100%;
+    color: inherit;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .dictionary-quality-button span {
+    color: inherit;
+    font-size: 13px;
+    line-height: 1.35;
+    opacity: 0.8;
+}
+
+/* The chord on the navy stage */
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band {
+    display: grid;
+    gap: 18px;
+    color: var(--on-band);
+    background:
+        radial-gradient(520px 420px at 92% -30%, rgba(242, 183, 5, 0.26), rgba(242, 183, 5, 0) 70%),
+        var(--stage);
+    scroll-margin-top: 120px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-chord {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-chord > div {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band h2 {
+    margin: 0;
+    color: var(--on-band);
+    font-size: clamp(44px, 6vw, 72px);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band h2:focus {
+    outline: none;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band p {
+    margin: 6px 0 0;
+    color: var(--on-band-muted);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band p strong {
+    color: var(--on-band);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px 0 6px;
+    background: color-mix(in srgb, var(--on-band) 10%, transparent);
+    border-radius: 999px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band li strong {
+    font-size: 17px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band li span {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band [data-tone-family="root"] { color: var(--diagram-root-text); background: var(--diagram-root-fill); }
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band [data-tone-family="third"] { color: var(--diagram-third-text); background: var(--diagram-third-fill); }
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band [data-tone-family="fifth"] { color: var(--diagram-fifth-text); background: var(--diagram-fifth-fill); }
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band [data-tone-family="seventh"] { color: var(--diagram-seventh-text); background: var(--diagram-seventh-fill); }
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band [data-tone-family="extension"] { color: var(--diagram-extension-text); background: var(--diagram-extension-fill); }
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding-top: 10px;
+    border-top: 1px solid color-mix(in srgb, var(--on-band) 20%, transparent);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: var(--highlight);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Shapes */
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-shapes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-finder-inversions, .chord-finder-filters > div) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-finder-inversions, .chord-finder-filters) strong {
+    margin-right: 6px;
+    color: var(--ink);
+    font-size: 15px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-finder-inversions, .chord-finder-filters) button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 16px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-filters button {
+    padding: 0 12px;
+    background: var(--paper);
+    font-size: 14px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-finder-inversions, .chord-finder-filters) button:hover {
+    border-color: var(--ink);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-finder-inversions, .chord-finder-filters) button[aria-pressed="true"] {
+    color: var(--paper);
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-list-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-list-heading > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-finder-list-heading, .chord-finder-simpler) h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-outline-button {
+    min-height: 44px;
+    padding: 0 18px;
+    color: var(--ink);
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-outline-button[aria-expanded="true"] {
+    color: var(--paper);
+    background: var(--ink);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-outline-button:hover:not(:disabled) {
+    color: var(--on-highlight);
+    background: var(--highlight);
+    border-color: var(--highlight);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-more {
+    justify-self: center;
+    min-height: 48px;
+    padding: 0 26px;
+    font-weight: 700;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-status {
+    margin: -6px 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-status:empty {
+    display: none;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 32px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-empty {
+    margin: 0;
+    padding: 24px;
+    color: var(--ink);
+    background: var(--surface);
+    border-radius: 22px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-shape-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-shape-grid:empty {
+    display: none;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-voicing-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 24px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-voicing-card.is-highlighted {
+    border-color: var(--accent);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-voicing-heading, .chord-voicing-footer) {
+    display: flex;
+    justify-content: space-between;
+    gap: 0 8px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-voicing-heading {
+    flex-wrap: wrap;
+    align-items: baseline;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-voicing-heading strong {
+    color: var(--ink);
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-voicing-heading, .chord-voicing-footer) > span {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-voicing-footer {
+    align-items: center;
+    margin-top: auto;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-voicing-play {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--paper);
+    background: var(--ink);
+    border: 0;
+}
+
+html[data-theme]:not([data-theme="light"]) main.chord-finder-page.v3-tool-page .chord-voicing-play,
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-voicing-play:is(:hover, .is-playing) {
+    color: var(--on-highlight);
+    background: var(--highlight);
+}
+
+html[data-theme]:not([data-theme="light"]) main.chord-finder-page.v3-tool-page .chord-voicing-play:is(:hover, .is-playing) {
+    background: var(--accent-hover);
+}
+
+/* Simpler chords */
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-simpler {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 32px;
+    background: color-mix(in srgb, var(--highlight) 24%, var(--surface));
+}
+
+html[data-theme]:not([data-theme="light"]) main.chord-finder-page.v3-tool-page .chord-finder-simpler {
+    background: color-mix(in srgb, var(--highlight) 14%, var(--surface));
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-simpler > div:first-child {
+    flex: 1 1 260px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-simpler > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-simpler p {
+    margin: 4px 0 0;
+    color: var(--text-body);
+    font-size: 15px;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-simpler button {
+    display: grid;
+    align-content: center;
+    min-height: 56px;
+    padding: 6px 20px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: 18px;
+    text-align: left;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-simpler button:hover {
+    color: var(--on-highlight);
+    background: var(--highlight);
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-simpler button strong {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-simpler button span {
+    font-size: 13px;
+}
+
+/* Twelve roots fit one line only on wide screens; otherwise two even rows. */
+@media (max-width: 1100px) {
+    html[data-theme] main.chord-finder-page.v3-tool-page .dictionary-root-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    html[data-theme] main.chord-finder-page.v3-tool-page {
+        gap: 18px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-finder-panel, .chord-finder-band, .chord-finder-simpler) {
+        padding: 18px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-form {
+        gap: 8px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-form input {
+        padding: 0 14px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-submit {
+        padding: 0 18px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .dictionary-root-grid {
+        gap: 5px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .dictionary-root-grid button {
+        padding: 0;
+        font-size: clamp(11px, 3.3vw, 13px);
+        letter-spacing: -0.02em;
+    }
+
+    /* Four chord tones stay on one line. */
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band ul {
+        gap: 6px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-band li {
+        gap: 6px;
+        padding-right: 12px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-finder-type-grid, .chord-finder-shape-grid) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-shape-grid {
+        gap: 10px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-voicing-card {
+        padding: 12px;
+        border-radius: 20px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-voicing-heading strong {
+        font-size: 16px;
+    }
+
+    /* Two cards side by side leave about 22px between strings. */
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-diagram .diagram-finger {
+        width: 20px;
+        height: 20px;
+        font-size: 9px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-diagram .diagram-string-status strong {
+        width: 20px;
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-voicing-card .diagram-base-fret {
+        right: calc(100% + 11px);
+    }
+
+    html[data-theme] main.chord-finder-page.v3-tool-page :is(.chord-finder-list-heading, .chord-finder-simpler) h3 {
+        font-size: 23px;
+    }
+}
+
+/* Below 360px two diagrams no longer fit side by side. */
+@media (max-width: 359px) {
+    html[data-theme] main.chord-finder-page.v3-tool-page .chord-finder-shape-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

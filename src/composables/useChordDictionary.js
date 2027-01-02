@@ -1,134 +1,97 @@
-import { computed, readonly, ref } from "vue";
+import { computed, readonly, ref, shallowRef } from "vue";
+import { generateLabVoicings, rankLabVoicings, simplifyLabChord } from "../music/chordLab.mjs";
 import {
-  CHORDS,
-  chordAllowedForStringSet,
-  filterVoicings,
-  generateVoicings,
-  parseChordSymbolInput,
-  preferredRootName,
-  readChordQuery,
-  SHAPES_PER_PAGE,
-  triadStringSetRange,
-  visibleChordCategories
-} from "../music/chordDictionary.mjs";
+  CHORD_TYPES,
+  chordToolLinks,
+  DEFAULT_CHORD,
+  filterShapes,
+  inversionsOf,
+  linkedChordText,
+  readChord,
+  shapeLimit,
+  symbolForType,
+  symbolOnRoot,
+  typeOfChord
+} from "../music/chordPage.mjs";
+import { closestChord, suggestChords } from "../music/chordSuggestions.mjs";
 
-export function useChordDictionary({ search = globalThis.location?.search || "", typeTexts = () => ({}) } = {}) {
-  const initial = readChordQuery(search);
-  const rootPitch = ref(initial.rootPitch);
-  const chordId = ref(initial.chordId);
-  // A typed or linked root keeps its spelling; the buttons choose the simpler one.
-  const typedRootName = ref(initial.rootText);
-  const unreadQuery = ref(initial.unread);
-  const searchText = ref("");
+const SIMPLER_CHORDS = 3;
+
+export function useChordDictionary({ search = globalThis.location?.search || "" } = {}) {
+  const chord = shallowRef(readChord(DEFAULT_CHORD));
+  const inputText = ref("");
+  // Text that names no chord, and whether the chord shown is its closest match.
+  const unread = ref(null);
+  const category = ref("seventh");
   const position = ref("all");
-  const rootString = ref("all");
-  const triadSet = ref("all");
-  const page = ref(0);
+  const lowestString = ref("all");
+  const extraPages = ref(0);
 
-  const chord = computed(() => CHORDS.find(item => item.id === chordId.value) || CHORDS[0]);
-  const rootText = computed(() => typedRootName.value || preferredRootName(rootPitch.value, chord.value));
-  const categories = computed(() => visibleChordCategories(searchText.value, typeTexts()));
-  const voicings = computed(() => generateVoicings(rootPitch.value, chord.value));
-  const filteredVoicings = computed(() => filterVoicings({
-    rootPitch: rootPitch.value,
-    chord: chord.value,
-    voicings: voicings.value,
-    position: position.value,
-    rootString: rootString.value,
-    triadSet: triadSet.value
-  }));
-  const pageCount = computed(() => Math.ceil(filteredVoicings.value.length / SHAPES_PER_PAGE));
-  const visibleVoicings = computed(() => filteredVoicings.value.slice(
-    page.value * SHAPES_PER_PAGE,
-    (page.value + 1) * SHAPES_PER_PAGE
-  ));
+  const type = computed(() => typeOfChord(chord.value));
+  const typeButtons = computed(() => CHORD_TYPES.filter(item => item.categoryId === category.value).map(item => ({
+    id: item.id,
+    selected: item.id === type.value?.id,
+    symbol: symbolForType(chord.value, item)
+  })));
+  const ranked = computed(() => rankLabVoicings(generateLabVoicings(chord.value)).all);
+  const filtered = computed(() => position.value !== "all" || lowestString.value !== "all");
+  const matching = computed(() => filterShapes(ranked.value, { position: position.value, lowestString: lowestString.value }));
+  const shapes = computed(() => matching.value.slice(0, shapeLimit(extraPages.value, filtered.value)));
+  const simpler = computed(() => simplifyLabChord(chord.value, generateLabVoicings(chord.value))
+    .filter(tier => tier.tier > 1).flatMap(tier => tier.items).slice(0, SIMPLER_CHORDS));
 
-  function resetPage() {
-    page.value = 0;
-  }
-
-  function selectRoot(value) {
-    if (Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= 11) {
-      rootPitch.value = Number(value);
-      typedRootName.value = null;
-      unreadQuery.value = null;
-      resetPage();
-    }
-  }
-
-  function selectChord(value) {
-    if (CHORDS.some(item => item.id === value)) {
-      chordId.value = value;
-      typedRootName.value = null;
-      unreadQuery.value = null;
-      resetPage();
-    }
-  }
-
-  function setSearch(value) {
-    searchText.value = String(value || "");
-    const parsed = parseChordSymbolInput(searchText.value);
-    if (parsed) {
-      rootPitch.value = parsed.pitch;
-      typedRootName.value = parsed.rootText;
-      unreadQuery.value = null;
-      chordId.value = parsed.chord.id;
-      resetPage();
-    }
-    return Boolean(parsed);
+  // Shows the chord, or the closest one when the text cannot be read. Empty text or
+  // text without any chord leaves the current chord in place.
+  function show(value) {
+    const text = String(value || "").trim();
+    const read = readChord(text);
+    const next = read || readChord(closestChord(text) || "");
+    unread.value = read ? null : { text, closest: Boolean(next), suggestions: suggestChords(text) };
+    inputText.value = read ? read.symbol : text;
+    if (!next) return;
+    chord.value = next;
+    if (type.value) category.value = type.value.categoryId;
+    position.value = "all";
+    lowestString.value = "all";
+    extraPages.value = 0;
   }
 
   function setPosition(value) {
-    position.value = String(value);
-    resetPage();
+    position.value = value;
+    extraPages.value = 0;
   }
 
-  function setRootString(value) {
-    rootString.value = String(value);
-    resetPage();
+  function setLowestString(value) {
+    lowestString.value = value;
+    extraPages.value = 0;
   }
 
-  function setTriadSet(value) {
-    triadSet.value = String(value);
-    const range = triadStringSetRange(triadSet.value);
-    if (range && rootString.value !== "all" && !range.allowedRootStrings.includes(rootString.value)) {
-      rootString.value = "all";
-    }
-    resetPage();
+  function showMore() {
+    extraPages.value = shapes.value.length < matching.value.length ? extraPages.value + 1 : 0;
   }
 
-  function previousPage() {
-    page.value = Math.max(0, page.value - 1);
-  }
-
-  function nextPage() {
-    page.value = Math.min(Math.max(0, pageCount.value - 1), page.value + 1);
-  }
+  show(linkedChordText(search) || DEFAULT_CHORD);
 
   return {
-    categories,
-    chord,
-    chordId: readonly(chordId),
-    filteredVoicings,
-    nextPage,
-    page: readonly(page),
-    pageCount,
+    category,
+    chord: computed(() => chord.value),
+    extraPages: readonly(extraPages),
+    filtered,
+    inputText,
+    inversions: computed(() => inversionsOf(chord.value)),
+    links: computed(() => chordToolLinks(chord.value)),
+    lowestString: readonly(lowestString),
+    matching,
     position: readonly(position),
-    previousPage,
-    rootPitch: readonly(rootPitch),
-    rootString: readonly(rootString),
-    rootText,
-    searchText: readonly(searchText),
-    selectChord,
-    selectRoot,
+    selectRoot: pitch => show(symbolOnRoot(chord.value, pitch)),
+    setLowestString,
     setPosition,
-    setRootString,
-    setSearch,
-    setTriadSet,
-    stringSetAllowed: computed(() => chordAllowedForStringSet(chord.value, triadSet.value)),
-    triadSet: readonly(triadSet),
-    unreadQuery: readonly(unreadQuery),
-    visibleVoicings,
-    voicings
+    shapes,
+    show,
+    showMore,
+    simpler,
+    type,
+    typeButtons,
+    unread: readonly(unread)
   };
 }
