@@ -212,8 +212,10 @@ test("the address rebuilds the same view after every choice", async () => {
   state.setExtension("triads");
   assert.deepEqual(state.addressParams.value, { key: "B minor", chords: "", style: "" });
   const view = read("src/views/ChordProgressionsView.vue");
-  assert.match(view, /@click="change\(\(\) => group\.select\(option\.value\)\)"/);
-  assert.match(view, /@click="change\(\(\) => state\.selectKey\(button\.definition\)\)"/);
+  assert.match(view, /function changeChords\(update\) \{\s*change\(update\);/);
+  assert.match(view, /function changeSongs\(update\) \{\s*playback\.stop\(\);\s*change\(update\);/);
+  ["Chords(() => state.selectKey(button.definition))", "Chords(() => state.setExtension(extension))", "Songs(() => state.setMode(mode))", "Songs(() => state.setStyle(style))"]
+    .forEach(call => assert.ok(view.includes(`change${call}`), call));
   assert.match(view, /history\.replaceState\(globalThis\.history\.state, "", url\)/);
   assert.doesNotMatch(read("src/composables/useChordProgressions.js"), /history\.|pushState|location\.assign/);
 });
@@ -257,22 +259,21 @@ test("keeps Vue rendering safe and owns page state without duplicate DOM mutatio
   [view, library, shape].forEach(source => assert.doesNotMatch(source, /v-html|innerHTML|data-i18n/));
 });
 
-test("does not resurrect unreachable audio, persistence, export, or transpose features", () => {
+test("does not resurrect unreachable persistence, export, or transpose features", () => {
   const pageSources = [
-    read("src/views/ChordProgressionsView.vue"),
-    read("src/composables/useChordProgressions.js"),
-    read("src/music/chordProgressions.mjs"),
-    read("src/components/chords/ProgressionLibrary.vue"),
-    read("src/components/chords/ChordShapeCard.vue")
-  ].join("\n");
+    "src/views/ChordProgressionsView.vue",
+    "src/composables/useChordProgressions.js",
+    "src/composables/useProgressionPlayback.js",
+    "src/services/progressionAudio.mjs",
+    "src/music/chordProgressions.mjs",
+    "src/components/chords/ProgressionLibrary.vue",
+    "src/components/chords/ChordShapeCard.vue"
+  ].map(read).join("\n");
 
-  assert.doesNotMatch(pageSources, /AudioContext|webkitAudioContext|createOscillator|\.play\(|fetch\(|XMLHttpRequest/);
-  assert.doesNotMatch(pageSources, /localStorage|sessionStorage|indexedDB|jasperMusicSavedProgressions/);
-  assert.doesNotMatch(pageSources, /progression-play-button|progression-save-button|progression-export-button|transposeDownButton|transposeUpButton/);
-  assert.equal(fixture.visibleContract.audioControls, 0);
+  assert.doesNotMatch(pageSources, /fetch\(|XMLHttpRequest|localStorage|sessionStorage|indexedDB|jasperMusicSavedProgressions/);
+  assert.doesNotMatch(pageSources, /progression-save-button|progression-export-button|transposeDownButton|transposeUpButton/);
   assert.equal(fixture.visibleContract.persistenceControls, 0);
   assert.equal(fixture.visibleContract.storageReads, 0);
-  assert.equal(fixture.visibleContract.audioRequests, 0);
 });
 
 test("one style is open at a time, and switching key, mode or chord type keeps it open", async () => {

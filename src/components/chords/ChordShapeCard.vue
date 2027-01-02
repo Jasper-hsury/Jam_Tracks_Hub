@@ -4,6 +4,7 @@ import { diagramBaseFret, DIAGRAM_FRET_ROWS, fretsText, STRING_NAMES, toneForStr
 import { chordDictionaryUrl, rootPositionShape } from "../../music/chordProgressions.mjs";
 
 const props = defineProps({
+  active: { type: Boolean, default: false },
   chordName: { type: String, required: true },
   dictionaryLabel: { type: String, required: true },
   openLabel: { type: String, required: true }
@@ -36,6 +37,7 @@ const strings = computed(() => shape.value.voicing.frets.map((fret, index) => {
   <a
     v-if="shape"
     class="progression-shape-card"
+    :class="{ 'is-playing': active }"
     :href="dictionaryUrl"
     :aria-label="openLabel"
   >

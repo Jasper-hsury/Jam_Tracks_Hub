@@ -1,8 +1,9 @@
 <script setup>
-import { computed } from "vue";
+import { computed, onUnmounted } from "vue";
 import ProgressionLibrary from "../components/chords/ProgressionLibrary.vue";
 import ToolPageHeading from "../components/site/ToolPageHeading.vue";
 import { useChordProgressions } from "../composables/useChordProgressions.js";
+import { useProgressionPlayback } from "../composables/useProgressionPlayback.js";
 import { useSiteLocale } from "../i18n/useSiteLocale.js";
 import { PROGRESSION_COPY_TRANSLATION_KEYS } from "../music/chordProgressions.mjs";
 import englishMessages from "../../locales/en/common.json";
@@ -22,13 +23,14 @@ const messages = computed(() => {
 });
 const copyMessages = computed(() => (localeMessages[language.value] || localeMessages.en).progression.extra);
 const state = useChordProgressions();
+const playback = useProgressionPlayback(state.progressions);
 const keyName = computed(() => keyText(state.selectedKey.value));
 const choices = computed(() => [
   {
     id: "keyModeToggle",
     label: messages.value.switchMode,
     selected: state.mode.value,
-    select: state.setMode,
+    select: mode => changeSongs(() => state.setMode(mode)),
     options: [
       { value: "major", label: messages.value.major },
       { value: "minor", label: messages.value.minor }
@@ -38,7 +40,7 @@ const choices = computed(() => [
     id: "chordTypeToggle",
     label: messages.value.chordType,
     selected: state.extension.value,
-    select: state.setExtension,
+    select: extension => changeChords(() => state.setExtension(extension)),
     options: [
       { value: "triads", label: messages.value.triads },
       { value: "sevenths", label: messages.value.sevenths }
@@ -63,6 +65,18 @@ function keyText({ key }) {
   return format(mode === "minor" ? messages.value.minorKey : messages.value.majorKey, { tonic });
 }
 
+// A new key or chord type plays on from the same bar, with its new chord.
+function changeChords(update) {
+  change(update);
+  playback.restart();
+}
+
+// Another style, or major instead of minor, shows other progressions.
+function changeSongs(update) {
+  playback.stop();
+  change(update);
+}
+
 // The address bar always describes the page on screen, so a reload or a shared link opens it again.
 function change(update) {
   update();
@@ -74,6 +88,8 @@ function change(update) {
   });
   globalThis.history.replaceState(globalThis.history.state, "", url);
 }
+
+onUnmounted(playback.stop);
 </script>
 
 <template>
@@ -95,7 +111,7 @@ function change(update) {
             type="button"
             :data-choice="option.value"
             :aria-pressed="String(group.selected === option.value)"
-            @click="change(() => group.select(option.value))"
+            @click="group.select(option.value)"
           >{{ option.label }}</button>
         </div>
       </div>
@@ -107,7 +123,7 @@ function change(update) {
           type="button"
           :aria-label="format(messages.progressionsFor, { key: keyText(button) })"
           :aria-pressed="String(button.selected)"
-          @click="change(() => state.selectKey(button.definition))"
+          @click="changeChords(() => state.selectKey(button.definition))"
         >{{ button.label }}</button>
       </div>
     </section>
@@ -120,6 +136,20 @@ function change(update) {
           <strong>{{ state.selectedKey.value.notes.join(" · ") }}</strong>
         </p>
       </div>
+      <div class="progression-playback">
+        <div class="progression-tempo" role="group" :aria-label="messages.tempo">
+          <button type="button" :aria-label="messages.slower" @click="playback.changeTempo(-1)">−</button>
+          <output aria-live="polite">{{ playback.bpm.value }} BPM</output>
+          <button type="button" :aria-label="messages.faster" @click="playback.changeTempo(1)">+</button>
+        </div>
+        <button
+          class="progression-loop"
+          type="button"
+          :aria-label="messages.loop"
+          :aria-pressed="String(playback.loop.value)"
+          @click="playback.toggleLoop"
+        >{{ playback.loop.value ? messages.loopOn : messages.loopOff }}</button>
+      </div>
     </section>
 
     <section class="progression-library" :aria-label="messages.commonProgressions">
@@ -127,11 +157,14 @@ function change(update) {
         :categories="state.categories.value"
         :chords="state.chords.value"
         :messages="messages"
-        :open-label="chord => format(messages.openDictionary, { chord })"
+        :format="format"
+        :playing="playback.playing.value"
         :progressions="state.progressions.value"
         :selected-style="state.style.value"
         :translate-copy="translateCopy"
-        @select-style="style => change(() => state.setStyle(style))"
+        @hear-bar="playback.hearBar"
+        @select-style="style => changeSongs(() => state.setStyle(style))"
+        @toggle-play="playback.toggle"
       />
     </section>
 

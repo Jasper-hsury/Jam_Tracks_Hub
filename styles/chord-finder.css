@@ -745,6 +745,61 @@ html[data-theme] main.chord-progressions-page.v3-tool-page .progression-key-note
     font-size: 17px;
 }
 
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-playback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-tempo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: color-mix(in srgb, var(--on-band) 10%, transparent);
+    border-radius: 999px;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-tempo button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--on-band);
+    background: none;
+    border: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-tempo button:hover {
+    background: color-mix(in srgb, var(--on-band) 14%, transparent);
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-tempo output {
+    min-width: 76px;
+    color: var(--on-band);
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-loop {
+    min-height: 52px;
+    padding: 0 20px;
+    color: var(--highlight);
+    background: transparent;
+    border: 1.5px solid var(--highlight);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-loop[aria-pressed="true"] {
+    color: var(--on-highlight);
+    background: var(--highlight);
+}
+
 html[data-theme] main.chord-progressions-page.v3-tool-page .progression-library {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -844,6 +899,33 @@ html[data-theme] main.chord-progressions-page.v3-tool-page .progression-row-head
     line-height: 1.5;
 }
 
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-play {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    color: var(--paper);
+    background: var(--ink);
+    border: 0;
+}
+
+html[data-theme]:not([data-theme="light"]) main.chord-progressions-page.v3-tool-page .progression-play,
+html[data-theme] main.chord-progressions-page.v3-tool-page :is(.progression-play:hover, .progression-row.is-playing .progression-play) {
+    color: var(--on-highlight);
+    background: var(--highlight);
+}
+
+html[data-theme]:not([data-theme="light"]) main.chord-progressions-page.v3-tool-page .progression-play:hover {
+    background: var(--accent-hover);
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page :is(.progression-row, .progression-shape-card).is-playing {
+    border-color: var(--highlight);
+    box-shadow: 0 0 0 1.5px var(--highlight);
+}
+
 /* Bars: one line, or lines of four for a 12-bar form, as on a chord chart. */
 html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bars {
     display: grid;
@@ -884,6 +966,17 @@ html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bar span
 html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bar strong {
     font-size: 21px;
     line-height: 1.3;
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bar:hover {
+    border-color: var(--ink);
+}
+
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bar.is-playing,
+html[data-theme] main.chord-progressions-page.v3-tool-page .progression-bar.is-playing span {
+    color: var(--on-highlight);
+    background: var(--highlight);
+    border-color: var(--highlight);
 }
 
 html[data-theme] main.chord-progressions-page.v3-tool-page .progression-own-idea {

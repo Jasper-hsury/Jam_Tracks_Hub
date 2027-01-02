@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import ChordShapeCard from "./ChordShapeCard.vue";
 import { centerPressedButton } from "../../utils/centerPressedButton.js";
 
@@ -7,14 +7,17 @@ const props = defineProps({
   categories: { type: Array, required: true },
   chords: { type: Array, required: true },
   messages: { type: Object, required: true },
-  openLabel: { type: Function, required: true },
+  format: { type: Function, required: true },
+  playing: { type: Object, default: null },
   progressions: { type: Array, required: true },
   selectedStyle: { type: String, required: true },
   translateCopy: { type: Function, required: true }
 });
 
-defineEmits(["selectStyle"]);
+defineEmits(["hearBar", "selectStyle", "togglePlay"]);
 
+const playingChord = computed(() =>
+  props.playing ? props.progressions[props.playing.progression]?.bars[props.playing.bar]?.chord : "");
 const styleRow = ref(null);
 const showSelectedStyle = () => centerPressedButton(styleRow.value);
 
@@ -24,6 +27,20 @@ onMounted(() => {
   // The web font makes the row wider once it loads.
   document.fonts?.ready.then(showSelectedStyle);
 });
+
+function isPlaying(progression) {
+  return props.playing?.progression === progression && !props.playing.single;
+}
+
+function isSounding(progression, bar) {
+  return props.playing?.progression === progression && props.playing.bar === bar;
+}
+
+function playLabel(progression, index) {
+  return props.format(isPlaying(index) ? props.messages.stopProgression : props.messages.playProgression, {
+    name: props.translateCopy(progression.style)
+  });
+}
 </script>
 
 <template>
@@ -46,24 +63,41 @@ onMounted(() => {
         :key="chord"
         :chord-name="chord"
         :dictionary-label="messages.dictionaryLabel"
-        :open-label="openLabel(chord)"
+        :open-label="format(messages.openDictionary, { chord })"
+        :active="chord === playingChord"
       />
     </div>
   </section>
 
-  <article v-for="progression in progressions" :key="progression.style" class="progression-row">
+  <article
+    v-for="(progression, index) in progressions"
+    :key="progression.style"
+    class="progression-row"
+    :class="{ 'is-playing': isPlaying(index) }"
+  >
     <div class="progression-row-heading">
       <div>
         <h3>{{ translateCopy(progression.style) }}</h3>
         <p>{{ translateCopy(progression.description) }}</p>
       </div>
+      <button class="progression-play" type="button" :aria-label="playLabel(progression, index)" @click="$emit('togglePlay', index)">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path :d="isPlaying(index) ? 'M7 7h10v10H7z' : 'M8 5.5v13l10.5-6.5z'" fill="currentColor"></path>
+        </svg>
+      </button>
     </div>
     <ol class="progression-bars" :data-bars="progression.bars.length">
-      <li v-for="(bar, index) in progression.bars" :key="index">
-        <span class="progression-bar">
+      <li v-for="(bar, barIndex) in progression.bars" :key="barIndex">
+        <button
+          class="progression-bar"
+          :class="{ 'is-playing': isSounding(index, barIndex) }"
+          type="button"
+          :aria-label="format(messages.hearBar, { bar: barIndex + 1, chord: bar.chord })"
+          @click="$emit('hearBar', index, barIndex)"
+        >
           <span>{{ bar.numeral }}</span>
           <strong>{{ bar.chord }}</strong>
-        </span>
+        </button>
       </li>
     </ol>
   </article>

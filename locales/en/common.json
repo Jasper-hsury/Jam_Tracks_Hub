@@ -589,7 +589,15 @@
       "pickerLabel": "Choose a key and chord type",
       "ownIdea": "Have your own idea?",
       "stylesLabel": "Styles",
-      "chordsNeeded": "Chords you need"
+      "chordsNeeded": "Chords you need",
+      "tempo": "Tempo",
+      "slower": "Slower",
+      "faster": "Faster",
+      "loopOn": "Loop on",
+      "loopOff": "Loop off",
+      "playProgression": "Play {{name}}",
+      "stopProgression": "Stop {{name}}",
+      "hearBar": "Bar {{bar}}, {{chord}}: hear it"
     },
     "progressionWriter": {
       "title": "Write Your Own Progression",

@@ -589,7 +589,15 @@
       "pickerLabel": "選擇調性與和弦類型",
       "ownIdea": "有自己的想法？",
       "stylesLabel": "風格",
-      "chordsNeeded": "會用到的和弦"
+      "chordsNeeded": "會用到的和弦",
+      "tempo": "速度",
+      "slower": "慢一點",
+      "faster": "快一點",
+      "loopOn": "循環：開",
+      "loopOff": "循環：關",
+      "playProgression": "播放{{name}}",
+      "stopProgression": "停止{{name}}",
+      "hearBar": "第 {{bar}} 小節，{{chord}}：試聽"
     },
     "progressionWriter": {
       "title": "自訂你的和弦進行",
