@@ -162,6 +162,26 @@ test("suggests close chords for text it cannot read", async () => {
   assert.equal(m.initialLabChord(""), "Gmaj7add13");
 });
 
+test("a chord too big for one hand gets shapes that say what they leave out", async () => {
+  const m = await lab();
+  ["D6/9(b9,#9)", "D(add4,b9,#9)", "F#13(#9,b9,#11)", "Am7(b9,#11,b13)", "C7(b5,#5,b9)", "Eb(b5,omit3,omit5)", "D(add9,add11,#11)/F#"].forEach(symbol => {
+    const chord = chordOf(m, symbol);
+    const voicings = m.generateLabVoicings(chord);
+    const { top } = m.rankLabVoicings(voicings);
+    assert.ok(top.length >= 3, `${symbol} has ${top.length} shapes`);
+    const size = voicings[0].missing.length;
+    voicings.forEach(voicing => {
+      const present = voicing.frets.map((fret, index) => fret < 0 ? null : (TUNING[index] + fret - chord.rootPitch + 12) % 12).filter(value => value !== null);
+      const absent = chord.tones.filter(tone => tone.required && !present.includes(tone.semitone) && !(voicing.rootless && tone.role === "root"));
+      assert.deepEqual(voicing.missing, absent, `${symbol} ${m.fretsText(voicing.frets)}`);
+      assert.ok(absent.length <= size + 1 && voicing.fingers <= 4, symbol);
+      present.forEach(semitone => assert.ok(chord.tones.some(tone => tone.semitone === semitone), `${symbol} stray note`));
+    });
+  });
+  ["Cmaj7", "G7alt", "Gmaj7add13", "Dsus4add13"].forEach(symbol =>
+    m.generateLabVoicings(chordOf(m, symbol)).forEach(voicing => assert.deepEqual(voicing.missing, [], symbol)));
+});
+
 test("every generated shape is playable and contains the chord's required tones", async () => {
   const m = await lab();
   m.LAB_EXAMPLES.flatMap(group => group.examples).forEach(symbol => {

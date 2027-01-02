@@ -259,6 +259,8 @@
       "tonesLabel": "Chord tones",
       "optionalTag": "optional",
       "optionalNote": "Optional tones such as {{tones}} are often left out to keep the grip playable.",
+      "partialNoteOne": "One hand can't hold every note of {{name}}. Each shape below leaves out one note, marked on its card.",
+      "partialNote": "One hand can't hold every note of {{name}}. Each shape below leaves out {{count}} notes, marked on its card.",
       "bassNote": "The bass note {{note}} sits on the lowest string.",
       "nearFret": "Near fret",
       "nearBest": "Best",

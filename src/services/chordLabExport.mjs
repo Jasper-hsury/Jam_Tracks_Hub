@@ -104,6 +104,9 @@ function svgShapeCard(chord, item, x, y, width, palette, text) {
     parts.push(svgRoundedRect(x + width / 2 - 52, y + 356, 104, 24, { fill: palette.tone.fifth.fill, radius: 12 }));
     parts.push(svgText(x + width / 2, y + 373, text.rootless, { fill: palette.tone.fifth.text, size: 12, weight: 700, anchor: "middle" }));
   }
+  if (item.missingText) {
+    parts.push(svgText(x + width / 2, y + (item.voicing.rootless ? 48 : 373), item.missingText, { fill: palette.text, size: 12, weight: 700, anchor: "middle" }));
+  }
   return parts.join("");
 }
 

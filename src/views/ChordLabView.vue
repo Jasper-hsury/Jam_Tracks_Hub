@@ -63,6 +63,7 @@ const exampleGroups = computed(() => LAB_EXAMPLES.map(group => ({
   ...group,
   label: messages.value.exampleGroups[group.id] || group.id
 })));
+const missingCount = computed(() => voicings.value[0]?.missing.length || 0);
 const optionalTones = computed(() => chord.value?.tones.filter(tone => !tone.required) || []);
 const nearOptions = computed(() => [
   { value: "best", label: messages.value.nearBest },
@@ -134,8 +135,15 @@ function metaText(voicing) {
   return format(template, { span: voicing.span, fingers: voicing.fingers });
 }
 
+function missingText(voicing) {
+  return voicing.missing.length ? format(messages.value.changeOmit, { tones: toneList(voicing.missing) }) : "";
+}
+
 function cardTags(voicing) {
-  return voicing.rootless ? [{ text: messages.value.rootlessTag, className: "is-rootless" }] : [];
+  return [
+    ...(voicing.rootless ? [{ text: messages.value.rootlessTag, className: "is-rootless" }] : []),
+    ...(voicing.missing.length ? [{ text: missingText(voicing), className: "is-partial" }] : [])
+  ];
 }
 
 function ariaText(symbol, voicing, rank) {
@@ -211,6 +219,7 @@ async function downloadImage() {
       tonesText: tonesText.value,
       items: ranked.value.top.map((voicing, index) => ({
         voicing,
+        missingText: missingText(voicing),
         rankText: format(messages.value.rank, { rank: index + 1 }),
         positionText: positionText(voicing)
       }))
@@ -298,6 +307,7 @@ onUnmounted(() => audioPlayer.dispose(value => { if (!value) playingKey.value = 
           </ul>
         </div>
         <p v-if="optionalTones.length" class="chord-lab-result-note">{{ format(messages.optionalNote, { tones: toneList(optionalTones) }) }}</p>
+        <p v-if="missingCount" class="chord-lab-result-note">{{ format(missingCount === 1 ? messages.partialNoteOne : messages.partialNote, { name: chord.symbol, count: missingCount }) }}</p>
         <p v-if="chord.bassName" class="chord-lab-result-note">{{ format(messages.bassNote, { note: chord.bassName }) }}</p>
       </section>
 

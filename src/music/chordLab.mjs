@@ -18,6 +18,8 @@ const DEGREE_STEPS = Object.freeze({ 1: 0, 2: 2, 3: 4, 4: 5, 5: 7, 6: 9, 7: 11, 
 // A bass note outside the chord is named by its distance from the root.
 const BASS_DEGREE_BY_SEMITONE = Object.freeze(["1", "b9", "9", "b3", "3", "11", "#11", "5", "b13", "13", "b7", "7"]);
 const ROLE_ORDER = Object.freeze(["root", "third", "fifth", "sixth", "seventh", "tension", "bass"]);
+// How much a shape loses when it leaves out a tone the chord names.
+const MISSING_PENALTY = Object.freeze({ root: 16, third: 12, seventh: 10, fifth: 8 });
 const voicingCache = new Map();
 
 export const LAB_EXAMPLES = Object.freeze([
@@ -233,8 +235,10 @@ function buildTones(spec) {
   } else if (!spec.power && !spec.omits.includes("3")) {
     addTone(tones, { degree: spec.third === "minor" ? "b3" : "3", role: "third", required: !dominantEleven });
   }
-  const namedFifth = spec.power || spec.fifth !== "5";
-  if (!spec.omits.includes("5") && (namedFifth || !spec.alt)) {
+  // omit5 drops the plain fifth; a fifth named on its own (b5) stays.
+  const alteredFifth = spec.fifth !== "5";
+  const namedFifth = spec.power || alteredFifth;
+  if (alteredFifth || !spec.omits.includes("5") && (spec.power || !spec.alt)) {
     addTone(tones, { degree: spec.fifth, role: "fifth", required: namedFifth });
   }
   if (spec.sixth) addTone(tones, { degree: "6", role: "sixth", required: true });
@@ -383,10 +387,11 @@ export function diagramBaseFret(frets) {
   return !fretted.length || Math.max(...fretted) <= DIAGRAM_FRET_ROWS ? 1 : Math.min(...fretted);
 }
 
-function evaluateVoicing(chord, frets) {
+// missingAllowed: how many named tones the shape may leave out.
+function evaluateVoicing(chord, frets, missingAllowed = 0) {
   const sounding = [];
   frets.forEach((fret, index) => { if (fret >= 0) sounding.push({ fret, index, midi: TUNING_MIDI[index] + fret }); });
-  const minimumNotes = chord.tones.length === 2 ? 2 : 3;
+  const minimumNotes = chord.tones.length <= 2 ? 2 : 3;
   if (sounding.length < minimumNotes) return null;
   const first = sounding[0].index;
   const last = sounding[sounding.length - 1].index;
@@ -426,7 +431,7 @@ function evaluateVoicing(chord, frets) {
   }
   const missingRequired = chord.tones.filter(tone => tone.required && !present.has(tone.semitone)
     && !(rootless && tone.role === "root"));
-  if (missingRequired.length) return null;
+  if (missingRequired.length > missingAllowed) return null;
   const groups = new Set(chord.tones.filter(tone => tone.group).map(tone => tone.group));
   for (const group of groups) {
     if (!chord.tones.some(tone => tone.group === group && present.has(tone.semitone))) return null;
@@ -446,6 +451,7 @@ function evaluateVoicing(chord, frets) {
   let score = 100;
   score += optional.reduce((sum, tone) => sum + (tone.role === "fifth" && !tone.group ? 2 : 4), 0);
   score += rootless ? -8 : 6;
+  score -= missingRequired.reduce((sum, tone) => sum + (MISSING_PENALTY[tone.role] || 6), 0);
   score -= 2 * Math.max(0, fingers - 2);
   score -= 2 * span;
   score -= 5 * interiorMutes;
@@ -472,7 +478,8 @@ function evaluateVoicing(chord, frets) {
     rootless,
     bassString: first,
     present: Object.freeze([...present]),
-    labels: Object.freeze(tones.map(tone => tone.label))
+    labels: Object.freeze(tones.map(tone => tone.label)),
+    missing: Object.freeze(missingRequired)
   });
 }
 
@@ -521,8 +528,7 @@ function standardShapeBonuses(chord) {
   return bonuses;
 }
 
-export function generateLabVoicings(chord) {
-  if (voicingCache.has(chord.key)) return voicingCache.get(chord.key);
+function searchVoicings(chord, missingAllowed) {
   const allowed = new Set(chord.tones.map(tone => (chord.rootPitch + tone.semitone) % 12));
   const results = new Map();
   const bonuses = standardShapeBonuses(chord);
@@ -540,7 +546,7 @@ export function generateLabVoicings(chord) {
       if (stringIndex === 6) {
         const key = current.join(",");
         if (results.has(key)) return;
-        const voicing = evaluateVoicing(chord, current);
+        const voicing = evaluateVoicing(chord, current, missingAllowed);
         const bonus = bonuses.get(key);
         if (voicing) results.set(key, bonus ? Object.freeze({ ...voicing, score: voicing.score + bonus, standard: true }) : voicing);
         return;
@@ -551,10 +557,18 @@ export function generateLabVoicings(chord) {
       });
     })(0);
   }
-  const sorted = [...results.values()]
+  return [...results.values()]
     .filter(voicing => voicing.standard || !isRedundant(voicing, results))
     .sort((a, b) => b.score - a.score || a.position - b.position);
-  const frozen = Object.freeze(sorted);
+}
+
+// Playable shapes, best first. A chord with more notes than one hand can hold
+// (D6/9(b9,#9)) gets the shapes that leave out as few named tones as possible.
+export function generateLabVoicings(chord) {
+  if (voicingCache.has(chord.key)) return voicingCache.get(chord.key);
+  let found = [];
+  for (let missing = 0; !found.length && missing < chord.tones.length; missing += 1) found = searchVoicings(chord, missing);
+  const frozen = Object.freeze(found);
   voicingCache.set(chord.key, frozen);
   return frozen;
 }

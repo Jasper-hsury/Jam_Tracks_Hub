@@ -259,6 +259,8 @@
       "tonesLabel": "組成音",
       "optionalTag": "可省略",
       "optionalNote": "可省略的音如 {{tones}} 常被拿掉，讓指型更好按。",
+      "partialNoteOne": "{{name}} 的音太多，一隻手按不完。下面每個指型都省略一個音，省略哪個音標在卡片上。",
+      "partialNote": "{{name}} 的音太多，一隻手按不完。下面每個指型都省略 {{count}} 個音，省略哪些音標在卡片上。",
       "bassNote": "低音 {{note}} 放在最低的那條弦。",
       "nearFret": "把位",
       "nearBest": "推薦",
