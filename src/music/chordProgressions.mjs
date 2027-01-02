@@ -129,6 +129,15 @@ export function rootPositionShape(chordName) {
   return voicingCache.get(chordName);
 }
 
+export function progressionChords(progression, chordMap) {
+  const blues = progression.category === "12 bar blues";
+  return progression.numerals.map(numeral => {
+    const chord = chordMap[numeral] || numeral;
+    // The blues is built on dominant chords: C7 F7 G7, not the key's own Cmaj7 and Fmaj7.
+    return blues ? chord.replace(/maj7$/, "7") : chord;
+  });
+}
+
 export function chunkProgressionItems(items, size = 4) {
   const chunks = [];
   for (let index = 0; index < items.length; index += size) chunks.push(items.slice(index, index + size));

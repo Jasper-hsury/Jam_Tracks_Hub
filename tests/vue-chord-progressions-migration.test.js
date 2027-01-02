@@ -106,6 +106,19 @@ test("Roman numerals keep their case", () => {
   assert.match(read("styles/tool-pages.css"), /main\.v3-tool-page \.progression-numerals \{\s*text-transform: none;/);
 });
 
+test("the 12-bar blues uses dominant seventh chords in every major key", async () => {
+  const { buildDiatonicChords, KEY_DEFINITIONS, MAJOR_PROGRESSIONS, MINOR_PROGRESSIONS, progressionChords } = await domain();
+  const blues = list => list.find(item => item.category === "12 bar blues");
+  const chords = (list, index, mode, extension) =>
+    progressionChords(blues(list), buildDiatonicChords(KEY_DEFINITIONS[index], mode, extension)).join(" ");
+  assert.equal(chords(MAJOR_PROGRESSIONS, 0, "major", "sevenths"), "C7 C7 C7 C7 F7 F7 C7 C7 G7 F7 C7 G7");
+  assert.equal(chords(MAJOR_PROGRESSIONS, 0, "major", "triads"), "C C C C F F C C G F C G");
+  assert.equal(chords(MINOR_PROGRESSIONS, 9, "minor", "sevenths"), "Am7 Am7 Am7 Am7 Dm7 Dm7 Am7 Am7 E7 Dm7 Am7 E7");
+  KEY_DEFINITIONS.forEach((_, index) => assert.doesNotMatch(chords(MAJOR_PROGRESSIONS, index, "major", "sevenths"), /maj7/));
+  const pop = progressionChords(MAJOR_PROGRESSIONS[0], buildDiatonicChords(KEY_DEFINITIONS[0], "major", "sevenths"));
+  assert.deepEqual(pop, ["Cmaj7", "G7", "Am7", "Fmaj7"]);
+});
+
 test("preserves URL query initialization without introducing router state", async () => {
   const { useChordProgressions } = await import(path.join(root, "src/composables/useChordProgressions.js"));
 
