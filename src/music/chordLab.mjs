@@ -643,10 +643,13 @@ function variantSymbols(chord) {
   if (spec.seventh && spec.top === "9" && !spec.alterations.length && !spec.sus && spec.fifth === "5") {
     close.push(`${root}${spec.third === "minor" ? "m(add9)" : "add9"}`);
   }
+  // A plain sixth or seventh chord comes down to its triad.
+  const plain = !hasExtras && !spec.alt && !chord.bassName && !spec.sus && !spec.omits.length;
+  if (plain && (spec.seventh || spec.sixth) && spec.fifth === "5") close.push(`${root}${spec.third === "minor" ? "m" : ""}`);
+  if (plain && spec.third === "minor" && spec.fifth === "b5" && spec.seventh === "b7") close.push(`${root}dim`);
   if (spec.third === "minor" && spec.seventh === "7") close.push(`${root}m`);
   if (spec.diminished && spec.seventh === "bb7") close.push(`${root}dim`);
 
-  if (spec.seventh === "7" && spec.third === "major" && !spec.sus) color.push(`${root}7`);
   if (spec.third === "minor" && spec.seventh === "7") color.push(`${root}m7`);
   if (spec.fifth === "b5" && spec.third === "minor") color.push(`${root}${spec.seventh ? "m7" : "m"}`);
   if (spec.fifth === "#5" && !spec.seventh) color.push(root);

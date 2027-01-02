@@ -201,12 +201,22 @@ test("suggests three tiers of simpler chords", async () => {
   assert.deepEqual(tiers.map(tier => tier.tier), [1, 2, 3]);
   assert.ok(tiers[0].items.every(item => item.symbol === "Gmaj7add13" && item.changes.every(change => change.type === "omit")));
   assert.deepEqual(tiers[1].items.map(item => item.symbol), ["G6", "Gmaj7"]);
-  assert.deepEqual(tiers[2].items.map(item => item.symbol), ["G7", "Gsus4"]);
-  const toDominant = tiers[2].items[0].changes.find(change => change.type === "replace");
-  assert.deepEqual([toDominant.from.degree, toDominant.to.degree], ["7", "b7"]);
+  assert.deepEqual(tiers[2].items.map(item => item.symbol), ["Gsus4"]);
+  const toMinorSeventh = m.simplifyLabChord(chordOf(m, "Am(maj7)")).find(tier => tier.tier === 3).items[0];
+  const replaced = toMinorSeventh.changes.find(change => change.type === "replace");
+  assert.deepEqual([toMinorSeventh.symbol, replaced.from.degree, replaced.to.degree], ["Am7", "7", "b7"]);
   const slash = m.simplifyLabChord(chordOf(m, "D/F#"));
   assert.equal(slash.find(tier => tier.tier === 2).items[0].symbol, "D");
   assert.ok(slash.find(tier => tier.tier === 2).items[0].changes.some(change => change.type === "dropBass"));
+});
+
+test("offers the plain triad for sixth and seventh chords, and never turns maj7 into a dominant", async () => {
+  const m = await lab();
+  const suggested = (symbol, tier) => (m.simplifyLabChord(chordOf(m, symbol)).find(item => item.tier === tier)?.items || []).map(item => item.symbol);
+  const triads = { Cmaj7: "C", C7: "C", Dm7: "Dm", C6: "C", Am6: "Am", "Am(maj7)": "Am", Bm7b5: "Bdim", Bdim7: "Bdim" };
+  Object.entries(triads).forEach(([symbol, triad]) => assert.deepEqual(suggested(symbol, 2), [triad], symbol));
+  ["Cmaj7", "Cmaj9", "Gmaj7add13"].forEach(symbol => assert.ok(!suggested(symbol, 3).includes(`${symbol[0]}7`), symbol));
+  assert.deepEqual(suggested("C", 2), []);
 });
 
 test("the image export draws the chord, five cards and an ASCII file name", async () => {
